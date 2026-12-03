@@ -3,262 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f6">
-  <meta name="description" content="Hackathons, updates and ways to build with the St. John Hackathon Club.">
-  <title>Hackathon Club — St. John</title>
+  <meta name="theme-color" content="#fffaf2">
+  <meta name="description" content="A student-led AI hackathon by the St. John Hackathon Club in collaboration with the AI Club. Build something useful with AI.">
+  <title>Build With AI — St. John Hackathon</title>
   <style>
-    :root {
-      color-scheme: light;
-      --bg: #f7f8f6;
-      --surface: #ffffff;
-      --ink: #202522;
-      --muted: #747d76;
-      --line: #e5e9e5;
-      --green: #315c45;
-      --green-dark: #244633;
-      --green-soft: #edf3ee;
-      --sans: Inter, "Segoe UI", Arial, sans-serif;
-      --serif: Georgia, "Times New Roman", serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.65 var(--sans); }
-    a { color: inherit; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--green); outline-offset: 4px;
-    }
-    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-    .site-head {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(247,248,246,.94); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    .head-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-size: 13px; font-weight: 750; letter-spacing: -.02em; }
-    .brand-mark {
-      width: 34px; height: 34px; display: grid; place-items: center;
-      border: 1px solid #b9c9bd; border-radius: 9px; color: var(--green);
-      font: 700 13px var(--serif);
-    }
-    .brand-sub { display: block; color: var(--muted); font-size: 10px; font-weight: 550; letter-spacing: .04em; }
-    nav { display: flex; align-items: center; gap: 28px; }
-    nav a { color: var(--muted); font-size: 12px; font-weight: 650; text-decoration: none; transition: color .18s; }
-    nav a:hover, nav a.active { color: var(--green-dark); }
-    nav a.active { box-shadow: inset 0 -2px var(--green); padding-bottom: 8px; }
-    .hero { padding: 112px 0 104px; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(220px,.55fr); gap: 90px; align-items: end; }
-    .eyebrow { margin: 0 0 20px; color: var(--green); font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.055em; }
-    h1 { max-width: 760px; margin-bottom: 24px; font-size: clamp(52px, 7.4vw, 88px); line-height: .99; }
-    h1 span { color: var(--green); }
-    .hero-copy { max-width: 560px; margin-bottom: 30px; color: #626c65; font-size: 16px; line-height: 1.8; }
-    .primary-link {
-      display: inline-flex; align-items: center; gap: 18px; padding: 13px 17px;
-      border: 1px solid var(--green); border-radius: 5px; background: var(--green);
-      color: white; font-size: 12px; font-weight: 700; text-decoration: none; transition: background .2s, transform .2s;
-    }
-    .primary-link:hover { background: var(--green-dark); transform: translateY(-1px); }
-    .primary-link span { font-size: 17px; line-height: 1; }
-    .hero-aside { padding: 8px 0 4px 22px; border-left: 1px solid #d9e0da; }
-    .aside-label { color: var(--green); font-size: 10px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
-    .hero-aside p { margin: 12px 0 0; color: var(--muted); font: 18px/1.55 var(--serif); }
-    .section { padding: 78px 0 84px; border-top: 1px solid var(--line); }
-    .section-head { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 32px; align-items: start; margin-bottom: 38px; }
-    .section-kicker { padding-top: 11px; color: var(--green); font-size: 10px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
-    h2 { max-width: 680px; margin-bottom: 12px; font-size: clamp(38px, 5vw, 56px); line-height: 1.06; }
-    .section-intro { max-width: 600px; margin-bottom: 0; color: var(--muted); }
-    .news-entry { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; align-items: center; padding: 25px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .news-entry h3 { margin-bottom: 6px; font: 400 25px var(--serif); letter-spacing: -.025em; }
-    .news-entry p { max-width: 620px; margin-bottom: 0; color: var(--muted); font-size: 13px; }
-    .news-label { color: var(--green); font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-    .join-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; align-items: start; }
-    .form-note { margin: 20px 0 0; padding-left: 14px; border-left: 2px solid #c7d5ca; color: var(--muted); font-size: 12px; }
-    .form-card { padding: 30px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
-    .field { margin-bottom: 17px; }
-    .field label { display: block; margin-bottom: 7px; color: var(--ink); font-size: 11px; font-weight: 700; }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 12px 13px; border: 1px solid #dfe5df; border-radius: 4px;
-      background: #fcfdfb; color: var(--ink); font: 13px var(--sans);
-    }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: #8ba894; outline: none; }
-    .field textarea { min-height: 100px; resize: vertical; }
-    .submit {
-      width: 100%; padding: 13px 16px; border: 1px solid var(--green); border-radius: 4px;
-      background: var(--green); color: white; font: 700 12px var(--sans); cursor: pointer;
-      transition: background .2s;
-    }
-    .submit:hover { background: var(--green-dark); }
-    .form-status { min-height: 22px; margin: 12px 0 0; color: var(--green); font-size: 12px; }
-    .fineprint { margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
-    .contact-panel {
-      display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end;
-      padding: 42px; border-radius: 7px; background: #edf2ed;
-    }
-    .contact-panel .eyebrow { margin-bottom: 12px; }
-    .contact-panel h2 { margin-bottom: 10px; font-size: clamp(34px,4vw,48px); }
-    .contact-panel p { max-width: 560px; margin-bottom: 0; color: #68736b; font-size: 13px; }
-    .email-link { color: var(--green-dark); font-size: 13px; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 5px; white-space: nowrap; }
-    footer { padding: 25px 0 32px; color: var(--muted); font-size: 10px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
-    @media (max-width: 720px) {
-      .wrap { width: min(100% - 36px, 1120px); }
-      .head-inner { min-height: 68px; gap: 14px; }
-      .brand-sub { display: none; }
-      nav { gap: 17px; overflow-x: auto; }
-      nav a { flex: 0 0 auto; font-size: 11px; }
-      .hero { padding: 78px 0 72px; }
-      .hero-grid, .join-grid { grid-template-columns: 1fr; gap: 34px; }
-      .hero-aside { max-width: 360px; }
-      .section { padding: 60px 0 66px; }
-      .section-head { grid-template-columns: 1fr; gap: 9px; margin-bottom: 28px; }
-      .section-kicker { padding-top: 0; }
-      .contact-panel { grid-template-columns: 1fr; padding: 28px; gap: 22px; }
-      .news-entry { grid-template-columns: 1fr; gap: 12px; }
-      .news-label { white-space: normal; }
-      .form-card { padding: 22px; }
-      .footer-inner { flex-direction: column; gap: 6px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
+    :root{color-scheme:light;--ink:#24243a;--muted:#68687b;--paper:#fffaf2;--white:#fff;--purple:#7663d8;--purple-dark:#5847b6;--pink:#ffd9e6;--mint:#d9f3e7;--blue:#dcecff;--yellow:#fff0bd;--peach:#ffe3d2;--line:#eee8df;--shadow:0 18px 55px rgba(55,43,91,.09);--sans:Inter,"Segoe UI",Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--sans)}a{color:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(238,232,223,.9)}.navrow{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:-.04em}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#a795ff,#f5a9c6);display:grid;place-items:center;color:white;font-weight:900;font-size:16px;box-shadow:0 6px 15px #a795ff55}.brand small{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}.navlinks{display:flex;align-items:center;gap:26px}.navlinks a{text-decoration:none;color:var(--muted);font-size:12px;font-weight:750}.navlinks a:hover{color:var(--purple-dark)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:12px;background:var(--purple);color:#fff;text-decoration:none;font-size:13px;font-weight:800;box-shadow:0 8px 18px #7663d833;transition:.2s}.btn:hover{background:var(--purple-dark);transform:translateY(-2px)}.btn.light{background:#fff;color:var(--purple-dark);border:1px solid #e7e0ff;box-shadow:none}.btn.small{padding:10px 15px;font-size:12px}
+    .hero{padding:76px 0 66px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;background:var(--mint);color:#347b60;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#50b98b}.hero h1{font-size:clamp(48px,6.5vw,78px);line-height:.99;letter-spacing:-.075em;margin:23px 0 20px;max-width:650px}.hero h1 span{color:var(--purple)}.lead{font-size:17px;line-height:1.8;color:var(--muted);max-width:560px;margin:0 0 27px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero-note{font-size:11px;color:#858397;margin-top:18px}.artboard{min-height:410px;position:relative;border-radius:34px;background:linear-gradient(140deg,#e5ddff,#ffe0e9 58%,#ffefc6);overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center}.artboard:before,.artboard:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.35)}.artboard:before{width:270px;height:270px;top:-90px;right:-65px}.artboard:after{width:190px;height:190px;bottom:-75px;left:-55px}.art-card{position:relative;z-index:1;width:72%;padding:27px;border:1px solid #ffffffaa;border-radius:24px;background:#ffffffbd;backdrop-filter:blur(10px);box-shadow:0 18px 40px #6b55a51c;transform:rotate(-4deg)}.art-card .mini{font-size:10px;font-weight:850;letter-spacing:.14em;color:var(--purple);text-transform:uppercase}.art-card h2{font-size:34px;line-height:1.05;letter-spacing:-.06em;margin:14px 0}.art-card p{color:#68647b;font-size:12px;margin:0}.tiles{display:flex;gap:10px;margin-top:23px}.tile{height:58px;flex:1;border-radius:13px}.tile:nth-child(1){background:var(--mint)}.tile:nth-child(2){background:var(--yellow)}.tile:nth-child(3){background:var(--pink)}.sticker{position:absolute;z-index:2;padding:12px 16px;border-radius:14px;background:#fff;font-size:11px;font-weight:850;box-shadow:var(--shadow)}.sticker.one{top:55px;left:28px;transform:rotate(-8deg)}.sticker.two{right:25px;bottom:45px;transform:rotate(7deg);background:var(--yellow)}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}.fact{padding:17px 19px;border-radius:16px;background:#fff;border:1px solid var(--line)}.fact b{display:block;font-size:13px}.fact span{font-size:11px;color:var(--muted)}
+    section.content{padding:82px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:35px;align-items:end;margin-bottom:34px}.kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--purple);font-weight:900;margin-bottom:10px}.section-head h2{font-size:clamp(34px,4.5vw,51px);letter-spacing:-.065em;line-height:1.05;margin:0;max-width:620px}.section-head p{max-width:420px;color:var(--muted);font-size:13px;margin:0}
+    .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.about-main{padding:32px;border-radius:23px;background:var(--white);border:1px solid var(--line)}.about-main p{color:var(--muted);font-size:14px}.about-main h3{font-size:23px;letter-spacing:-.04em;margin:0 0 10px}.about-side{display:grid;gap:14px}.mini-card{padding:23px;border-radius:20px}.mini-card:nth-child(1){background:var(--mint)}.mini-card:nth-child(2){background:var(--blue)}.mini-card h3{margin:0 0 6px;font-size:17px}.mini-card p{margin:0;color:#626579;font-size:12px}
+    .prize-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:15px}.prize{padding:25px;border-radius:21px;min-height:185px;display:flex;flex-direction:column;justify-content:space-between}.prize:nth-child(1){background:var(--yellow)}.prize:nth-child(2){background:var(--pink)}.prize:nth-child(3){background:var(--blue)}.prize .tag{font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#666078}.prize h3{font-size:24px;letter-spacing:-.05em;margin:16px 0 5px}.prize p{font-size:12px;color:#666078;margin:0}.prize.featured h3{font-size:31px}
+    .partner-panel{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:30px;border-radius:23px;background:linear-gradient(110deg,#e8e2ff,#fce3ed)}.partner-panel h3{font-size:23px;letter-spacing:-.04em;margin:0 0 7px}.partner-panel p{font-size:13px;color:#666078;margin:0;max-width:620px}.partner-mark{width:76px;height:76px;border-radius:22px;background:#fff9;display:grid;place-items:center;font-weight:900;font-size:21px;color:var(--purple-dark);flex:none}
+    .join-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}.join-copy h2{font-size:clamp(38px,5vw,56px);line-height:1.02;letter-spacing:-.07em;margin:0 0 16px}.join-copy p{color:var(--muted);font-size:14px}.join-callout{margin-top:25px;padding:17px 19px;border-radius:15px;background:var(--yellow);font-size:12px;color:#686078}.form-card{padding:28px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.field{margin-bottom:16px}.field label{display:block;font-size:11px;font-weight:800;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #e7e2ec;border-radius:10px;background:#fffdfb;color:var(--ink);font:13px var(--sans)}.field textarea{min-height:90px;resize:vertical}.submit{width:100%;border:0;cursor:pointer}.form-note{font-size:11px;color:#817d8f;margin:14px 0 0}.status{font-size:12px;color:var(--purple-dark);min-height:18px}
+    .contact{padding:35px;border-radius:24px;background:#24243a;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:25px}.contact h2{font-size:34px;letter-spacing:-.06em;margin:0 0 8px}.contact p{font-size:13px;color:#d4d1e1;margin:0}.contact a{color:#fff;font-weight:800;text-decoration-thickness:1px;text-underline-offset:5px}.footer{padding:24px 0 32px;color:#858397;font-size:10px}.footer-row{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:19px}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,1160px)}.navrow{height:68px}.navlinks{gap:13px}.navlinks a{font-size:10px}.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}.navrow>.btn{padding:9px 12px}.hero{padding:55px 0 45px}.hero-grid,.about-grid,.join-layout{grid-template-columns:1fr;gap:30px}.artboard{min-height:330px}.hero h1{font-size:54px}.facts{gap:8px}.fact{padding:13px}.fact b{font-size:11px}.fact span{font-size:10px}.section-head{display:block}.section-head p{margin-top:13px}.prize-grid{grid-template-columns:1fr}.prize{min-height:145px}.partner-panel,.contact{align-items:flex-start}.partner-mark{width:56px;height:56px}.contact{flex-direction:column}.footer-row{flex-direction:column}.content{padding:62px 0!important}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
 </head>
 <body>
-  <header class="site-head">
-    <div class="wrap head-inner">
-      <a class="brand" href="#home" aria-label="St. John Hackathon Club home">
-        <span class="brand-mark">SJ</span>
-        <span>St. John<span class="brand-sub">Hackathon Club</span></span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#home" class="active">Home</a>
-        <a href="#news">News</a>
-        <a href="#join">Join a hackathon</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<header class="topbar"><div class="wrap navrow">
+  <a class="brand" href="#home" aria-label="St. John Hackathon home"><span class="brandmark">SJ</span><span>ST. JOHN<small>Hackathon Club</small></span></a>
+  <nav class="navlinks" aria-label="Main navigation"><a href="#about">About</a><a href="#prizes">Prizes</a><a href="#partners">Partners</a><a href="#join">Join</a></nav>
+  <a class="btn small" href="#join">Join the hackathon <span aria-hidden="true">↗</span></a>
+</div></header>
+<main>
+  <section class="hero" id="home"><div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> A student-led hackathon</div>
+        <h1>Build something <span>useful</span> with AI.</h1>
+        <p class="lead">Bring an idea, experiment with AI, and turn it into a project that solves a real problem. You don't need to be an expert. You just need to be curious enough to build.</p>
+        <div class="hero-actions"><a class="btn" href="#join">Join the hackathon <span aria-hidden="true">→</span></a><a class="btn light" href="#about">Explore the event</a></div>
+        <p class="hero-note">Organized by the St. John Hackathon Club, in collaboration with the AI Club.</p>
+      </div>
+      <div class="artboard" aria-label="Colorful abstract event artwork">
+        <span class="sticker one">IDEAS → IMPACT</span>
+        <div class="art-card"><div class="mini">The challenge</div><h2>Think it.<br>Build it.<br>Make it useful.</h2><p>A place to experiment, create and share what you make.</p><div class="tiles"><span class="tile"></span><span class="tile"></span><span class="tile"></span></div></div>
+        <span class="sticker two">YOUR IDEA STARTS HERE ✳</span>
+      </div>
     </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home" data-section>
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">St. John · Student-led initiative</p>
-          <h1>Make an idea<br>into <span>something real.</span></h1>
-          <p class="hero-copy">The St. John Hackathon Club brings students together to explore technology, take on challenges and build projects. You don't need to be an expert to get started — just bring your curiosity and willingness to make something.</p>
-          <a class="primary-link" href="#join">Join a hackathon <span aria-hidden="true">↗</span></a>
-        </div>
-        <aside class="hero-aside">
-          <span class="aside-label">Build. Experiment. Share.</span>
-          <p>A student-led space for practical ideas, creative problem-solving and learning by building.</p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" id="news" data-section>
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-kicker">News</div>
-          <div>
-            <h2>What's happening</h2>
-            <p class="section-intro">Announcements, club updates and important dates will be posted here.</p>
-          </div>
-        </div>
-        <div class="news-entry">
-          <div>
-            <h3>No updates just yet</h3>
-            <p>There isn't a news post available right now. Check back for announcements about upcoming hackathons and club activities.</p>
-          </div>
-          <span class="news-label">Latest updates</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="join" data-section>
-      <div class="wrap join-grid">
-        <div>
-          <p class="section-kicker">Get involved</p>
-          <h2>Join a hackathon.</h2>
-          <p class="section-intro">Interested in taking part? Tell us a little about yourself and what kind of projects or challenges interest you. Previous experience isn't required.</p>
-          <p class="form-note">This form is a preview only. It does not send or store responses until a submission service is connected.</p>
-        </div>
-        <form class="form-card" id="interest-form">
-          <div class="field">
-            <label for="name">Full name</label>
-            <input id="name" name="name" autocomplete="name" placeholder="Your name" required>
-          </div>
-          <div class="field">
-            <label for="grade">Grade</label>
-            <select id="grade" name="grade" required>
-              <option value="">Select your grade</option>
-              <option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="email">School email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@stjohn.edu.et" required>
-          </div>
-          <div class="field">
-            <label for="interest">What are you interested in?</label>
-            <select id="interest" name="interest" required>
-              <option value="">Choose one</option>
-              <option>Joining an upcoming hackathon</option>
-              <option>Joining the Hackathon Club</option>
-              <option>Collaborating on a project</option>
-              <option>Suggesting a hackathon idea</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="idea">Anything you'd like us to know? <span style="color:var(--muted);font-weight:400">(optional)</span></label>
-            <textarea id="idea" name="idea" placeholder="An idea, skill, or topic you're curious about."></textarea>
-          </div>
-          <button class="submit" type="submit">Send interest</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          <p class="fineprint">Please don't enter personal information here yet. The form is not connected to a secure submission service.</p>
-        </form>
-      </div>
-    </section>
-
-    <section class="section" id="contact" data-section>
-      <div class="wrap">
-        <div class="contact-panel">
-          <div>
-            <p class="eyebrow">Contact</p>
-            <h2>Have a question or an idea?</h2>
-            <p>For questions about the Hackathon Club, upcoming events or getting involved, send me an email.</p>
-          </div>
-          <a class="email-link" href="mailto:beholdmusab@gmail.com">beholdmusab@gmail.com ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© <span id="year"></span> St. John Hackathon Club</span>
-      <span>Student projects · Collaboration · Technology</span>
+    <div class="facts">
+      <div class="fact"><b>Who can join?</b><span>St. John students</span></div>
+      <div class="fact"><b>What are we building?</b><span>Useful projects powered by AI</span></div>
+      <div class="fact"><b>When is it?</b><span>Dates to be announced</span></div>
     </div>
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    const navLinks = [...document.querySelectorAll("nav a")];
-    const sections = [...document.querySelectorAll("[data-section]")];
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
-        });
-      });
-    }, { rootMargin: "-28% 0px -58% 0px", threshold: 0 });
-    sections.forEach((section) => observer.observe(section));
-    document.getElementById("interest-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      document.getElementById("form-status").textContent = "The form isn't connected yet, so nothing was sent or saved.";
-    });
-  </script>
+  </div></section>
+  <section class="content" id="about"><div class="wrap">
+    <div class="section-head"><div><div class="kicker">About the hackathon</div><h2>Not just another coding competition.</h2></div><p>This event is about using technology creatively, learning by doing, and making something that has a purpose.</p></div>
+    <div class="about-grid">
+      <article class="about-main"><h3>Make anything useful with AI.</h3><p>Choose a problem you care about and create a project that could help solve it. Your idea could become a website, a tool, a learning resource, or something nobody has thought of yet.</p><p>AI tools are allowed. The goal isn't to avoid AI; it's to use it thoughtfully. Your team should understand what you're building, make meaningful decisions, and be able to explain how your project works and who it helps.</p><p>You don't need previous hackathon experience to take part. Start with a small, clear idea and build from there.</p></article>
+      <div class="about-side"><div class="mini-card"><h3>Build with purpose</h3><p>Focus on a real need, not just a flashy demo. Make something someone could genuinely use.</p></div><div class="mini-card"><h3>Learn as you go</h3><p>Try tools, test ideas, collaborate and improve your project along the way.</p></div></div>
+    </div>
+  </div></section>
+  <section class="content" id="prizes"><div class="wrap">
+    <div class="section-head"><div><div class="kicker">Prizes & recognition</div><h2>Good ideas deserve recognition.</h2></div><p>Rewards are planned as AI subscription value rather than cash prizes.</p></div>
+    <div class="prize-grid">
+      <article class="prize featured"><span class="tag">Main award</span><div><h3>$20</h3><p>Worth of AI subscription access for the overall winner.</p></div></article>
+      <article class="prize"><span class="tag">Special award</span><div><h3>$5</h3><p>Worth of AI subscription access for Best UI.</p></div></article>
+      <article class="prize"><span class="tag">Special award</span><div><h3>$5</h3><p>Worth of AI subscription access for Best UX.</p></div></article>
+    </div>
+  </div></section>
+  <section class="content" id="partners"><div class="wrap">
+    <div class="section-head"><div><div class="kicker">Organizers & partners</div><h2>Different clubs. One shared goal.</h2></div><p>Bringing together students interested in building, experimenting and exploring what AI can make possible.</p></div>
+    <div class="partner-panel"><div><h3>St. John Hackathon Club × AI Club</h3><p>This hackathon is organized by the St. John Hackathon Club in collaboration with the AI Club, combining a builder mindset with curiosity about artificial intelligence.</p></div><div class="partner-mark" aria-hidden="true">SJ × AI</div></div>
+  </div></section>
+  <section class="content" id="join"><div class="wrap join-layout">
+    <div class="join-copy"><div class="kicker">Get involved</div><h2>Your next idea could start here.</h2><p>Interested in joining? Use the form to preview the information we'll ask for when registration opens. Official dates and registration details will be announced in the News section.</p><div class="join-callout"><b>Registration isn't open yet.</b><br>This page is being prepared. The form below is a visual preview and does not submit or store anything.</div></div>
+    <form class="form-card" id="interest-form">
+      <div class="field"><label for="name">Name</label><input id="name" name="name" placeholder="Your name" autocomplete="name"></div>
+      <div class="field"><label for="grade">Grade</label><select id="grade" name="grade"><option value="">Choose your grade</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
+      <div class="field"><label for="interest">What are you interested in?</label><select id="interest" name="interest"><option value="">Choose one</option><option>Joining the hackathon</option><option>Finding teammates</option><option>Learning about AI tools</option><option>Volunteering</option></select></div>
+      <div class="field"><label for="idea">What would you like to build? <span style="font-weight:400;color:#858397">(optional)</span></label><textarea id="idea" name="idea" placeholder="Tell us about an idea..."></textarea></div>
+      <button class="btn submit" type="submit">Registration opening soon</button>
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      <p class="form-note">Preview only — nothing is sent or saved. Please don't enter personal information until the official registration form is available.</p>
+    </form>
+  </div></section>
+  <section class="content" id="contact"><div class="wrap"><div class="contact"><div><h2>Have a question or an idea?</h2><p>Get in touch with the St. John Hackathon Club.</p></div><a href="mailto:beholdmusab@gmail.com">beholdmusab@gmail.com ↗</a></div></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-row"><span>© <span id="year"></span> St. John Hackathon Club</span><span>Build curious. Build useful. Build together.</span></div></footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("interest-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("form-status").textContent = "Registration isn't open yet. Watch the News section for the official link.";
+  });
+</script>
 </body>
 </html>
