@@ -2,6 +2,7 @@ const { createClient } = require("@supabase/supabase-js");
 const clean = (v, n=1000) => String(v || "").trim().slice(0,n);
 module.exports = async (req,res) => {
  if(req.method!=="POST") return res.status(405).json({error:"Method not allowed."});
+ if(process.env.REGISTRATION_OPEN!=="true") return res.status(403).json({error:"Registration is currently closed. Please check back for updates."});
  if(!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return res.status(503).json({error:"Registration is not configured yet."});
  try {
   const x=req.body||{};
