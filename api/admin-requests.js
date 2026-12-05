@@ -27,10 +27,22 @@ module.exports=async(req,res)=>{
  if(req.method==="PATCH"){
   const id=String((req.body||{}).id||""),status=String((req.body||{}).status||"");
   if(!/^[0-9a-f-]{36}$/i.test(id)||!["approved","rejected"].includes(status))return res.status(400).json({error:"Invalid request update."});
+  if(status==="approved"){
+   const emailResult=await db.from("admin_access_requests").select("email").eq("id",id).maybeSingle();
+   if(emailResult.error)return res.status(500).json({error:"Could not read access request."});
+   if(!emailResult.data)return res.status(404).json({error:"Request not found."});
+   const {data:usersData,error:usersError}=await db.auth.admin.listUsers({page:1,perPage:1000});
+   if(usersError){console.error("Admin user lookup failed:",usersError);return res.status(500).json({error:"Could not verify the requested account."});}
+   const user=(usersData.users||[]).find(u=>(u.email||"").toLowerCase()===emailResult.data.email.toLowerCase());
+   if(!user)return res.status(409).json({error:"No account exists for this email yet. Create the user's account in Supabase Auth first, then approve this request."});
+   if(!user.email_confirmed_at)return res.status(409).json({error:"This account's email is not verified. Verify it before approving access."});
+   const {error:roleError}=await db.auth.admin.updateUserById(user.id,{app_metadata:{...(user.app_metadata||{}),role:"organizer"}});
+   if(roleError){console.error("Organizer role assignment failed:",roleError);return res.status(500).json({error:"Could not grant organizer access."});}
+  }
   const {data,error}=await db.from("admin_access_requests").update({status}).eq("id",id).select("id").maybeSingle();
-  if(error){console.error("Admin request update failed:",error);return res.status(500).json({error:"Could not update request."});}
+  if(error){console.error("Admin request update failed:",error);return res.status(500).json({error:"Could not update request status."});}
   if(!data)return res.status(404).json({error:"Request not found."});
-  return res.status(200).json({ok:true});
+  return res.status(200).json({ok:true,accessGranted:status==="approved"});
  }
  res.setHeader("Allow","GET, POST, PATCH");return res.status(405).json({error:"Method not allowed."});
 };
