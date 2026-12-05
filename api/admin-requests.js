@@ -1,10 +1,12 @@
 const { createClient } = require("@supabase/supabase-js");
+const OWNER_EMAIL='beholdmusab@gmail.com';
 async function organizerDb(req,res){
  const h=req.headers.authorization||"",token=h.startsWith("Bearer ")?h.slice(7):"";
  if(!token){res.status(401).json({error:"Please sign in."});return null;}
  const auth=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_ANON_KEY);
  const {data,error}=await auth.auth.getUser(token);
  if(error||!data.user||data.user.app_metadata?.role!=="organizer"){res.status(403).json({error:"Organizer access required."});return null;}
+ if((data.user.email||"").toLowerCase()!==OWNER_EMAIL){res.status(403).json({error:"Only the club owner can manage admin access."});return null;}
  return createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
 }
 module.exports=async(req,res)=>{
