@@ -11,6 +11,13 @@ module.exports=async(req,res)=>{
  if(!process.env.SUPABASE_URL||!process.env.SUPABASE_ANON_KEY||!process.env.SUPABASE_SERVICE_ROLE_KEY)return res.status(503).json({error:"Backend not configured."});
  const db=await authorize(req,res);if(!db)return;
  if(req.method==="GET"){const {data,error}=await db.from("applications").select("*").order("created_at",{ascending:false}).limit(500);if(error)return res.status(500).json({error:"Could not load applications."});return res.status(200).json({applications:data});}
- if(req.method==="PATCH"){const id=String((req.body||{}).id||""),status=String((req.body||{}).status||"");if(!/^[0-9a-f-]{36}$/i.test(id)||!["new","reviewing","accepted","rejected"].includes(status))return res.status(400).json({error:"Invalid update."});const {error}=await db.from("applications").update({status}).eq("id",id);if(error)return res.status(500).json({error:"Could not update application."});return res.status(200).json({ok:true});}
+ if(req.method==="PATCH"){const id=String((req.body||{}).id||""),status=String((req.body||{}).status||"");if(!/^[0-9a-f-]{36}$/i.test(id)||!["new","reviewing","accepted","rejected"].includes(status))return res.status(400).json({error:"Invalid update."});const {error}=await db.from("applications").update({status}).eq("id",id);if(error){
+  console.error("Applications query failed:", error);
+  return res.status(500).json({
+    error:"Could not load applications.",
+    code:error.code || "UNKNOWN",
+    details:error.message
+  });
+};return res.status(200).json({ok:true});}
  res.setHeader("Allow","GET, PATCH");return res.status(405).json({error:"Method not allowed."});
 };
