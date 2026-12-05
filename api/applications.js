@@ -27,6 +27,14 @@ module.exports=async(req,res)=>{
 
   return res.status(200).json({applications:data});
 }
+ if(req.method==="DELETE"){
+  const id=String((req.body||{}).id||"");
+  if(!/^[0-9a-f-]{36}$/i.test(id))return res.status(400).json({error:"Invalid application ID."});
+  const {data,error}=await db.from("applications").delete().eq("id",id).select("id").maybeSingle();
+  if(error){console.error("Application delete failed:",error);return res.status(500).json({error:"Could not delete application."});}
+  if(!data)return res.status(404).json({error:"Application not found."});
+  return res.status(200).json({ok:true});
+ }
  if(req.method==="PATCH"){const id=String((req.body||{}).id||""),status=String((req.body||{}).status||"");if(!/^[0-9a-f-]{36}$/i.test(id)||!["new","reviewing","accepted","rejected"].includes(status))return res.status(400).json({error:"Invalid update."});const {error}=await db.from("applications").update({status}).eq("id",id);if(error){
   console.error("Applications query failed:", error);
   return res.status(500).json({
@@ -35,5 +43,5 @@ module.exports=async(req,res)=>{
     details:error.message
   });
 };return res.status(200).json({ok:true});}
- res.setHeader("Allow","GET, PATCH");return res.status(405).json({error:"Method not allowed."});
+ res.setHeader("Allow","GET, PATCH, DELETE");return res.status(405).json({error:"Method not allowed."});
 };
