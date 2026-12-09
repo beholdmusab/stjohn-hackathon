@@ -73,6 +73,9 @@ footer a{color:var(--accent);font-weight:700;text-decoration:none}
 
 
 /* Editorial redesign inspired by the supplied references */
+.brand{display:flex;align-items:center;gap:11px}.brand img{width:34px;height:34px;display:block;border-radius:10px;box-shadow:0 5px 14px rgba(0,0,0,.1)}.brand-copy{display:flex;flex-direction:column;gap:2px;line-height:1.05}.brand-copy b{font-size:10px;letter-spacing:.12em;color:var(--accent);font-weight:800}
+@media(max-width:650px){.brand img{width:31px;height:31px}.brand-copy{font-size:12px}.brand-copy b{font-size:9px}}
+
 :root{--bg:#f8f8f6;--surface:#fff;--ink:#111113;--muted:#66666b;--line:#e5e4e1;--accent:#df3029;--soft:#fff0ed;--softblue:#fff0dc;--sans:Inter,Arial,Helvetica,sans-serif}
 body{background:var(--bg);color:var(--ink);letter-spacing:-.012em}
 .wrap{width:min(1180px,calc(100% - 64px))}
@@ -104,7 +107,7 @@ footer{color:#777}.footer-row{border-color:var(--line)}
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#home">ST. JOHN <span>HACKATHON CLUB</span></a>
+<a class="brand" href="#home"><img src="/favicon.svg" alt="" width="34" height="34"><span class="brand-copy">ST. JOHN <b>HACKATHON CLUB</b></span></a>
 <nav id="main-navigation" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#hackathons">Hackathons</a><a href="#projects">Projects</a><a href="#news">News</a><a href="#contact">Contact</a><div class="nav-actions"><a class="nav-cta" href="#registration">Join a hackathon</a></div></nav>
 <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="main-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
 <a class="nav-admin" href="/admin.html">Admin</a>
