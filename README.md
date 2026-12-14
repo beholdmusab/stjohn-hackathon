@@ -21,7 +21,7 @@ Static website with Vercel serverless API and Supabase application storage.
 4. In Authentication → URL Configuration, set Site URL to your deployed Vercel URL.
 5. Enable Email/password sign-in. Create your organizer user in Authentication → Users, then disable public sign-ups.
 6. Run the organizer-role SQL comment at the bottom of supabase/schema.sql, replacing the placeholder with your exact login email.
-7. Open /admin.html and sign in.
+7. Open /portal-7c4e9b.html and sign in.
 
 ## Applications
 - Students submit individually. Teammates use the same team name.
