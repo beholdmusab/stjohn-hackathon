@@ -14,5 +14,7 @@ create table if not exists public.project_submissions (
 );
 alter table public.project_submissions enable row level security;
 -- No public RLS policies. The Vercel API uses the service-role key for inserts and organizer-only reads.
+revoke all privileges on table public.project_submissions from anon, authenticated, public;
+revoke all privileges on table public.project_submissions from service_role;
 grant usage on schema public to service_role;
 grant select, insert on table public.project_submissions to service_role;
