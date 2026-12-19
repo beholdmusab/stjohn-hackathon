@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Register for the STJHacks Spring Build student hackathon."
+    />
+    <title>Register — STJHacks Spring Build</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="register-body">
+    <header class="site-header register-header">
+      <a class="brand" href="index.html" aria-label="STJHacks home"
+        ><span class="brand-mark">&lt;/&gt;</span
+        ><span>STJ<span>HACKS</span></span></a
+      >
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#about">About</a
+        ><a href="index.html#events">Events</a
+        ><a href="index.html#tracks">Get started</a>
+      </nav>
+      <a class="nav-cta" href="index.html">Back <span>↗</span></a>
+    </header>
+    <main class="register-main">
+      <aside class="register-aside">
+        <p class="eyebrow"><span></span> Registration open</p>
+        <h1>Spring<br /><em>Build</em></h1>
+        <p>
+          Spend the day turning an idea into a working prototype. You can
+          register with friends or come solo—we’ll help everyone find a team.
+        </p>
+        <div class="event-facts">
+          <div class="fact">
+            <span>DATE</span><strong>April 24, 2027</strong>
+          </div>
+          <div class="fact">
+            <span>TIME</span><strong>9:00 AM – 9:00 PM</strong>
+          </div>
+          <div class="fact">
+            <span>PLACE</span><strong>St. John Innovation Lab</strong>
+          </div>
+          <div class="fact">
+            <span>TEAM SIZE</span><strong>1–4 students</strong>
+          </div>
+          <div class="fact">
+            <span>COST</span><strong>Free · Lunch included</strong>
+          </div>
+        </div>
+      </aside>
+      <section class="registration-panel">
+        <div class="form-header">
+          <h2>Reserve your spot</h2>
+          <span>SPRING 2027</span>
+        </div>
+        <div class="success-message" id="successMessage" role="status">
+          You’re registered! Keep an eye on your school email for team and event
+          updates.
+        </div>
+        <form id="registrationForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="firstName">First name</label
+              ><input
+                id="firstName"
+                name="firstName"
+                type="text"
+                placeholder="Alex"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="lastName">Last name</label
+              ><input
+                id="lastName"
+                name="lastName"
+                type="text"
+                placeholder="Morgan"
+                required
+              />
+            </div>
+            <div class="field full">
+              <label for="email">School email</label
+              ><input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="alex@stjohnschool.edu"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="grade">Grade</label
+              ><select id="grade" name="grade" required>
+                <option value="" selected disabled>Select grade</option>
+                <option>Grade 9</option>
+                <option>Grade 10</option>
+                <option>Grade 11</option>
+                <option>Grade 12</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="experience">Coding experience</label
+              ><select id="experience" name="experience" required>
+                <option value="" selected disabled>Select experience</option>
+                <option>Complete beginner</option>
+                <option>Tried a few projects</option>
+                <option>Comfortable builder</option>
+                <option>Experienced coder</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="teamPreference">Team preference</label
+              ><select id="teamPreference" name="teamPreference" required>
+                <option value="" selected disabled>Choose one</option>
+                <option>I have a team</option>
+                <option>Match me with a team</option>
+                <option>I want to build solo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="track">Challenge track</label
+              ><select id="track" name="track">
+                <option value="" selected>Help me choose</option>
+                <option>Web or mobile app</option>
+                <option>Game design</option>
+                <option>AI or data</option>
+                <option>Community challenge</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="idea"
+                >What problem would you like to solve?
+                <span>(optional)</span></label
+              ><textarea
+                id="idea"
+                name="idea"
+                placeholder="A class, school, neighborhood, or community problem..."
+              ></textarea>
+            </div>
+            <div class="field full">
+              <label for="needs"
+                >Accessibility or dietary needs <span>(optional)</span></label
+              ><input
+                id="needs"
+                name="needs"
+                type="text"
+                placeholder="Tell us what support you need"
+              />
+            </div>
+          </div>
+          <div class="consent">
+            <input id="consent" type="checkbox" required /><label for="consent"
+              >I agree to the STJHacks code of conduct, will respect other
+              participants, and have permission to attend.</label
+            >
+          </div>
+          <button class="submit-button" type="submit">
+            Complete registration <span>→</span>
+          </button>
+        </form>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
