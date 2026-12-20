@@ -10,16 +10,13 @@ function renderShowcase(name, items) {
   const template = document.querySelector(
     `#${name.slice(0, -1)}-card-template`,
   );
+  if (!track || !emptyState || !template) return;
 
-  if (!track || !template) return;
+  track.replaceChildren();
   emptyState.hidden = items.length > 0;
-
-  items.forEach((item, index) => {
+  items.forEach((item) => {
     const card = template.content.firstElementChild.cloneNode(true);
     card.href = item.href;
-    card
-      .querySelector('[data-field="index"]')
-      ?.append(String(index + 1).padStart(2, "0"));
 
     Object.entries(item).forEach(([field, value]) => {
       const target = card.querySelector(`[data-field="${field}"]`);
@@ -33,7 +30,7 @@ function renderShowcase(name, items) {
         });
       } else if (field === "image") {
         target.src = value;
-        target.alt = item.imageAlt || "Project preview";
+        target.alt = item.imageAlt || "";
       } else {
         target.textContent = value;
       }
@@ -42,10 +39,8 @@ function renderShowcase(name, items) {
     track.append(card);
   });
 
-  if (items.length) {
-    shell.classList.add("has-items");
-    updateCarouselControls(shell);
-  }
+  shell.classList.toggle("has-items", items.length > 0);
+  updateCarouselControls(shell);
 }
 
 function updateCarouselControls(shell) {
@@ -76,23 +71,43 @@ document.querySelectorAll("[data-carousel]").forEach((shell) => {
   });
 
   let pointerStart = null;
+  let dragged = false;
+  let suppressClick = false;
+  viewport.addEventListener("dragstart", (event) => event.preventDefault());
   viewport.addEventListener("pointerdown", (event) => {
-    if (viewport.scrollWidth <= viewport.clientWidth) return;
+    if (viewport.scrollWidth <= viewport.clientWidth || event.button !== 0)
+      return;
     pointerStart = { x: event.clientX, scrollLeft: viewport.scrollLeft };
+    dragged = false;
     viewport.setPointerCapture(event.pointerId);
     viewport.classList.add("is-dragging");
   });
   viewport.addEventListener("pointermove", (event) => {
     if (!pointerStart) return;
-    viewport.scrollLeft =
-      pointerStart.scrollLeft - (event.clientX - pointerStart.x);
+    const distance = event.clientX - pointerStart.x;
+    if (Math.abs(distance) > 5) {
+      dragged = true;
+      event.preventDefault();
+    }
+    viewport.scrollLeft = pointerStart.scrollLeft - distance;
   });
   const stopDragging = () => {
+    if (dragged) suppressClick = true;
     pointerStart = null;
     viewport.classList.remove("is-dragging");
   };
   viewport.addEventListener("pointerup", stopDragging);
   viewport.addEventListener("pointercancel", stopDragging);
+  viewport.addEventListener(
+    "click",
+    (event) => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    },
+    true,
+  );
   viewport.addEventListener("scroll", () => updateCarouselControls(shell), {
     passive: true,
   });
@@ -105,6 +120,12 @@ renderShowcase("projects", projects);
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNavigation = document.querySelector(".main-nav");
 if (menuToggle && mainNavigation) {
+  const closeMenu = () => {
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    mainNavigation.dataset.open = "false";
+  };
+
   menuToggle.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
@@ -114,16 +135,23 @@ if (menuToggle && mainNavigation) {
     );
     mainNavigation.dataset.open = String(!isOpen);
   });
-
   mainNavigation.addEventListener("click", (event) => {
     if (
-      !event.target.closest("a") ||
-      !window.matchMedia("(max-width: 760px)").matches
+      event.target.closest("a") &&
+      window.matchMedia("(max-width: 760px)").matches
     )
-      return;
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation");
-    mainNavigation.dataset.open = "false";
+      closeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+  document.addEventListener("click", (event) => {
+    if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+    if (
+      !mainNavigation.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    )
+      closeMenu();
   });
 }
 
@@ -149,6 +177,50 @@ if (form) {
   });
 }
 
+const pageSections = [...document.querySelectorAll("[data-section-number]")];
+const currentNumber = document.querySelector("#section-current-number");
+const currentTitle = document.querySelector("#section-current-title");
+const progressFill = document.querySelector("#reading-progress-fill");
+const header = document.querySelector(".site-header");
+let scrollFrame = 0;
+
+function updatePagePosition() {
+  const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress =
+    pageHeight > 0 ? Math.min(window.scrollY / pageHeight, 1) : 0;
+  if (progressFill) progressFill.style.transform = `scaleX(${progress})`;
+  header?.classList.toggle("is-scrolled", window.scrollY > 8);
+
+  let activeSection = pageSections[0];
+  const marker = (header?.getBoundingClientRect().height || 0) + 60;
+  pageSections.forEach((section) => {
+    if (section.getBoundingClientRect().top <= marker) activeSection = section;
+  });
+  if (activeSection) {
+    if (currentNumber)
+      currentNumber.textContent = activeSection.dataset.sectionNumber;
+    if (currentTitle)
+      currentTitle.textContent = activeSection.dataset.sectionTitle;
+    document.querySelectorAll('.main-nav a[href^="#"]').forEach((link) => {
+      if (link.getAttribute("href") === `#${activeSection.id}`) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+  scrollFrame = 0;
+}
+
+function requestPagePositionUpdate() {
+  if (scrollFrame) return;
+  scrollFrame = window.requestAnimationFrame(updatePagePosition);
+}
+
+window.addEventListener("scroll", requestPagePositionUpdate, { passive: true });
+window.addEventListener("resize", requestPagePositionUpdate);
+updatePagePosition();
+
 const revealItems = document.querySelectorAll("[data-reveal]");
 if ("IntersectionObserver" in window && revealItems.length) {
   const observer = new IntersectionObserver(
@@ -159,7 +231,7 @@ if ("IntersectionObserver" in window && revealItems.length) {
         currentObserver.unobserve(entry.target);
       });
     },
-    { threshold: 0.15 },
+    { threshold: 0.12 },
   );
   revealItems.forEach((item) => observer.observe(item));
 } else {
