@@ -1,7 +1,3 @@
-create or replace function public.is_admin()
-returns boolean language sql stable security invoker set search_path = ''
-as $$ select coalesce((auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','organizer'),false); $$;
-
 create table if not exists public.member_registrations (
  id uuid primary key default gen_random_uuid(),
  full_name text not null check (char_length(trim(full_name)) between 2 and 100),
@@ -17,10 +13,10 @@ alter table public.member_registrations enable row level security;
 revoke all on public.member_registrations from anon, authenticated;
 grant insert on public.member_registrations to anon;
 grant select on public.member_registrations to authenticated;
-grant update on public.member_registrations to authenticated;
+grant update (status) on public.member_registrations to authenticated;
 drop policy if exists member_registrations_public_insert on public.member_registrations;
 create policy member_registrations_public_insert on public.member_registrations for insert to anon with check(status='new');
 drop policy if exists member_registrations_admin_select on public.member_registrations;
-create policy member_registrations_admin_select on public.member_registrations for select to authenticated using((select public.is_admin()));
+create policy member_registrations_admin_select on public.member_registrations for select to authenticated using ((auth.jwt() -> 'app_metadata' ->> 'role') in ('admin', 'organizer'));
 drop policy if exists member_registrations_admin_update on public.member_registrations;
-create policy member_registrations_admin_update on public.member_registrations for update to authenticated using((select public.is_admin())) with check((select public.is_admin()));
+create policy member_registrations_admin_update on public.member_registrations for update to authenticated using ((auth.jwt() -> 'app_metadata' ->> 'role') in ('admin', 'organizer')) with check ((auth.jwt() -> 'app_metadata' ->> 'role') in ('admin', 'organizer'));
