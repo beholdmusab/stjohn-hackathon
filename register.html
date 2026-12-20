@@ -4,113 +4,31 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f3ee" />
-    <meta
-      name="description"
-      content="Create a St. John's Hackathon Club member account."
-    />
+    <meta name="description" content="Create a St. John's Hackathon Club member account." />
     <title>Register | St. John's Hackathon Club</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="site.css" />
   </head>
-  <body class="account-page">
+  <body class="account-page" data-auth-page="register">
     <a class="skip-link" href="#auth-main">Skip to content</a>
-    <header class="account-header">
-      <a class="brand" href="index.html"
-        ><span class="brand-mark">STJ<span>+</span></span
-        ><span class="brand-name">HACK<br />CLUB</span></a
-      ><a href="index.html" class="account-return">← Public website</a>
-    </header>
+    <header class="account-header"><a class="brand" href="index.html"><span class="brand-mark">STJ<span>+</span></span><span class="brand-name">HACK<br />CLUB</span></a><a href="index.html" class="account-return">← Public website</a></header>
     <main class="account-main account-register-main" id="auth-main">
-      <aside class="account-aside">
-        <p class="eyebrow"><span>OPEN A MEMBER ACCOUNT</span></p>
-        <h1>Make room<br /><em>to make.</em></h1>
-        <p>
-          Create your member login, verify your email, then set up a short
-          profile before entering the private workspace.
-        </p>
-        <span class="account-aside-mark" aria-hidden="true"
-          >STJ<br />HC<span>+</span></span
-        >
-      </aside>
-      <section class="account-form-wrap" aria-labelledby="page-title">
-        <p class="section-kicker">STJHC / REGISTRATION</p>
-        <h2 id="page-title">Create your account.</h2>
-        <div
-          class="auth-message"
-          data-auth-message
-          role="status"
-          aria-live="polite"
-          hidden
-        ></div>
+      <aside class="account-aside"><p class="eyebrow"><span>OPEN A MEMBER ACCOUNT</span></p><h1>Make room<br /><em>to make.</em></h1><p>Create your member login, verify your email, then enter the private workspace.</p><span class="account-aside-mark" aria-hidden="true">STJ<br />HC<span>+</span></span></aside>
+      <section class="account-form-wrap" aria-labelledby="page-title"><p class="section-kicker">STJHC / REGISTRATION</p><h2 id="page-title">Create your account.</h2><div class="auth-message" data-auth-message role="status" aria-live="polite" hidden></div>
         <form data-auth-form="register" method="post">
-          <label for="fullName">Full name</label
-          ><input
-            id="fullName"
-            name="fullName"
-            autocomplete="name"
-            minlength="2"
-            maxlength="100"
-            required
-          />
-          <label for="username">Unique username</label
-          ><input
-            id="username"
-            name="username"
-            autocomplete="username"
-            pattern="[A-Za-z0-9_]{3,24}"
-            minlength="3"
-            maxlength="24"
-            required
-          /><small>3–24 letters, numbers, or underscores.</small>
-          <label for="email">Email address</label
-          ><input
-            id="email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-          />
-          <label for="password">Password</label
-          ><input
-            id="password"
-            name="password"
-            type="password"
-            autocomplete="new-password"
-            minlength="12"
-            required
-          /><small>Use at least 12 characters.</small>
-          <label for="confirmPassword">Confirm password</label
-          ><input
-            id="confirmPassword"
-            name="confirmPassword"
-            type="password"
-            autocomplete="new-password"
-            minlength="12"
-            required
-          />
-          <button class="account-submit" type="submit">
-            Create account <span>↗</span>
-          </button>
+          <label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name" minlength="2" maxlength="100" required />
+          <label for="username">Username</label><input id="username" name="username" autocomplete="username" pattern="[A-Za-z0-9_]{3,24}" minlength="3" maxlength="24" required /><small>3–24 letters, numbers, or underscores.</small>
+          <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required />
+          <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="12" required /><small>Use at least 12 characters.</small>
+          <label for="confirmPassword">Confirm password</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required />
+          <button class="account-submit" type="submit">Create account <span>↗</span></button>
         </form>
-        <div class="auth-links">
-          <span>Already a member? <a href="login.html">Log in</a></span
-          ><a href="mailto:hackathon@stjohn.edu.et"
-            >Questions? Contact the club</a
-          >
-        </div>
+        <div class="auth-links"><span>Already a member? <a href="login.html">Log in</a></span><a href="mailto:hackathon@stjohn.edu.et">Questions? Contact the club</a></div>
       </section>
     </main>
-    <footer class="account-footer">
-      <a href="index.html">← Return to the public website</a
-      ><span>Browsing public content never requires an account.</span>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js"></script>
-    <script src="auth.js" defer></script>
+    <footer class="account-footer"><a href="index.html">← Return to the public website</a><span>Browsing public content never requires an account.</span></footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="auth.js" defer></script>
   </body>
 </html>
