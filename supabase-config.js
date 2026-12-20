@@ -1,4 +1,1 @@
-window.STJHACKS_SUPABASE_CONFIG = Object.freeze({
-  url: "",
-  anonKey: "",
-});
+window.STJHACKS_SUPABASE_CONFIG = { url: "https://szaiotcriqcxvgcukocr.supabase.co", anonKey: "sb_publishable_meq_dy3K8CUe-n24tMeXmA_9X9u16L0" };
