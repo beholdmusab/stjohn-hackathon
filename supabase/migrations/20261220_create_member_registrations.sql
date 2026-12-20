@@ -17,7 +17,7 @@ alter table public.member_registrations enable row level security;
 revoke all on public.member_registrations from anon, authenticated;
 grant insert on public.member_registrations to anon;
 grant select on public.member_registrations to authenticated;
-grant update (status) on public.member_registrations to authenticated;
+grant update on public.member_registrations to authenticated;
 drop policy if exists member_registrations_public_insert on public.member_registrations;
 create policy member_registrations_public_insert on public.member_registrations for insert to anon with check(status='new');
 drop policy if exists member_registrations_admin_select on public.member_registrations;
