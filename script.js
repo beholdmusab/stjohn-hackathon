@@ -1,6 +1,25 @@
 const hackathons = [];
 const projects = [];
 
+function showCarouselSkeletons(name) {
+  const shell = document.querySelector(`[data-carousel="${name}"]`);
+  const track = shell?.querySelector("[data-track]");
+  const viewport = shell?.querySelector("[data-viewport]");
+  const emptyState = shell?.querySelector(`[data-empty="${name}"]`);
+  const skeletonTemplate = document.querySelector(`#${name}-skeleton-template`);
+  if (!shell || !track || !viewport || !emptyState || !skeletonTemplate) return;
+
+  shell.dataset.state = "loading";
+  shell.classList.remove("has-items");
+  viewport.setAttribute("aria-busy", "true");
+  track.replaceChildren();
+  emptyState.hidden = true;
+  for (let index = 0; index < 5; index += 1) {
+    track.append(skeletonTemplate.content.firstElementChild.cloneNode(true));
+  }
+  updateCarouselControls(shell);
+}
+
 function renderShowcase(name, items) {
   const shell = document.querySelector(`[data-carousel="${name}"]`);
   if (!shell) return;
@@ -14,6 +33,8 @@ function renderShowcase(name, items) {
 
   track.replaceChildren();
   emptyState.hidden = items.length > 0;
+  shell.dataset.state = items.length > 0 ? "ready" : "empty";
+  shell.querySelector("[data-viewport]").setAttribute("aria-busy", "false");
   if (items.length === 0) track.append(emptyState);
   items.forEach((item) => {
     const card = template.content.firstElementChild.cloneNode(true);
@@ -117,8 +138,19 @@ document.querySelectorAll("[data-carousel]").forEach((shell) => {
   window.addEventListener("resize", () => updateCarouselControls(shell));
 });
 
-renderShowcase("hackathons", hackathons);
-renderShowcase("projects", projects);
+async function loadShowcases() {
+  showCarouselSkeletons("hackathons");
+  showCarouselSkeletons("projects");
+
+  const [loadedHackathons, loadedProjects] = await Promise.all([
+    Promise.resolve(hackathons),
+    Promise.resolve(projects),
+  ]);
+  renderShowcase("hackathons", loadedHackathons);
+  renderShowcase("projects", loadedProjects);
+}
+
+loadShowcases();
 
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNavigation = document.querySelector(".main-nav");
@@ -223,6 +255,9 @@ function requestPagePositionUpdate() {
 window.addEventListener("scroll", requestPagePositionUpdate, { passive: true });
 window.addEventListener("resize", requestPagePositionUpdate);
 updatePagePosition();
+
+const copyrightYear = document.querySelector("#copyright-year");
+if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
 
 const revealItems = document.querySelectorAll("[data-reveal]");
 if ("IntersectionObserver" in window && revealItems.length) {

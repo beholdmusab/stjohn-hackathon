@@ -27,8 +27,8 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   background-image:
-    linear-gradient(rgba(23, 23, 22, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 23, 22, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(23, 23, 22, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 23, 22, 0.075) 1px, transparent 1px);
   background-size: 44px 44px;
   background-attachment: fixed;
   font-family: var(--sans);
@@ -477,7 +477,7 @@ textarea:focus-visible {
 }
 .club-section {
   padding: 103px 0 105px;
-  background: rgba(255, 254, 250, 0.78);
+  background: rgba(255, 254, 250, 0.56);
 }
 .section-heading {
   display: grid;
@@ -587,7 +587,7 @@ textarea:focus-visible {
 .hackathon-section {
   padding: 98px 0 105px;
   color: var(--white);
-  background: rgba(23, 23, 22, 0.96);
+  background: rgba(23, 23, 22, 0.94);
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
@@ -882,7 +882,7 @@ textarea:focus-visible {
 
 .project-section {
   padding: 100px 0 108px;
-  background-color: rgba(236, 234, 227, 0.88);
+  background-color: rgba(236, 234, 227, 0.64);
 }
 .project-heading h2 em {
   color: var(--green);
@@ -1086,7 +1086,7 @@ textarea:focus-visible {
 
 .community-section {
   padding: 104px 0 100px;
-  background: rgba(255, 254, 250, 0.77);
+  background: rgba(255, 254, 250, 0.56);
 }
 .community-top {
   display: grid;
@@ -1161,7 +1161,7 @@ textarea:focus-visible {
 
 .join-section {
   padding: 0 5.2% 92px;
-  background: rgba(255, 254, 250, 0.77);
+  background: rgba(255, 254, 250, 0.56);
 }
 .join-panel {
   min-height: 360px;
@@ -1265,7 +1265,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 27px;
   border-top: 1px solid #dedbd2;
-  background: rgba(245, 243, 238, 0.78);
+  background: rgba(245, 243, 238, 0.52);
 }
 .footer-brand {
   width: max-content;
@@ -2037,5 +2037,425 @@ textarea:focus-visible {
   [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+}
+
+.nav-contact {
+  color: #55544e;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 160ms ease;
+}
+.nav-contact:hover {
+  color: var(--orange-dark);
+}
+.starter-resources {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1.1fr repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.resources-heading {
+  padding: 18px 20px 18px 0;
+  align-self: center;
+}
+.resources-heading .section-kicker {
+  margin-bottom: 7px;
+}
+.resources-heading h3 {
+  margin: 0;
+  font: 600 16px var(--display);
+}
+.starter-resources > a {
+  min-height: 82px;
+  padding: 14px 15px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  border-left: 1px solid var(--line);
+  transition: background 160ms ease;
+}
+.starter-resources > a:hover {
+  background: rgba(243, 111, 67, 0.1);
+}
+.starter-resources > a span {
+  color: #77756e;
+  font: 7px var(--mono);
+}
+.starter-resources > a strong {
+  padding-right: 20px;
+  font: 600 13px var(--display);
+}
+.starter-resources > a b {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  color: var(--orange-dark);
+  font-size: 11px;
+}
+
+.carousel-skeleton {
+  flex: 0 0 330px;
+  min-height: 400px;
+  overflow: hidden;
+  border: 1px solid #4d4d48;
+  background: #222220;
+  scroll-snap-align: start;
+}
+.project-skeleton {
+  flex-basis: 360px;
+  min-height: 440px;
+  border-color: #b9b8ae;
+  background: #f8f7f2;
+}
+.skeleton-media,
+.skeleton-line,
+.skeleton-link,
+.skeleton-tags i {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  background: rgba(150, 150, 145, 0.2);
+}
+.skeleton-media {
+  height: 178px;
+  background-color: #3a3a37;
+}
+.project-skeleton .skeleton-media {
+  height: 195px;
+  background-color: #d3d4ce;
+}
+.skeleton-media::after,
+.skeleton-line::after,
+.skeleton-link::after,
+.skeleton-tags i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.11),
+    transparent
+  );
+  animation: skeleton-sheen 1.65s ease-in-out infinite;
+}
+.project-skeleton .skeleton-media::after,
+.project-skeleton .skeleton-line::after,
+.project-skeleton .skeleton-tags i::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(30, 30, 30, 0.07),
+    transparent
+  );
+}
+.skeleton-copy {
+  min-height: 220px;
+  padding: 18px 19px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+}
+.project-skeleton .skeleton-copy {
+  min-height: 244px;
+  padding: 20px;
+}
+.skeleton-line {
+  height: 9px;
+  border-radius: 2px;
+}
+.skeleton-label {
+  width: 75px;
+  height: 7px;
+}
+.skeleton-title {
+  width: 76%;
+  height: 23px;
+  margin-top: 2px;
+}
+.project-skeleton .skeleton-title {
+  height: 25px;
+}
+.skeleton-description {
+  width: 92%;
+  height: 8px;
+}
+.skeleton-description.short {
+  width: 61%;
+}
+.skeleton-link {
+  width: 112px;
+  height: 10px;
+  margin-top: auto;
+}
+.project-skeleton .skeleton-tags {
+  margin-top: 3px;
+  display: flex;
+  gap: 6px;
+}
+.skeleton-tags i {
+  width: 44px;
+  height: 20px;
+  border: 1px solid rgba(100, 100, 95, 0.16);
+  border-radius: 2px;
+}
+@keyframes skeleton-sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.faq-block {
+  margin-top: 52px;
+  border-top: 1px solid var(--line);
+}
+.faq-heading {
+  padding: 25px 0 17px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+.faq-heading h3 {
+  margin: 0;
+  font: 600 20px var(--display);
+}
+.faq-block details {
+  border-top: 1px solid var(--line);
+}
+.faq-block summary {
+  padding: 15px 34px 15px 0;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+  font: 600 13px var(--display);
+}
+.faq-block summary::-webkit-details-marker {
+  display: none;
+}
+.faq-block summary::after {
+  content: "+";
+  position: absolute;
+  top: 13px;
+  right: 5px;
+  color: var(--orange-dark);
+  font: 18px var(--sans);
+  transition: transform 160ms ease;
+}
+.faq-block details[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq-block details p {
+  max-width: 720px;
+  margin: -2px 0 16px;
+  color: #626059;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.contact-section {
+  padding: 0 5.2% 72px;
+  background: rgba(245, 243, 238, 0.52);
+}
+.contact-panel {
+  width: min(1320px, 100%);
+  min-height: 225px;
+  margin: auto;
+  padding: 32px 5.3%;
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  align-items: center;
+  gap: 26px;
+  color: white;
+  background: var(--ink);
+}
+.contact-marker {
+  align-self: start;
+  color: #c3c1b9;
+}
+.contact-marker > span,
+.contact-email span {
+  color: var(--orange);
+}
+.contact-marker i {
+  background: #77756e;
+}
+.contact-copy h2 {
+  margin: 0;
+  font: 600 39px/1.05 var(--display);
+}
+.contact-copy h2 em {
+  color: var(--orange);
+  font-style: normal;
+}
+.contact-copy p {
+  max-width: 390px;
+  margin: 12px 0 0;
+  color: #c7c5be;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.contact-email {
+  padding: 13px 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #696861;
+  font: 500 12px var(--mono);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+.contact-email:hover {
+  border-color: var(--orange);
+  background: #282825;
+}
+.site-footer {
+  display: block;
+  padding-top: 0;
+}
+.footer-main,
+.footer-bottom {
+  width: min(1320px, 100%);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.footer-main {
+  min-height: 88px;
+  border-bottom: 1px solid var(--line);
+}
+.site-footer > .footer-main > p {
+  max-width: 360px;
+}
+.footer-email {
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.footer-email:hover,
+.footer-nav a:hover {
+  color: var(--orange-dark);
+}
+.footer-bottom {
+  min-height: 52px;
+  flex-wrap: wrap;
+  color: #716f67;
+  font: 8px var(--mono);
+}
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.footer-bottom > a {
+  font-weight: 500;
+}
+.footer-nav a,
+.footer-email,
+.contact-email {
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+
+@media (max-width: 1080px) {
+  .starter-resources {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .resources-heading {
+    grid-column: 1 / -1;
+    padding: 17px 0 12px;
+  }
+  .starter-resources > a:first-of-type {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-contact {
+    padding: 12px 0;
+    border-bottom: 1px solid #e8e5dd;
+    font-size: 12px;
+  }
+  .starter-resources {
+    margin-top: 30px;
+    grid-template-columns: 1fr;
+  }
+  .resources-heading {
+    grid-column: auto;
+    padding: 18px 0 14px;
+  }
+  .starter-resources > a,
+  .starter-resources > a:first-of-type {
+    min-height: 68px;
+    padding-inline: 5px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  .resources-heading h3 {
+    font-size: 15px;
+  }
+  .faq-block {
+    margin-top: 37px;
+  }
+  .faq-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .faq-heading h3 {
+    font-size: 18px;
+  }
+  .contact-section {
+    padding: 0 18px 55px;
+  }
+  .contact-panel {
+    padding: 24px 21px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .contact-copy h2 {
+    font-size: 34px;
+  }
+  .contact-email {
+    width: fit-content;
+    max-width: 100%;
+    padding: 11px 10px;
+    gap: 10px;
+    font-size: clamp(9px, 2.8vw, 12px);
+  }
+  .footer-main,
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .footer-main {
+    padding: 21px 0;
+  }
+  .site-footer > .footer-main > p {
+    max-width: 330px;
+  }
+  .footer-bottom {
+    padding: 16px 0 5px;
+  }
+  .footer-nav {
+    gap: 10px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-skeleton *,
+  .carousel-skeleton *::after {
+    animation: none !important;
   }
 }
