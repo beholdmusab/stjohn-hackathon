@@ -5,190 +5,310 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="STJHacks is St. John's student community for coding, design, and collaborative building."
+      content="St. John's Hackathon Club is a student community for experimenting, collaborating, and building useful things."
     />
-    <title>STJHacks — St. John's Hackathon Club</title>
+    <meta name="theme-color" content="#4c1c2d" />
+    <title>St. John's Hackathon Club | Ideas, made tangible</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="site.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="index.html" aria-label="STJHacks home">
-        <span class="brand-mark">&lt;/&gt;</span>
-        <span>STJ<span>HACKS</span></span>
+    <header class="site-header" id="home">
+      <a class="brand" href="#home" aria-label="St. John's Hackathon Club home">
+        <img
+          class="brand-mark"
+          src="https://www.stjohn.edu.et/api/media?url=https%3A%2F%2Fglobal.stjohn.edu.et%2Fglobal-assets%2Flogo.png"
+          alt=""
+          width="42"
+          height="42"
+        />
+        <span class="brand-name"
+          >St. John's <strong>Hackathon Club</strong></span
+        >
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      >
+        <span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#hackathons">Hackathons</a>
+        <a href="#projects">Projects</a>
         <a href="#about">About</a>
-        <a href="#events">Events</a>
-        <a href="#tracks">Get started</a>
+        <a class="nav-join" href="register.html"
+          >Join / Participate <span>↗</span></a
+        >
       </nav>
-      <a class="nav-cta" href="register.html">Register <span>↗</span></a>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> St. John's hackathon club</p>
-          <h1>Build.<br /><em>Learn.</em> Repeat.</h1>
-          <p class="hero-text">
-            A welcoming student community for anyone who wants to code, design,
-            or solve real problems—no experience required.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="register.html"
-              >Join the spring hackathon <span>→</span></a
-            >
-            <a class="text-link" href="#about">What we do <span>↓</span></a>
-          </div>
-        </div>
-
-        <div class="hero-art" aria-label="Decorative code card">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="code-card">
-            <div class="code-card-top">
-              <i></i><i></i><i></i><span>our-club.js</span>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div class="hero-copy" data-reveal>
+            <p class="eyebrow eyebrow-light">
+              <span></span> A student community at St. John's
+            </p>
+            <h1 id="hero-title">Curiosity,<br /><em>made tangible.</em></h1>
+            <p class="hero-description">
+              A place to try ideas, learn by making, and build useful things
+              alongside people who are curious too.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-gold" href="register.html"
+                >Find your place <span>↗</span></a
+              >
+              <a class="hero-secondary" href="#hackathons"
+                >Explore the club <span>↓</span></a
+              >
             </div>
-            <pre><code><span class="pink">const</span> club = {
-  welcome: <span class="lime">"everyone"</span>,
-  experience: <span class="lime">"all levels"</span>,
-  goal: <span class="cyan">"learn together"</span>
-};
-
-club.<span class="pink">build</span>(
-  <span class="lime">"your next idea"</span>
-);</code></pre>
-            <div class="code-status"><span>●</span> ideas in progress</div>
+            <p class="hero-index">
+              STJHC <span>·</span> STUDENT-LED <span>·</span> OPEN TO IDEAS
+            </p>
           </div>
-          <div class="floating-tag tag-one">#beginners</div>
-          <div class="floating-tag tag-two">#builders</div>
+
+          <figure class="hero-image" data-reveal>
+            <img
+              src="https://www.stjohn.edu.et/api/media?url=https%3A%2F%2Fglobal.stjohn.edu.et%2Fglobal-assets%2Fhome%2Fhero-campus.jpg"
+              alt="The St. John Baptist De La Salle Catholic School campus"
+              fetchpriority="high"
+            />
+            <figcaption>
+              <span>ROOTED AT ST. JOHN</span>
+              <span>ADDIS ABABA <b>↗</b></span>
+            </figcaption>
+            <span class="image-stamp" aria-hidden="true"
+              >MAKE<br />TOGETHER</span
+            >
+          </figure>
+        </div>
+        <div class="hero-bottomline" aria-hidden="true">
+          <span>IDEA → EXPERIMENT → SOMETHING REAL</span><span>01 / 04</span>
         </div>
       </section>
 
-      <section class="ticker" aria-label="Club values">
-        <div class="ticker-track">
-          <span>NO EXPERIENCE NEEDED</span><b>✦</b
-          ><span>BUILD SOMETHING USEFUL</span><b>✦</b
-          ><span>LEARN WITH A TEAM</span><b>✦</b>
-          <span>NO EXPERIENCE NEEDED</span><b>✦</b
-          ><span>BUILD SOMETHING USEFUL</span><b>✦</b
-          ><span>LEARN WITH A TEAM</span><b>✦</b>
-        </div>
+      <section class="build-rhythm" aria-label="How we build">
+        <p class="section-kicker">A simple rhythm</p>
+        <ol>
+          <li><span>01</span> Notice</li>
+          <li><span>02</span> Make</li>
+          <li><span>03</span> Share</li>
+        </ol>
+        <p class="rhythm-note">Small starts count.</p>
       </section>
 
-      <section class="about section" id="about">
-        <div>
-          <p class="section-label">01 / ABOUT STJHACKS</p>
-          <h2>A student lab for<br /><em>big little ideas.</em></h2>
-        </div>
-        <div class="about-copy">
-          <p>
-            STJHacks is where students turn curiosity into working projects.
-            Come to weekly meetups, find teammates, learn a new tool, and enter
-            the annual spring hackathon.
-          </p>
-          <div class="stats">
-            <div><strong>All</strong><span>grades welcome</span></div>
-            <div><strong>Weekly</strong><span>club meetups</span></div>
-            <div><strong>Zero</strong><span>experience required</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="events section" id="events">
-        <div class="section-heading">
+      <section
+        class="showcase section"
+        id="hackathons"
+        aria-labelledby="hackathons-title"
+      >
+        <div class="section-heading" data-reveal>
           <div>
-            <p class="section-label">02 / CLUB CALENDAR</p>
-            <h2>Meetups &amp; <em>hackathons</em></h2>
+            <p class="section-kicker">01 / COME BUILD</p>
+            <h2 id="hackathons-title">Hackathons <em>&amp; challenges</em></h2>
           </div>
-          <a class="text-link" href="register.html"
-            >Register now <span>→</span></a
-          >
+          <p class="section-intro">
+            A shared prompt. A team. Room to try something new.
+          </p>
         </div>
-        <div class="event-grid">
-          <article class="event-card event-featured">
-            <div class="event-date"><strong>24</strong><span>APR</span></div>
-            <div class="event-info">
-              <p>SPRING HACKATHON · 9:00 AM–9:00 PM</p>
-              <h3>STJHacks Spring Build</h3>
-              <span>Innovation Lab · Teams of 2–4 · Beginners welcome</span>
-            </div>
-            <a
-              href="register.html"
-              aria-label="Register for STJHacks Spring Build"
-              >↗</a
+        <div class="carousel-shell" data-carousel="hackathons">
+          <div class="carousel-controls" aria-label="Hackathon cards" hidden>
+            <button
+              type="button"
+              data-direction="previous"
+              aria-label="Scroll hackathons left"
             >
-          </article>
-          <article class="event-card">
-            <div class="event-date"><small>MAR</small><strong>07</strong></div>
-            <div class="event-info">
-              <p>BEGINNER WORKSHOP · 3:30 PM</p>
-              <h3>Build Your First Website</h3>
-              <span>HTML, CSS, and Git · Bring a laptop</span>
+              ←
+            </button>
+            <button
+              type="button"
+              data-direction="next"
+              aria-label="Scroll hackathons right"
+            >
+              →
+            </button>
+          </div>
+          <div
+            class="carousel-viewport"
+            data-viewport
+            tabindex="0"
+            aria-label="Hackathon showcase"
+          >
+            <div
+              class="carousel-track"
+              data-track="hackathons"
+              aria-live="polite"
+            ></div>
+          </div>
+          <div class="empty-state empty-hackathons" data-empty="hackathons">
+            <div class="empty-mark" aria-hidden="true">
+              <span>?</span><i></i>
             </div>
-            <a href="#tracks" aria-label="Learn about getting started">↗</a>
-          </article>
-          <article class="event-card">
-            <div class="event-date"><small>MAR</small><strong>21</strong></div>
-            <div class="event-info">
-              <p>TEAM NIGHT · 4:00 PM</p>
-              <h3>Pitch, Prototype, Play</h3>
-              <span>Practice ideas and find teammates</span>
+            <div>
+              <p class="empty-label">THE NEXT QUESTION IS OPEN</p>
+              <h3>No hackathons listed right now.</h3>
+              <p>When a challenge is ready, this is where its story begins.</p>
             </div>
-            <a href="#tracks" aria-label="Learn about forming a team">↗</a>
-          </article>
+            <span class="empty-index" aria-hidden="true">H / 01</span>
+          </div>
         </div>
       </section>
 
-      <section class="tracks section" id="tracks">
-        <p class="section-label">03 / GET INVOLVED</p>
-        <h2>Find your <em>starting point.</em></h2>
-        <div class="track-grid">
-          <article>
-            <span>01</span>
-            <div class="track-icon">&lt;/&gt;</div>
-            <h3>Attend a workshop</h3>
-            <p>
-              Learn HTML, CSS, JavaScript, Git, and other practical tools in
-              guided sessions.
-            </p>
-          </article>
-          <article>
-            <span>02</span>
-            <div class="track-icon">◇</div>
-            <h3>Join a project</h3>
-            <p>
-              Find a team, choose a challenge, and build an app, game, website,
-              or data project.
-            </p>
-          </article>
-          <article>
-            <span>03</span>
-            <div class="track-icon">+</div>
-            <h3>Become a mentor</h3>
-            <p>
-              Share what you know, support a new coder, and help the club grow
-              responsibly.
-            </p>
-          </article>
+      <section
+        class="showcase projects-section section"
+        id="projects"
+        aria-labelledby="projects-title"
+      >
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="section-kicker">02 / MADE HERE</p>
+            <h2 id="projects-title">Ideas in <em>the making</em></h2>
+          </div>
+          <p class="section-intro">
+            A growing shelf for things our members dream up and build.
+          </p>
+        </div>
+        <div class="carousel-shell" data-carousel="projects">
+          <div class="carousel-controls" aria-label="Project cards" hidden>
+            <button
+              type="button"
+              data-direction="previous"
+              aria-label="Scroll projects left"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              data-direction="next"
+              aria-label="Scroll projects right"
+            >
+              →
+            </button>
+          </div>
+          <div
+            class="carousel-viewport"
+            data-viewport
+            tabindex="0"
+            aria-label="Member project showcase"
+          >
+            <div
+              class="carousel-track"
+              data-track="projects"
+              aria-live="polite"
+            ></div>
+          </div>
+          <div class="empty-state empty-projects" data-empty="projects">
+            <div class="project-ghost" aria-hidden="true">
+              <span>YOUR<br />NEXT<br /><em>BUILD</em></span>
+              <i></i><b></b>
+            </div>
+            <div>
+              <p class="empty-label">THE PROJECT SHELF</p>
+              <h3>Open space for what comes next.</h3>
+              <p>
+                Member work will live here, with a page for every project and
+                the people behind it.
+              </p>
+            </div>
+            <span class="empty-index" aria-hidden="true">P / 01</span>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="about-section section"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="about-aside" data-reveal>
+          <p class="section-kicker">03 / ABOUT THE CLUB</p>
+          <span class="about-seal" aria-hidden="true">S<span>·</span>J</span>
+        </div>
+        <div class="about-copy" data-reveal>
+          <h2 id="about-title">
+            Good ideas get<br /><em>better together.</em>
+          </h2>
+          <p>
+            St. John's Hackathon Club brings students together to experiment
+            with code, design, and ideas shaped by everyday life. Beginners
+            belong here; so do experienced builders. We learn side by side and
+            make things with purpose.
+          </p>
+          <a class="inline-link" href="register.html"
+            >Come build with us <span>↗</span></a
+          >
         </div>
       </section>
     </main>
 
-    <footer>
-      <a class="brand" href="index.html"
-        ><span class="brand-mark">&lt;/&gt;</span
-        ><span>STJ<span>HACKS</span></span></a
-      >
-      <p>Open minds. Shared skills. Real projects.</p>
-      <a href="mailto:stjhacks@stjohnschool.edu">Contact the club ↗</a>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div>
+          <p class="section-kicker">ST. JOHN'S HACKATHON CLUB</p>
+          <h2>Bring a question.<br /><em>Leave with a start.</em></h2>
+        </div>
+        <a class="button button-gold" href="register.html"
+          >Join / Participate <span>↗</span></a
+        >
+      </div>
+      <div class="footer-bottom">
+        <a
+          class="footer-school"
+          href="https://stjohn.edu.et"
+          target="_blank"
+          rel="noreferrer"
+          >A student community at St. John <span>↗</span></a
+        >
+        <div>
+          <a href="mailto:info@stjohn.edu.et">Contact the school</a
+          ><a href="https://stjohn.edu.et" target="_blank" rel="noreferrer"
+            >School website</a
+          >
+        </div>
+        <span>ADDIS ABABA, ETHIOPIA</span>
+      </div>
     </footer>
-    <script src="script.js"></script>
+
+    <template id="hackathon-card-template">
+      <a class="carousel-card hackathon-card" href="#">
+        <span class="card-index" data-field="index"></span>
+        <div class="card-copy">
+          <p class="card-category" data-field="category"></p>
+          <h3 data-field="title"></h3>
+          <p class="card-description" data-field="description"></p>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+    </template>
+    <template id="project-card-template">
+      <a class="carousel-card project-card" href="#">
+        <div class="project-visual">
+          <img data-field="image" alt="" loading="lazy" /><span
+            data-field="visual-label"
+          ></span>
+        </div>
+        <div class="project-card-copy">
+          <p class="card-category" data-field="category"></p>
+          <h3 data-field="title"></h3>
+          <p class="card-description" data-field="description"></p>
+          <ul
+            class="tech-list"
+            data-field="technologies"
+            aria-label="Technologies used"
+          ></ul>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+    </template>
+    <script src="script.js" defer></script>
   </body>
 </html>
