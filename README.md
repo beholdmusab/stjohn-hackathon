@@ -23,11 +23,13 @@ Open http://localhost:3000.
 Public anon config is in `src/lib/supabase.js` with safe env overrides:
 
 ```bash
-NEXT_PUBLIC_SUPABASE_URL=...
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-See `SUPABASE_SETUP.md` and `supabase/` for schema/migrations. If Supabase is unavailable, the homepage falls back to `public/data/*.json` (currently empty) and empty-state UI remains.
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` is still accepted as a fallback. The browser and middleware helpers live in `src/utils/supabase/`; middleware refreshes auth cookies on every request.
+
+Copy `.env.example` to `.env.local` for local overrides. See `SUPABASE_SETUP.md` and `supabase/` for schema/migrations. If Supabase is unavailable, the homepage falls back to `public/data/*.json` (currently empty) and empty-state UI remains.
 
 ## Design + assets
 

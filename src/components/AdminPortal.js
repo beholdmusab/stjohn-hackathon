@@ -2,27 +2,35 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getSupabase } from "@/lib/supabase";
+import { getSupabaseAdmin } from "@/lib/supabase";
 import BrandMark from "./BrandMark";
 
 const statuses = ["new", "reviewed", "accepted", "declined"];
+
+function hasOrganizerRole(user) {
+  return ["organizer", "admin"].includes(user?.app_metadata?.role);
+}
 
 export default function AdminPortal() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState(null);
-  const [session, setSession] = useState(null);
+  const [user, setUser] = useState(null);
   const [registrations, setRegistrations] = useState([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const db = getSupabase();
+  const db = getSupabaseAdmin();
 
   useEffect(() => {
     if (!db) return;
     db.auth.getSession().then(({ data }) => {
-      const found = data?.session;
-      if (found?.user?.email) setSession(found.user.email);
+      const found = data?.session?.user;
+      if (hasOrganizerRole(found)) {
+        setUser(found);
+      } else if (found) {
+        db.auth.signOut();
+      }
     });
   }, [db]);
 
@@ -38,9 +46,9 @@ export default function AdminPortal() {
   };
 
   useEffect(() => {
-    if (session) loadRegistrations();
+    if (user) loadRegistrations();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session]);
+  }, [user]);
 
   const login = async (event) => {
     event.preventDefault();
@@ -55,24 +63,19 @@ export default function AdminPortal() {
       setMessage({ text: error.message, kind: "error" });
       return;
     }
-    const organizerEmail = data.user?.email;
-    const { data: allowed, error: allowedError } = await db
-      .from("organizer_accounts")
-      .select("email")
-      .eq("email", organizerEmail)
-      .maybeSingle();
-    if (allowedError || !allowed) {
+    const signedInUser = data.user;
+    if (!hasOrganizerRole(signedInUser)) {
       await db.auth.signOut();
-      setMessage({ text: "This account is not an organizer account.", kind: "error" });
+      setMessage({ text: "This account does not have organizer access.", kind: "error" });
       return;
     }
-    setSession(organizerEmail);
+    setUser(signedInUser);
     setMessage(null);
   };
 
   const signOut = async () => {
     await db?.auth.signOut();
-    setSession(null);
+    setUser(null);
     setRegistrations([]);
   };
 
@@ -89,7 +92,7 @@ export default function AdminPortal() {
 
   return (
     <main className="admin-main">
-      {!session ? (
+      {!user ? (
         <section className="admin-panel admin-login">
           <p className="section-kicker">STJHC / ORGANIZER PORTAL</p>
           <h1>Sign in to manage registrations.</h1>
