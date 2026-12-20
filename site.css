@@ -25,7 +25,12 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(23, 23, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 23, 22, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-attachment: fixed;
   font-family: var(--sans);
 }
 a {
@@ -224,11 +229,7 @@ textarea:focus-visible {
 .hero {
   position: relative;
   overflow: hidden;
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(rgba(23, 23, 22, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 23, 22, 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
+  background-color: transparent;
 }
 .hero-inner {
   width: min(1320px, 89.6%);
@@ -476,7 +477,7 @@ textarea:focus-visible {
 }
 .club-section {
   padding: 103px 0 105px;
-  background: var(--white);
+  background: rgba(255, 254, 250, 0.78);
 }
 .section-heading {
   display: grid;
@@ -586,7 +587,12 @@ textarea:focus-visible {
 .hackathon-section {
   padding: 98px 0 105px;
   color: var(--white);
-  background: var(--ink);
+  background: rgba(23, 23, 22, 0.96);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-attachment: fixed;
 }
 .dark-heading {
   grid-template-columns: 130px 1.2fr 0.8fr;
@@ -667,6 +673,7 @@ textarea:focus-visible {
   scrollbar-width: thin;
   touch-action: pan-y;
   cursor: grab;
+  scrollbar-gutter: stable;
 }
 .carousel-viewport.is-dragging {
   cursor: grabbing;
@@ -680,27 +687,37 @@ textarea:focus-visible {
   gap: 17px;
 }
 .empty-state {
-  min-height: 320px;
-  display: grid;
-  align-items: stretch;
+  flex: 0 0 330px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
+  scroll-snap-align: start;
 }
 .empty-state[hidden] {
   display: none;
 }
 .empty-hackathons {
-  grid-template-columns: 0.82fr 1.18fr;
   border: 1px solid #4d4d48;
   background: #222220;
 }
 .empty-hack-art {
-  min-height: 320px;
+  height: 178px;
+  min-height: 178px;
   position: relative;
   overflow: hidden;
   display: grid;
   place-items: center;
   color: var(--ink);
-  background: var(--orange);
+  background: #373633;
+}
+.empty-hack-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.45) brightness(0.88);
 }
 .empty-hack-art::before,
 .empty-hack-art::after {
@@ -708,7 +725,7 @@ textarea:focus-visible {
   position: absolute;
   width: 240px;
   height: 240px;
-  border: 1px solid rgba(23, 23, 22, 0.27);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
 }
 .empty-hack-art::after {
@@ -718,7 +735,9 @@ textarea:focus-visible {
 .empty-hack-art span {
   position: relative;
   z-index: 1;
-  font: 600 172px/0.8 var(--display);
+  color: var(--orange);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.48);
+  font: 600 100px/0.8 var(--display);
 }
 .empty-hack-art i,
 .empty-hack-art b {
@@ -726,7 +745,7 @@ textarea:focus-visible {
   z-index: 2;
   width: 12px;
   height: 12px;
-  background: var(--ink);
+  background: var(--orange);
   transform: rotate(45deg);
 }
 .empty-hack-art i {
@@ -741,40 +760,44 @@ textarea:focus-visible {
   background: var(--white);
 }
 .empty-hack-copy {
-  padding: 38px clamp(25px, 5vw, 68px);
-  align-self: center;
+  flex: 1;
+  padding: 18px 19px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .empty-label {
-  margin: 0 0 15px;
+  margin: 0 0 10px;
   color: var(--orange);
   font-size: 8px;
 }
 .empty-hack-copy h3,
 .empty-project-copy h3 {
   margin: 0;
-  font: 600 38px/1.05 var(--display);
+  font: 600 24px/1.05 var(--display);
 }
 .empty-hack-copy > p:not(.empty-label),
 .empty-project-copy > p:not(.empty-label) {
   max-width: 430px;
-  margin: 14px 0 0;
+  margin: 9px 0 0;
   color: #cfcec8;
-  font-size: 12px;
-  line-height: 1.75;
+  font-size: 10px;
+  line-height: 1.6;
 }
 .empty-rule {
-  margin-top: 27px;
-  padding-top: 11px;
+  margin-top: auto;
+  padding-top: 10px;
   display: block;
+  width: 100%;
   border-top: 1px solid #55554f;
   color: #b0aea8;
   font-size: 8px;
 }
 .hackathon-card {
-  flex: 0 0 min(600px, 74vw);
+  flex: 0 0 330px;
   min-height: 400px;
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid #50504b;
   color: var(--white);
@@ -789,7 +812,8 @@ textarea:focus-visible {
   transform: translateY(-5px);
 }
 .hack-card-visual {
-  min-height: 100%;
+  height: 178px;
+  min-height: 178px;
   position: relative;
   overflow: hidden;
   background: #393936;
@@ -823,8 +847,11 @@ textarea:focus-visible {
   text-transform: uppercase;
 }
 .hack-card-copy {
-  padding: 28px;
-  align-self: center;
+  flex: 1;
+  padding: 17px 19px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .hack-card-copy > p:first-child {
   color: var(--orange);
@@ -832,18 +859,19 @@ textarea:focus-visible {
   text-transform: uppercase;
 }
 .hack-card-copy h3 {
-  margin: 15px 0 0;
-  font: 600 29px/1.1 var(--display);
+  margin: 9px 0 0;
+  font: 600 22px/1.1 var(--display);
 }
 .card-description {
-  margin: 11px 0 0;
+  margin: 8px 0 0;
   color: #c7c5be;
-  font-size: 12px;
+  font-size: 10px;
   line-height: 1.6;
 }
 .card-details,
 .project-details {
-  margin-top: 25px;
+  margin-top: auto;
+  padding-top: 13px;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -854,12 +882,7 @@ textarea:focus-visible {
 
 .project-section {
   padding: 100px 0 108px;
-  background-color: #eceae3;
-  background-image: linear-gradient(
-    rgba(23, 23, 22, 0.035) 1px,
-    transparent 1px
-  );
-  background-size: 100% 38px;
+  background-color: rgba(236, 234, 227, 0.88);
 }
 .project-heading h2 em {
   color: var(--green);
@@ -883,13 +906,14 @@ textarea:focus-visible {
   background: var(--green);
 }
 .empty-projects {
-  min-height: 370px;
-  grid-template-columns: 1fr 1fr;
+  flex-basis: 360px;
+  min-height: 440px;
   border: 1px solid #b9b8ae;
   background: #f8f7f2;
 }
 .project-empty-visual {
-  min-height: 370px;
+  height: 195px;
+  min-height: 195px;
   position: relative;
   overflow: hidden;
   padding: 24px;
@@ -898,6 +922,14 @@ textarea:focus-visible {
   justify-content: space-between;
   color: white;
   background: var(--green);
+}
+.project-empty-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.35) brightness(0.84);
 }
 .project-empty-visual::before {
   content: "";
@@ -909,6 +941,12 @@ textarea:focus-visible {
     linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: linear-gradient(135deg, black, transparent 70%);
+}
+.project-empty-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 39, 32, 0.38);
 }
 .project-empty-kicker,
 .project-empty-visual small {
@@ -946,20 +984,24 @@ textarea:focus-visible {
   border-color: #f4bd6e;
 }
 .project-empty-copy {
-  padding: 35px clamp(24px, 4vw, 54px);
-  align-self: center;
+  flex: 1;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .project-empty-copy .empty-label {
   color: var(--green);
 }
 .project-empty-copy h3 {
   color: var(--ink);
-  font-size: 31px;
+  font-size: 22px;
 }
 .project-empty-copy > p:not(.empty-label) {
   color: #65645e;
 }
 .project-empty-copy .empty-rule {
+  margin-top: auto;
   border-color: #c6c4b8;
   color: #6f6e67;
 }
@@ -1044,7 +1086,7 @@ textarea:focus-visible {
 
 .community-section {
   padding: 104px 0 100px;
-  background: var(--white);
+  background: rgba(255, 254, 250, 0.77);
 }
 .community-top {
   display: grid;
@@ -1119,7 +1161,7 @@ textarea:focus-visible {
 
 .join-section {
   padding: 0 5.2% 92px;
-  background: var(--white);
+  background: rgba(255, 254, 250, 0.77);
 }
 .join-panel {
   min-height: 360px;
@@ -1223,7 +1265,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 27px;
   border-top: 1px solid #dedbd2;
-  background: var(--paper);
+  background: rgba(245, 243, 238, 0.78);
 }
 .footer-brand {
   width: max-content;
@@ -1272,7 +1314,7 @@ textarea:focus-visible {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--paper);
+  background-color: var(--paper);
 }
 .join-page .site-header {
   width: 100%;
@@ -1451,7 +1493,7 @@ textarea:focus-visible {
   justify-content: space-between;
   gap: 18px;
   color: #62615c;
-  background: #e8e6df;
+  background: rgba(232, 230, 223, 0.82);
   font-size: 9px;
 }
 .join-footer span {
@@ -1730,6 +1772,9 @@ textarea:focus-visible {
   .empty-state {
     min-height: 0;
   }
+  .empty-hackathons {
+    min-height: 370px;
+  }
   .empty-hackathons,
   .empty-projects {
     grid-template-columns: 1fr;
@@ -1776,6 +1821,10 @@ textarea:focus-visible {
   .project-empty-visual {
     min-height: 220px;
     padding: 18px;
+  }
+  .empty-projects {
+    flex-basis: min(82vw, 350px);
+    min-height: 410px;
   }
   .project-empty-title {
     font-size: 45px;

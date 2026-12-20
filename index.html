@@ -97,8 +97,8 @@
             </div>
             <figure class="hero-photo">
               <img
-                src="https://global.stjohn.edu.et/global-assets/home/students-learning.jpg"
-                alt="St. John students learning together"
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1400&amp;q=82"
+                alt="Close-up of a printed circuit board and electronic components"
                 fetchpriority="high"
                 decoding="async"
               />
@@ -233,24 +233,31 @@
                 data-track="hackathons"
                 aria-live="polite"
               ></div>
+              <article
+                class="empty-state empty-hackathons"
+                data-empty="hackathons"
+              >
+                <div class="empty-hack-art" aria-hidden="true">
+                  <img
+                    src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=760&amp;q=78"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>?</span><i></i><b></b>
+                </div>
+                <div class="empty-hack-copy">
+                  <p class="empty-label">NO BRIEF PUBLISHED</p>
+                  <h3>The board is clear.</h3>
+                  <p>
+                    No upcoming hackathons are listed. When a challenge is
+                    confirmed, its brief and participation details will live
+                    here.
+                  </p>
+                  <span class="empty-rule">ROOM FOR THE NEXT BIG QUESTION</span>
+                </div>
+              </article>
             </div>
-            <article
-              class="empty-state empty-hackathons"
-              data-empty="hackathons"
-            >
-              <div class="empty-hack-art" aria-hidden="true">
-                <span>?</span><i></i><b></b>
-              </div>
-              <div class="empty-hack-copy">
-                <p class="empty-label">NO BRIEF PUBLISHED</p>
-                <h3>The board is clear.</h3>
-                <p>
-                  No upcoming hackathons are listed. When a challenge is
-                  confirmed, its brief and participation details will live here.
-                </p>
-                <span class="empty-rule">ROOM FOR THE NEXT BIG QUESTION</span>
-              </div>
-            </article>
           </div>
         </div>
       </section>
@@ -306,26 +313,34 @@
                 data-track="projects"
                 aria-live="polite"
               ></div>
+              <article class="empty-state empty-projects" data-empty="projects">
+                <div class="project-empty-visual" aria-hidden="true">
+                  <img
+                    src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=760&amp;q=78"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="project-empty-kicker">PROJECT / SHELF</span>
+                  <span class="project-empty-title"
+                    >YOUR<br /><em>IDEA</em><br />HERE</span
+                  >
+                  <i></i><b></b><small>BUILD / SHARE / REPEAT</small>
+                </div>
+                <div class="empty-project-copy">
+                  <p class="empty-label">THE PROJECT SHELF</p>
+                  <h3>Nothing published yet.</h3>
+                  <p>
+                    Member projects will appear here when they are ready to
+                    share, with a preview, the tools used, and a page for the
+                    full story.
+                  </p>
+                  <span class="empty-rule"
+                    >NO MADE-UP WORK. JUST SPACE TO GROW.</span
+                  >
+                </div>
+              </article>
             </div>
-            <article class="empty-state empty-projects" data-empty="projects">
-              <div class="project-empty-visual" aria-hidden="true">
-                <span class="project-empty-kicker">PROJECT / SHELF</span
-                ><span class="project-empty-title"
-                  >YOUR<br /><em>IDEA</em><br />HERE</span
-                ><i></i><b></b><small>BUILD / SHARE / REPEAT</small>
-              </div>
-              <div class="empty-project-copy">
-                <p class="empty-label">THE PROJECT SHELF</p>
-                <h3>Nothing published yet.</h3>
-                <p>
-                  Member projects will appear here when they are ready to share,
-                  with a preview, the tools used, and a page for the full story.
-                </p>
-                <span class="empty-rule"
-                  >NO MADE-UP WORK. JUST SPACE TO GROW.</span
-                >
-              </div>
-            </article>
           </div>
         </div>
       </section>
@@ -437,9 +452,13 @@
     <template id="hackathon-card-template">
       <a class="carousel-card hackathon-card" href="#" draggable="false"
         ><div class="hack-card-visual">
-          <img data-field="image" alt="" loading="lazy" decoding="async" /><span
-            data-field="category"
-          ></span>
+          <img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=760&amp;q=78"
+            data-field="image"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          /><span data-field="category"></span>
         </div>
         <div class="hack-card-copy">
           <p data-field="theme"></p>
@@ -452,9 +471,13 @@
     <template id="project-card-template">
       <a class="carousel-card project-card" href="#" draggable="false"
         ><div class="project-card-image">
-          <img data-field="image" alt="" loading="lazy" decoding="async" /><span
-            data-field="image-label"
-          ></span>
+          <img
+            src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=760&amp;q=78"
+            data-field="image"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          /><span data-field="image-label"></span>
         </div>
         <div class="project-card-copy">
           <p class="project-category" data-field="category"></p>

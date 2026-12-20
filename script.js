@@ -14,6 +14,7 @@ function renderShowcase(name, items) {
 
   track.replaceChildren();
   emptyState.hidden = items.length > 0;
+  if (items.length === 0) track.append(emptyState);
   items.forEach((item) => {
     const card = template.content.firstElementChild.cloneNode(true);
     card.href = item.href;
@@ -48,7 +49,9 @@ function updateCarouselControls(shell) {
   const controls = shell.querySelector(".carousel-controls");
   if (!viewport || !controls) return;
 
-  const canScroll = viewport.scrollWidth > viewport.clientWidth + 2;
+  const canScroll =
+    shell.classList.contains("has-items") &&
+    viewport.scrollWidth > viewport.clientWidth + 2;
   controls.hidden = !canScroll;
   controls.querySelector('[data-direction="previous"]').disabled =
     viewport.scrollLeft <= 2;
