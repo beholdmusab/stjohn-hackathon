@@ -3,140 +3,114 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3ee" />
     <meta
       name="description"
-      content="Tell St. John's Hackathon Club what you'd like to explore and build."
+      content="Create a St. John's Hackathon Club member account."
     />
-    <meta name="theme-color" content="#f5f3ee" />
-    <title>Join the club | St. John's Hackathon Club</title>
+    <title>Register | St. John's Hackathon Club</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="site.css" />
   </head>
-  <body class="join-page">
-    <header class="site-header">
-      <a
-        class="brand"
-        href="index.html"
-        aria-label="St. John's Hackathon Club home"
-      >
-        <img
-          class="brand-mark"
-          src="https://www.stjohn.edu.et/api/media?url=https%3A%2F%2Fglobal.stjohn.edu.et%2Fglobal-assets%2Flogo.png"
-          alt=""
-          width="42"
-          height="42"
-        />
-        <span class="brand-name"
-          >St. John's <strong>Hackathon Club</strong></span
-        >
-      </a>
-      <a class="nav-join" href="index.html">Back to home <span>↗</span></a>
+  <body class="account-page">
+    <a class="skip-link" href="#auth-main">Skip to content</a>
+    <header class="account-header">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">STJ<span>+</span></span
+        ><span class="brand-name">HACK<br />CLUB</span></a
+      ><a href="index.html" class="account-return">← Public website</a>
     </header>
-
-    <main class="join-main">
-      <section class="join-intro">
-        <p class="eyebrow eyebrow-light"><span></span> A place to begin</p>
-        <h1>Make a little<br /><em>room to make.</em></h1>
+    <main class="account-main account-register-main" id="auth-main">
+      <aside class="account-aside">
+        <p class="eyebrow"><span>OPEN A MEMBER ACCOUNT</span></p>
+        <h1>Make room<br /><em>to make.</em></h1>
         <p>
-          Share what you're curious about. This is a simple way to keep your
-          interest on this device while the club's online signup is being set
-          up.
+          Create your member login, verify your email, then set up a short
+          profile before entering the private workspace.
         </p>
-        <a class="hero-secondary" href="index.html#about"
-          >About the club <span>↗</span></a
+        <span class="account-aside-mark" aria-hidden="true"
+          >STJ<br />HC<span>+</span></span
         >
-      </section>
-
-      <section class="join-form-panel" aria-labelledby="join-title">
-        <div class="form-heading">
-          <p class="section-kicker">STJHC / PARTICIPATION</p>
-          <h2 id="join-title">Start with a hello.</h2>
-          <p class="form-note">
-            This form saves in your browser only. It does not send a message to
-            the club.
-          </p>
-        </div>
+      </aside>
+      <section class="account-form-wrap" aria-labelledby="page-title">
+        <p class="section-kicker">STJHC / REGISTRATION</p>
+        <h2 id="page-title">Create your account.</h2>
         <div
-          class="success-message"
-          id="successMessage"
+          class="auth-message"
+          data-auth-message
           role="status"
           aria-live="polite"
+          hidden
         ></div>
-        <form id="registrationForm">
-          <div class="form-grid">
-            <div class="field">
-              <label for="firstName">First name</label>
-              <input
-                id="firstName"
-                name="firstName"
-                type="text"
-                autocomplete="given-name"
-                required
-              />
-            </div>
-            <div class="field">
-              <label for="lastName">Last name</label>
-              <input
-                id="lastName"
-                name="lastName"
-                type="text"
-                autocomplete="family-name"
-                required
-              />
-            </div>
-            <div class="field full">
-              <label for="email">Email</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                required
-              />
-            </div>
-            <div class="field full">
-              <label for="interest">What would you like to explore?</label>
-              <select id="interest" name="interest" required>
-                <option value="" selected disabled>Choose an interest</option>
-                <option>Learning something new</option>
-                <option>Building with a team</option>
-                <option>Taking part in a hackathon</option>
-                <option>Sharing what I know</option>
-                <option>I'm still figuring it out</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label for="idea"
-                >Anything you're curious about? <span>Optional</span></label
-              >
-              <textarea
-                id="idea"
-                name="idea"
-                rows="4"
-                placeholder="A question, an idea, or a skill you'd like to try"
-              ></textarea>
-            </div>
-          </div>
-          <button class="submit-button" type="submit">
-            Save my interest <span>↗</span>
+        <form data-auth-form="register" method="post">
+          <label for="fullName">Full name</label
+          ><input
+            id="fullName"
+            name="fullName"
+            autocomplete="name"
+            minlength="2"
+            maxlength="100"
+            required
+          />
+          <label for="username">Unique username</label
+          ><input
+            id="username"
+            name="username"
+            autocomplete="username"
+            pattern="[A-Za-z0-9_]{3,24}"
+            minlength="3"
+            maxlength="24"
+            required
+          /><small>3–24 letters, numbers, or underscores.</small>
+          <label for="email">Email address</label
+          ><input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+          <label for="password">Password</label
+          ><input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            minlength="12"
+            required
+          /><small>Use at least 12 characters.</small>
+          <label for="confirmPassword">Confirm password</label
+          ><input
+            id="confirmPassword"
+            name="confirmPassword"
+            type="password"
+            autocomplete="new-password"
+            minlength="12"
+            required
+          />
+          <button class="account-submit" type="submit">
+            Create account <span>↗</span>
           </button>
         </form>
-        <p class="form-contact">
-          For a real inquiry, email the school at
-          <a href="mailto:hackathon@stjohn.edu.et">hackathon@stjohn.edu.et</a>.
-        </p>
+        <div class="auth-links">
+          <span>Already a member? <a href="login.html">Log in</a></span
+          ><a href="mailto:hackathon@stjohn.edu.et"
+            >Questions? Contact the club</a
+          >
+        </div>
       </section>
     </main>
-
-    <footer class="join-footer">
-      <a href="index.html">← Return to the club homepage</a
-      ><span>ST. JOHN'S HACKATHON CLUB</span>
+    <footer class="account-footer">
+      <a href="index.html">← Return to the public website</a
+      ><span>Browsing public content never requires an account.</span>
     </footer>
-    <script src="script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth.js" defer></script>
   </body>
 </html>

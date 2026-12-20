@@ -45,13 +45,13 @@
         <span></span><span></span>
       </button>
       <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
-        <a href="#intro">Intro</a><a href="#the-club">What happens</a
-        ><a href="#hackathons">Hackathons</a><a href="#projects">Projects</a
-        ><a href="#community">How it works</a>
-        <a class="nav-join" href="#get-involved"
-          >Join the club <span>↗</span></a
-        >
-        <a class="nav-contact" href="#contact">Contact</a>
+        <a href="#the-club">What happens</a><a href="#hackathons">Hackathons</a
+        ><a href="#projects">Projects</a><a href="#community">How it works</a
+        ><a href="#contact">Contact</a>
+        <span class="auth-nav">
+          <a class="public-register" href="register.html">Register</a>
+          <a class="public-login" href="login.html">Log in</a>
+        </span>
       </nav>
       <div class="reading-progress" aria-hidden="true">
         <span id="reading-progress-fill"></span>
@@ -299,6 +299,23 @@
               </article>
             </div>
           </div>
+          <aside
+            class="club-notes"
+            id="announcements"
+            aria-labelledby="club-notes-title"
+          >
+            <div class="club-notes-heading">
+              <p class="section-kicker">CLUB NOTES / PUBLIC UPDATES</p>
+              <h3 id="club-notes-title">Announcements</h3>
+            </div>
+            <div
+              class="club-notes-list"
+              id="public-announcements"
+              aria-live="polite"
+            >
+              <p class="club-notes-empty">No public announcements yet.</p>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -548,6 +565,7 @@
           <a href="#the-club">What happens</a
           ><a href="#hackathons">Hackathons</a><a href="#projects">Projects</a
           ><a href="#community">How it works</a><a href="#get-involved">Join</a
+          ><a href="#announcements">Announcements</a
           ><a href="#contact">Contact</a>
         </nav>
         <span
@@ -599,6 +617,7 @@
           <p data-field="theme"></p>
           <h3 data-field="title"></h3>
           <p class="card-description" data-field="description"></p>
+          <p class="hackathon-meta" data-field="meta"></p>
           <span class="card-details">Explore challenge <b>↗</b></span>
         </div></a
       >
@@ -627,6 +646,8 @@
         </div></a
       >
     </template>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script src="script.js" defer></script>
   </body>
 </html>

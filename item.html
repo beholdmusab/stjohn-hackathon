@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3ee" />
+    <meta
+      name="description"
+      content="A public project or hackathon from St. John's Hackathon Club."
+    />
+    <title>Club details | St. John's Hackathon Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body class="public-detail-page">
+    <a class="skip-link" href="#detail-main">Skip to content</a>
+    <header class="account-header">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">STJ<span>+</span></span
+        ><span class="brand-name">HACK<br />CLUB</span></a
+      >
+      <nav class="detail-nav">
+        <a href="index.html#hackathons">Hackathons</a
+        ><a href="index.html#projects">Projects</a
+        ><a class="public-register" href="register.html">Register</a
+        ><a class="public-login" href="login.html">Log in</a>
+      </nav>
+    </header>
+    <main class="detail-main" id="detail-main">
+      <a class="detail-back" href="index.html">← Back to the public site</a>
+      <div
+        class="detail-message"
+        id="detail-message"
+        role="status"
+        aria-live="polite"
+      >
+        Loading public details…
+      </div>
+      <article class="detail-content" id="detail-content" hidden></article>
+    </main>
+    <footer class="account-footer">
+      <a href="mailto:hackathon@stjohn.edu.et">Contact the club ↗</a
+      ><span>Public details are open to everyone.</span>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="item.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3ee" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Member workspace | St. John's Hackathon Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body class="member-page">
+    <a class="skip-link" href="#workspace-main">Skip to workspace</a>
+    <div class="member-config-message" id="member-config-message" hidden>
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">STJ<span>+</span></span
+        ><span class="brand-name">HACK<br />CLUB</span></a
+      >
+      <div>
+        <p class="section-kicker">MEMBER PLATFORM / NOT CONNECTED</p>
+        <h1>The public site is available.</h1>
+        <p>
+          Member accounts are not connected yet. Configure Supabase to enable
+          secure sign-in. Public club information remains open to everyone.
+        </p>
+        <a class="button button-orange" href="index.html"
+          >Return to public website <span>↗</span></a
+        >
+      </div>
+    </div>
+    <div class="member-app" id="member-app" hidden>
+      <header class="member-header">
+        <a class="brand" href="dashboard.html" aria-label="Member dashboard"
+          ><span class="brand-mark">STJ<span>+</span></span
+          ><span class="brand-name">HACK<br />CLUB</span></a
+        >
+        <div class="member-header-actions">
+          <a class="member-public-link" href="index.html">← Public website</a>
+          <a
+            class="member-notice-link"
+            href="#notifications"
+            data-member-view-link="notifications"
+            aria-label="Notifications"
+            >Notifications
+            <span class="unread-count" id="unread-count">0</span></a
+          >
+          <button
+            class="member-user"
+            type="button"
+            data-member-view-link="profile"
+          >
+            <span class="avatar-initials" id="member-avatar">?</span
+            ><span id="member-short-name">Member</span>
+          </button>
+          <button class="member-signout" type="button" id="sign-out">
+            Sign out
+          </button>
+        </div>
+      </header>
+      <div class="member-layout">
+        <aside class="member-sidebar">
+          <p class="section-kicker">YOUR WORKSPACE</p>
+          <nav class="member-nav" aria-label="Member navigation">
+            <a
+              href="#dashboard"
+              data-member-view-link="dashboard"
+              aria-current="page"
+              ><span>01</span>Dashboard</a
+            >
+            <a href="#members" data-member-view-link="members"
+              ><span>02</span>Discover members</a
+            >
+            <a href="#friends" data-member-view-link="friends"
+              ><span>03</span>Friends</a
+            >
+            <a href="#projects" data-member-view-link="projects"
+              ><span>04</span>Projects</a
+            >
+            <a href="#hackathons" data-member-view-link="hackathons"
+              ><span>05</span>Hackathons</a
+            >
+            <a href="#notifications" data-member-view-link="notifications"
+              ><span>06</span>Notifications
+              <b class="nav-unread" id="nav-unread" hidden>0</b></a
+            >
+            <a href="#profile" data-member-view-link="profile"
+              ><span>07</span>Profile</a
+            >
+            <a href="#settings" data-member-view-link="settings"
+              ><span>08</span>Settings</a
+            >
+            <a href="#admin" data-member-view-link="admin" id="admin-nav" hidden
+              ><span>09</span>Admin tools</a
+            >
+          </nav>
+          <div class="sidebar-note">
+            <span>ST. JOHN'S HACK CLUB</span><i></i><span>MEMBER SPACE</span>
+          </div>
+        </aside>
+        <main class="member-main" id="workspace-main">
+          <div
+            class="member-message"
+            id="member-message"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+          <section
+            class="member-view"
+            id="view-dashboard"
+            data-member-view="dashboard"
+            aria-labelledby="dashboard-title"
+          >
+            <div class="member-view-heading">
+              <p class="section-kicker">MEMBER WORKSPACE / OVERVIEW</p>
+              <h1 id="dashboard-title">
+                Good to see you, <em data-member-name>builder.</em>
+              </h1>
+              <p>
+                Your place to keep up with people, projects, and confirmed club
+                activity.
+              </p>
+            </div>
+            <div class="dashboard-grid">
+              <a
+                class="dashboard-tile tile-orange"
+                href="#members"
+                data-member-view-link="members"
+                ><span>01 / PEOPLE</span
+                ><strong>Find people<br />to build with.</strong
+                ><b>Discover members ↗</b></a
+              >
+              <a
+                class="dashboard-tile tile-dark"
+                href="#projects"
+                data-member-view-link="projects"
+                ><span>02 / PROJECTS</span
+                ><strong>See what’s<br />taking shape.</strong
+                ><b>Browse projects ↗</b></a
+              >
+              <a
+                class="dashboard-tile tile-paper"
+                href="#hackathons"
+                data-member-view-link="hackathons"
+                ><span>03 / CHALLENGES</span
+                ><strong>Look for the<br />next prompt.</strong
+                ><b>View hackathons ↗</b></a
+              >
+            </div>
+            <div class="workspace-lower">
+              <section class="workspace-panel">
+                <div class="panel-title">
+                  <div>
+                    <p class="section-kicker">LATEST</p>
+                    <h2>Notifications</h2>
+                  </div>
+                  <a href="#notifications" data-member-view-link="notifications"
+                    >All notifications ↗</a
+                  >
+                </div>
+                <div class="compact-list" id="dashboard-notifications">
+                  <p class="member-empty">No new activity yet.</p>
+                </div>
+              </section>
+              <aside class="workspace-note">
+                <span class="note-mark" aria-hidden="true">+</span>
+                <p class="section-kicker">A GOOD FIRST STEP</p>
+                <h2>Start with a question.</h2>
+                <p>
+                  Introduce yourself in your profile, then find people whose
+                  interests overlap with yours.
+                </p>
+                <a href="#profile" data-member-view-link="profile"
+                  >Edit your profile ↗</a
+                >
+              </aside>
+            </div>
+          </section>
+
+          <section
+            class="member-view"
+            id="view-members"
+            data-member-view="members"
+            aria-labelledby="members-title"
+            hidden
+          >
+            <div class="member-view-heading">
+              <p class="section-kicker">02 / COMMUNITY</p>
+              <h1 id="members-title">Discover <em>members.</em></h1>
+              <p>
+                Find students with shared interests and start a conversation
+                through a friend request.
+              </p>
+            </div>
+            <label class="member-search-label" for="member-search"
+              >Search by name, username, or interest</label
+            ><input
+              id="member-search"
+              class="member-search"
+              type="search"
+              autocomplete="off"
+            />
+            <div class="member-card-grid" id="member-directory">
+              <p class="member-empty">Loading member profiles…</p>
+            </div>
+          </section>
+
+          <section
+            class="member-view"
+            id="view-friends"
+            data-member-view="friends"
+            aria-labelledby="friends-title"
+            hidden
+          >
+            <div class="member-view-heading">
+              <p class="section-kicker">03 / CONNECTIONS</p>
+              <h1 id="friends-title">Your <em>people.</em></h1>
+              <p>Manage incoming requests and see who you’re connected with.</p>
+            </div>
+            <div class="connection-columns">
+              <section class="workspace-panel">
+                <div class="panel-title">
+                  <div>
+                    <p class="section-kicker">NEEDS A RESPONSE</p>
+                    <h2>Requests</h2>
+                  </div>
+                </div>
+                <div class="compact-list" id="friend-requests">
+                  <p class="member-empty">No pending requests.</p>
+                </div>
+              </section>
+              <section class="workspace-panel">
+                <div class="panel-title">
+                  <div>
+                    <p class="section-kicker">ACCEPTED CONNECTIONS</p>
+                    <h2>Friends</h2>
+                  </div>
+                </div>
+                <div class="compact-list" id="friend-list">
+                  <p class="member-empty">Your connections will appear here.</p>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section
+            class="member-view"
+            id="view-projects"
+            data-member-view="projects"
+            aria-labelledby="member-projects-title"
+            hidden
+          >
+            <div class="member-view-heading">
+              <p class="section-kicker">04 / MEMBER WORK</p>
+              <h1 id="member-projects-title">Projects <em>in progress.</em></h1>
+              <p>
+                Explore published work and request to collaborate with a project
+                owner.
+              </p>
+            </div>
+            <section class="workspace-panel project-inbox-panel">
+              <div class="panel-title">
+                <div>
+                  <p class="section-kicker">YOUR PROJECTS</p>
+                  <h2>Collaboration requests</h2>
+                </div>
+              </div>
+              <div class="compact-list" id="project-inbox">
+                <p class="member-empty">No pending collaboration requests.</p>
+              </div>
+            </section>
+            <div class="member-card-grid" id="member-project-list">
+              <p class="member-empty">Loading projects…</p>
+            </div>
+          </section>
+
+          <section
+            class="member-view"
+            id="view-hackathons"
+            data-member-view="hackathons"
+            aria-labelledby="member-hackathons-title"
+            hidden
+          >
+            <div class="member-view-heading">
+              <p class="section-kicker">05 / CHALLENGES</p>
+              <h1 id="member-hackathons-title">
+                Hackathons <em>&amp; prompts.</em>
+              </h1>
+              <p>
+                Only published event details appear here. Follow each brief for
+                its eligibility and participation information.
+              </p>
+            </div>
+            <div class="member-event-list" id="member-hackathon-list">
+              <p class="member-empty">Loading published hackathons…</p>
+            </div>
+          </section>
+
+          <section
+            class="member-view"
+            id="view-notifications"
+            data-member-view="notifications"
+            aria-labelledby="notifications-title"
+            hidden
+          >
+            <div class="member-view-heading">
+              <p class="section-kicker">06 / UPDATES</p>
+              <h1 id="notifications-title">Your <em>notifications.</em></h1>
+              <p>
+                Friend requests and project updates connected to your account.
+              </p>
+            </div>
+            <button class="quiet-action" type="button" id="mark-all-read">
+              Mark all as read
+            </button>
+            <div class="notification-list" id="notification-list">
+              <p class="member-empty">Loading notifications…</p>
+            </div>
+          </section>
+
+          <section
+            class="member-view"
+            id="view-profile"
+            data-member-view="profile"
+            aria-labelledby="profile-title"
+            hidden
+          >
+            <div class="member-view-heading">
+              <p class="section-kicker">07 / YOUR PROFILE</p>
+              <h1 id="profile-title">A little about <em>you.</em></h1>
+              <p>
+                Your profile is available to signed-in members of this
+                workspace.
+              </p>
+            </div>
+            <form class="member-form" id="member-profile-form" method="post">
+              <label for="profile-name">Full name</label
+              ><input
+                id="profile-name"
+                name="full_name"
+                required
+                maxlength="100"
+              /><label for="profile-username">Username</label
+              ><input
+                id="profile-username"
+                name="username"
+                required
+                pattern="[A-Za-z0-9_]{3,24}"
+                maxlength="24"
+              /><label for="profile-avatar"
+                >Avatar image URL <span>optional, HTTPS only</span></label
+              ><input
+                id="profile-avatar"
+                name="avatar_url"
+                type="url"
+                placeholder="https://…"
+              /><label for="profile-bio">Short intro</label
+              ><textarea
+                id="profile-bio"
+                name="bio"
+                rows="4"
+                maxlength="240"
+              ></textarea
+              ><label for="profile-interests"
+                >Interests <span>comma-separated</span></label
+              ><input
+                id="profile-interests"
+                name="interests"
+                maxlength="160"
+              /><button class="account-submit" type="submit">
+                Save profile <span>↗</span>
+              </button>
+            </form>
+          </section>
+
+          <section
+            class="member-view"
+            id="view-settings"
+            data-member-view="settings"
+            aria-labelledby="settings-title"
+            hidden
+          >
+            <div class="member-view-heading">
+              <p class="section-kicker">08 / ACCOUNT</p>
+              <h1 id="settings-title">Account <em>settings.</em></h1>
+              <p>
+                Manage your sign-in and return to the public site at any time.
+              </p>
+            </div>
+            <div class="settings-panel">
+              <p class="section-kicker">SIGNED-IN EMAIL</p>
+              <strong id="settings-email">—</strong
+              ><a href="forgot-password.html">Change password ↗</a
+              ><a href="mailto:hackathon@stjohn.edu.et">Contact the club ↗</a>
+            </div>
+            <button class="danger-action" type="button" id="settings-sign-out">
+              Sign out of this account
+            </button>
+          </section>
+
+          <section
+            class="member-view"
+            id="view-admin"
+            data-member-view="admin"
+            aria-labelledby="admin-title"
+            hidden
+          >
+            <div class="member-view-heading">
+              <p class="section-kicker">09 / RESTRICTED</p>
+              <h1 id="admin-title">Admin <em>tools.</em></h1>
+              <p>
+                Publishing controls are visible only to accounts granted the
+                administrator role.
+              </p>
+            </div>
+            <div class="admin-forms">
+              <form class="member-form" id="admin-hackathon-form" method="post">
+                <h2>Publish a hackathon</h2>
+                <label for="admin-event-title">Title</label
+                ><input
+                  id="admin-event-title"
+                  name="title"
+                  required
+                  maxlength="120"
+                /><label for="admin-event-theme">Theme / prompt</label
+                ><input
+                  id="admin-event-theme"
+                  name="theme"
+                  maxlength="180"
+                /><label for="admin-event-description">Description</label
+                ><textarea
+                  id="admin-event-description"
+                  name="description"
+                  rows="4"
+                  required
+                  maxlength="1200"
+                ></textarea
+                ><label for="admin-event-start">Starts at</label
+                ><input
+                  id="admin-event-start"
+                  name="starts_at"
+                  type="datetime-local"
+                /><button class="account-submit" type="submit">
+                  Publish event <span>↗</span>
+                </button>
+              </form>
+              <form class="member-form" id="admin-project-form" method="post">
+                <h2>Publish a project</h2>
+                <label for="admin-project-title">Title</label
+                ><input
+                  id="admin-project-title"
+                  name="title"
+                  required
+                  maxlength="120"
+                /><label for="admin-project-description">Description</label
+                ><textarea
+                  id="admin-project-description"
+                  name="description"
+                  rows="4"
+                  required
+                  maxlength="1200"
+                ></textarea
+                ><label for="admin-project-preview"
+                  >Preview image URL <span>optional</span></label
+                ><input
+                  id="admin-project-preview"
+                  name="preview_url"
+                  type="url"
+                /><label for="admin-project-tech"
+                  >Technologies <span>comma-separated</span></label
+                ><input id="admin-project-tech" name="technologies" /><button
+                  class="account-submit"
+                  type="submit"
+                >
+                  Publish project <span>↗</span>
+                </button>
+              </form>
+              <form
+                class="member-form"
+                id="admin-announcement-form"
+                method="post"
+              >
+                <h2>Publish an announcement</h2>
+                <label for="admin-announcement-title">Title</label>
+                <input
+                  id="admin-announcement-title"
+                  name="title"
+                  required
+                  maxlength="120"
+                />
+                <label for="admin-announcement-body">Update</label>
+                <textarea
+                  id="admin-announcement-body"
+                  name="body"
+                  rows="5"
+                  required
+                  maxlength="2000"
+                ></textarea>
+                <label for="admin-announcement-date">Publish date</label>
+                <input
+                  id="admin-announcement-date"
+                  name="published_at"
+                  type="datetime-local"
+                />
+                <button class="account-submit" type="submit">
+                  Publish note <span>↗</span>
+                </button>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="member.js" defer></script>
+  </body>
+</html>

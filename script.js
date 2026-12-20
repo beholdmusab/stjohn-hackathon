@@ -1,17 +1,42 @@
-const hackathons = [];
-const projects = [];
+const emptyStates = new Map(
+  [...document.querySelectorAll("[data-carousel]")].map((shell) => [
+    shell.dataset.carousel,
+    shell.querySelector(`[data-empty="${shell.dataset.carousel}"]`),
+  ]),
+);
+const publicSupabaseConfig = window.STJHACKS_SUPABASE_CONFIG || {};
+const publicDataClient =
+  window.supabase?.createClient &&
+  /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(
+    publicSupabaseConfig.url || "",
+  ) &&
+  publicSupabaseConfig.anonKey &&
+  !publicSupabaseConfig.anonKey.includes("YOUR_")
+    ? window.supabase.createClient(
+        publicSupabaseConfig.url,
+        publicSupabaseConfig.anonKey,
+        {
+          auth: {
+            autoRefreshToken: false,
+            detectSessionInUrl: false,
+            persistSession: false,
+          },
+        },
+      )
+    : null;
 
 function showCarouselSkeletons(name) {
   const shell = document.querySelector(`[data-carousel="${name}"]`);
   const track = shell?.querySelector("[data-track]");
   const viewport = shell?.querySelector("[data-viewport]");
-  const emptyState = shell?.querySelector(`[data-empty="${name}"]`);
+  const emptyState = emptyStates.get(name);
   const skeletonTemplate = document.querySelector(`#${name}-skeleton-template`);
   if (!shell || !track || !viewport || !emptyState || !skeletonTemplate) return;
 
   shell.dataset.state = "loading";
   shell.classList.remove("has-items");
   viewport.setAttribute("aria-busy", "true");
+  viewport.scrollLeft = 0;
   track.replaceChildren();
   emptyState.hidden = true;
   for (let index = 0; index < 5; index += 1) {
@@ -25,12 +50,14 @@ function renderShowcase(name, items) {
   if (!shell) return;
 
   const track = shell.querySelector("[data-track]");
-  const emptyState = shell.querySelector(`[data-empty="${name}"]`);
+  const emptyState = emptyStates.get(name);
   const template = document.querySelector(
     `#${name.slice(0, -1)}-card-template`,
   );
   if (!track || !emptyState || !template) return;
 
+  const viewport = shell.querySelector("[data-viewport]");
+  if (viewport) viewport.scrollLeft = 0;
   track.replaceChildren();
   emptyState.hidden = items.length > 0;
   shell.dataset.state = items.length > 0 ? "ready" : "empty";
@@ -51,7 +78,7 @@ function renderShowcase(name, items) {
           target.append(tag);
         });
       } else if (field === "image") {
-        target.src = value;
+        if (value) target.src = value;
         target.alt = item.imageAlt || "";
       } else {
         target.textContent = value;
@@ -143,14 +170,105 @@ async function loadShowcases() {
   showCarouselSkeletons("projects");
 
   const [loadedHackathons, loadedProjects] = await Promise.all([
-    Promise.resolve(hackathons),
-    Promise.resolve(projects),
+    loadShowcaseItems("data/hackathons.json", "hackathon"),
+    loadShowcaseItems("data/projects.json", "project"),
   ]);
   renderShowcase("hackathons", loadedHackathons);
   renderShowcase("projects", loadedProjects);
 }
 
+async function loadShowcaseItems(source, kind) {
+  if (publicDataClient) {
+    const table = kind === "hackathon" ? "hackathons" : "projects";
+    const columns =
+      kind === "hackathon"
+        ? "id,title,theme,description,starts_at"
+        : "id,title,description,preview_url,technologies";
+    let query = publicDataClient
+      .from(table)
+      .select(columns)
+      .eq("status", "published");
+    if (kind === "project") query = query.eq("visibility", "public");
+    if (kind === "hackathon")
+      query = query.order("starts_at", { ascending: true });
+    else query = query.order("created_at", { ascending: false });
+
+    const { data, error } = await query;
+    if (!error && Array.isArray(data)) {
+      return data.map((record) => ({
+        title: record.title,
+        description: record.description,
+        category: kind === "hackathon" ? "HACKATHON" : "MEMBER PROJECT",
+        href: `item.html?kind=${kind}&id=${encodeURIComponent(record.id)}`,
+        ...(kind === "hackathon"
+          ? {
+              theme: record.theme || "CLUB CHALLENGE",
+              meta: record.starts_at
+                ? new Intl.DateTimeFormat(undefined, {
+                    dateStyle: "medium",
+                  }).format(new Date(record.starts_at))
+                : "DETAILS IN EVENT BRIEF",
+            }
+          : {
+              image: record.preview_url || undefined,
+              imageAlt: record.title
+                ? `${record.title} project preview`
+                : "Project preview",
+              imageLabel: "PROJECT PREVIEW",
+              technologies: record.technologies || [],
+            }),
+      }));
+    }
+  }
+
+  try {
+    const response = await fetch(source, {
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) return [];
+    const items = await response.json();
+    return Array.isArray(items) ? items : [];
+  } catch {
+    return [];
+  }
+}
+
 loadShowcases();
+
+async function loadPublicAnnouncements() {
+  const container = document.querySelector("#public-announcements");
+  if (!container || !publicDataClient) return;
+  try {
+    const { data: announcements, error } = await publicDataClient
+      .from("announcements")
+      .select("id,title,body,published_at")
+      .eq("status", "published")
+      .order("published_at", { ascending: false })
+      .limit(4);
+    if (error) return;
+    if (!announcements?.length) return;
+    container.replaceChildren();
+    announcements.forEach((announcement) => {
+      const card = document.createElement("article");
+      card.className = "club-note";
+      const date = document.createElement("time");
+      date.dateTime = announcement.published_at;
+      date.textContent = new Intl.DateTimeFormat(undefined, {
+        dateStyle: "medium",
+      }).format(new Date(announcement.published_at));
+      const title = document.createElement("h4");
+      title.textContent = announcement.title;
+      const body = document.createElement("p");
+      body.textContent = announcement.body;
+      card.append(date, title, body);
+      container.append(card);
+    });
+  } catch {
+    return;
+  }
+}
+
+loadPublicAnnouncements();
 
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNavigation = document.querySelector(".main-nav");
@@ -190,28 +308,6 @@ if (menuToggle && mainNavigation) {
   });
 }
 
-const form = document.querySelector("#registrationForm");
-if (form) {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(form).entries());
-    const successMessage = document.querySelector("#successMessage");
-
-    try {
-      localStorage.setItem("stjhacks-interest", JSON.stringify(data));
-      successMessage.textContent =
-        "Your interest is saved in this browser only. It has not been sent to the club.";
-      successMessage.classList.add("visible");
-      form.reset();
-    } catch {
-      successMessage.textContent =
-        "This browser blocked local saving. Your interest was not stored; contact the school using the email below.";
-      successMessage.classList.add("visible");
-    }
-    successMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
-}
-
 const pageSections = [...document.querySelectorAll("[data-section-number]")];
 const currentNumber = document.querySelector("#section-current-number");
 const currentTitle = document.querySelector("#section-current-title");
@@ -231,6 +327,12 @@ function updatePagePosition() {
   pageSections.forEach((section) => {
     if (section.getBoundingClientRect().top <= marker) activeSection = section;
   });
+  if (
+    window.scrollY + window.innerHeight >=
+    document.documentElement.scrollHeight - 2
+  ) {
+    activeSection = pageSections.at(-1);
+  }
   if (activeSection) {
     if (currentNumber)
       currentNumber.textContent = activeSection.dataset.sectionNumber;
