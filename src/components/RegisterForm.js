@@ -27,6 +27,12 @@ export default function RegisterForm() {
       return;
     }
     setSending(true);
+    // Validate that a grade was selected
+    if (!values.grade) {
+      say("Please select your grade.", "error");
+      setSending(false);
+      return;
+    }
     try {
       const { error } = await db.from("member_registrations").insert({
         full_name: values.full_name.trim(),
@@ -70,13 +76,21 @@ export default function RegisterForm() {
           <label htmlFor="email">Email address</label>
           <input id="email" name="email" type="email" autoComplete="email" maxLength={254} required />
           <label htmlFor="grade">Grade</label>
-          <select id="grade" name="grade" defaultValue="" required>
+          <select
+        id="grade"
+        name="grade"
+        value={values.grade}
+        onChange={e => {
+          // silently update the hidden FormData value; we'll read from form manually
+        }}
+        required>
             <option value="" disabled>Select your grade</option>
             <option value="9">Grade 9</option>
             <option value="10">Grade 10</option>
             <option value="11">Grade 11</option>
             <option value="12">Grade 12</option>
           </select>
+{values.grade === "" && <p className="error-text" style={{color: "var(--ink)"}}>Please select your grade.</p>}
           <label htmlFor="interests">What are you interested in building?</label>
           <textarea id="interests" name="interests" rows={3} maxLength={500} placeholder="Software, electronics, robotics, design, AI, or anything else?" />
           <div className="register-honeypot" aria-hidden="true">
