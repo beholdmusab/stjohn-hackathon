@@ -152,6 +152,21 @@ declare
 begin
   requested_username := lower(coalesce(new.raw_user_meta_data ->> 'username', ''));
   requested_name := trim(coalesce(new.raw_user_meta_data ->> 'full_name', ''));
+
+  -- Organizer/admin accounts are created from the Supabase dashboard and have
+  -- no member metadata. Derive defaults so auth user creation never fails and
+  -- every account still has a profile row for created_by/owner_id references.
+  if requested_username = '' then
+    requested_username := 'user_' || left(replace(new.id::text, '-', ''), 16);
+  end if;
+  if requested_name = '' then
+    requested_name := coalesce(nullif(split_part(coalesce(new.email, ''), '@', 1), ''), 'Club Member');
+    requested_name := left(requested_name, 100);
+    if char_length(requested_name) < 2 then
+      requested_name := 'Club Member';
+    end if;
+  end if;
+
   if requested_username !~ '^[a-z0-9_]{3,24}$' then
     raise exception 'Choose a username with 3 to 24 letters, numbers, or underscores.';
   end if;
