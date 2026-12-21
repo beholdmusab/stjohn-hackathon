@@ -1,0 +1,24 @@
+{
+  "name": "stjohn-hackathon",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "build:direct": "node node_modules/next/dist/bin/next build",
+    "dev:direct": "node node_modules/next/dist/bin/next dev"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.49.1",
+    "next": "15.3.8",
+    "react": "19.1.2",
+    "react-dom": "19.1.2"
+  },
+  "devDependencies": {
+    "eslint": "^9.26.0",
+    "eslint-config-next": "15.3.8"
+  }
+}

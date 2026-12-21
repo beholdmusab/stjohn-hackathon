@@ -1,7 +1,0 @@
-(() => {
- const c=window.STJHACKS_SUPABASE_CONFIG||{}, f=document.querySelector("#member-register-form"), m=document.querySelector("#register-message");
- const say=(t,k="success")=>{m.textContent=t;m.dataset.kind=k;m.hidden=false;};
- if(!f||!window.supabase?.createClient||!c.url||!c.anonKey){if(m)say("Registration is temporarily unavailable. Please contact the club.","error");return;}
- const db=window.supabase.createClient(c.url,c.anonKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
- f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;const v=Object.fromEntries(new FormData(f));if(v.website){f.reset();say("Thanks. Your registration has been received.");return;}const b=f.querySelector('button[type="submit"]'),old=b.innerHTML;b.disabled=true;b.textContent="Sending…";try{const {error}=await db.from("member_registrations").insert({full_name:v.full_name.trim(),email:v.email.trim().toLowerCase(),grade:v.grade,interests:(v.interests||"").trim()});if(error){if(error.code==="23505")throw new Error("This email has already been registered.");throw error;}f.reset();say("Registration received. The club organizers will be in touch.");}catch(x){say(x.message||"Could not submit your registration. Please try again.","error");}finally{b.disabled=false;b.innerHTML=old;}});
-})();
