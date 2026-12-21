@@ -6,7 +6,7 @@ import Carousel, { HackathonCard, ProjectCard } from "./Carousel";
 import Reveal from "./Reveal";
 import { getSupabase } from "@/lib/supabase";
 
-async function loadItems(source, kind) {
+export async function loadItems(source, kind) {
   const db = getSupabase();
   if (db) {
     const table = kind === "hackathon" ? "hackathons" : "projects";
@@ -53,7 +53,7 @@ async function loadItems(source, kind) {
   }
 }
 
-const emptyHackathons = (
+export const emptyHackathons = (
   <article className="empty-state empty-hackathons" data-empty="hackathons">
     <div className="empty-hack-art" aria-hidden="true">
       <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=760&q=78" alt="" loading="lazy" />
@@ -68,7 +68,7 @@ const emptyHackathons = (
   </article>
 );
 
-const emptyProjects = (
+export const emptyProjects = (
   <article className="empty-state empty-projects" data-empty="projects">
     <div className="project-empty-visual" aria-hidden="true">
       <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=760&q=78" alt="" loading="lazy" />
@@ -84,6 +84,44 @@ const emptyProjects = (
     </div>
   </article>
 );
+
+export function Announcements() {
+  const [announcements, setAnnouncements] = useState([]);
+
+  useEffect(() => {
+    const db = getSupabase();
+    if (!db) return;
+    db.from("announcements")
+      .select("id,title,body,published_at")
+      .eq("status", "published")
+      .order("published_at", { ascending: false })
+      .limit(4)
+      .then(({ data, error }) => {
+        if (!error && data?.length) setAnnouncements(data);
+      });
+  }, []);
+
+  return (
+    <aside className="club-notes" id="announcements" aria-labelledby="club-notes-title">
+      <div className="club-notes-heading">
+        <p className="section-kicker">CLUB NOTES / PUBLIC UPDATES</p>
+        <h3 id="club-notes-title">Announcements</h3>
+      </div>
+      <div className="club-notes-list" id="public-announcements" aria-live="polite">
+        {announcements.length === 0 && <p className="club-notes-empty">No public announcements yet.</p>}
+        {announcements.map((announcement) => (
+          <article className="club-note" key={announcement.id}>
+            <time dateTime={announcement.published_at}>
+              {new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(announcement.published_at))}
+            </time>
+            <h4>{announcement.title}</h4>
+            <p>{announcement.body}</p>
+          </article>
+        ))}
+      </div>
+    </aside>
+  );
+}
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false);

@@ -27,6 +27,12 @@ export default function RegisterForm() {
       return;
     }
     setSending(true);
+    // Validate that a grade was selected
+    if (!values.grade) {
+      say("Please select your grade.", "error");
+      setSending(false);
+      return;
+    }
     try {
       const { error } = await db.from("member_registrations").insert({
         full_name: values.full_name.trim(),
@@ -58,7 +64,7 @@ export default function RegisterForm() {
       <section className="account-form-wrap" aria-labelledby="page-title">
         <p className="section-kicker">STJHC / JOIN THE CLUB</p>
         <h2 id="page-title">Register your interest.</h2>
-        <p>This form is for St. John&apos;s students. Your details will be visible to the club organizers so they can follow up.</p>
+        <p>This form is for St John&apos;s students. Your details will be visible to the club organizers so they can follow up.</p>
         {message && (
           <div className="auth-message" data-kind={message.kind} role="status" aria-live="polite">
             {message.kind === "success" && <span className="success-pop">✓</span>}{message.text}
@@ -70,7 +76,7 @@ export default function RegisterForm() {
           <label htmlFor="email">Email address</label>
           <input id="email" name="email" type="email" autoComplete="email" maxLength={254} required />
           <label htmlFor="grade">Grade</label>
-          <select id="grade" name="grade" defaultValue="" required>
+          <select id="grade" name="grade" required>
             <option value="" disabled>Select your grade</option>
             <option value="9">Grade 9</option>
             <option value="10">Grade 10</option>
@@ -78,7 +84,7 @@ export default function RegisterForm() {
             <option value="12">Grade 12</option>
           </select>
           <label htmlFor="interests">What are you interested in building?</label>
-          <textarea id="interests" name="interests" rows={3} maxLength={500} placeholder="Software, electronics, robotics, design, AI, or anything else?" />
+          <textarea id="interests" name="interests" rows={3} maxLength={500} placeholder="Software, electronics, robotics, design, AI, or anything else?"></textarea>
           <div className="register-honeypot" aria-hidden="true">
             <label htmlFor="website">Leave this field empty</label>
             <input id="website" name="website" tabIndex={-1} autoComplete="off" />

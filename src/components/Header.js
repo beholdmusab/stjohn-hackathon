@@ -6,11 +6,11 @@ import { useEffect, useState } from "react";
 import BrandMark from "./BrandMark";
 
 const sections = [
-  { id: "the-club", title: "What happens" },
-  { id: "hackathons", title: "Hackathons" },
-  { id: "projects", title: "Projects" },
-  { id: "community", title: "How it works" },
-  { id: "contact", title: "Contact" },
+  { id: "the-club", title: "What happens", path: "/" },
+  { id: "hackathons", title: "Hackathons", path: "/hackathons" },
+  { id: "projects", title: "Projects", path: "/projects" },
+  { id: "community", title: "How it works", path: "/community" },
+  { id: "contact", title: "Contact", path: "/contact" },
 ];
 
 const positionLabels = [
@@ -103,7 +103,7 @@ export default function Header() {
         {sections.map((item) => (
           <Link
             key={item.id}
-            href={onHome ? `#${item.id}` : `/#${item.id}`}
+            href={item.path}
             onClick={() => setOpen(false)}
           >
             {item.title}
