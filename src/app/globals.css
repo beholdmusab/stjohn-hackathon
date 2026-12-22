@@ -72,6 +72,7 @@ textarea:focus-visible {
   transform: translateY(0);
 }
 
+:root { --color-primary: #1f2937; --color-secondary: #6366f1; --color-accent: #10b981; --color-surface: #f9fafb; --color-text: #111827; }
 .site-header {
   position: sticky;
   z-index: 30;
@@ -83,13 +84,13 @@ textarea:focus-visible {
   align-items: center;
   gap: 30px;
   border-bottom: 1px solid rgba(23, 23, 22, 0.12);
-  background: rgba(255, 254, 250, 0.97);
+  background: var(--color-surface);
   transition:
     box-shadow 180ms ease,
     background 180ms ease;
 }
 .site-header.is-scrolled {
-  background: rgba(255, 254, 250, 0.985);
+  background: var(--color-surface);
   box-shadow: 0 7px 25px rgba(23, 23, 22, 0.075);
 }
 .brand {
