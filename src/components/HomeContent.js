@@ -179,34 +179,64 @@ export default function HomeContent() {
 
   return (
     <main id="main-content">
-      <section className="hero page-section" id="intro" data-section-number="01" data-section-title="INTRO" aria-labelledby="hero-title">
-        <div className="hero-inner">
-          <Reveal className="hero-copy">
-            <p className="eyebrow"><span>01</span> INTRODUCTION <i /> STUDENT-LED / ST. JOHN&apos;S</p>
-            <h1 id="hero-title">Build what<br /><em>you wish</em><br />existed.</h1>
-            <p className="hero-description">
-              A club for students who want to move past “what if?” Bring a question, learn by making, and turn an early idea into something useful with other curious people.
+      <section className="hero page-section hero-hc" id="intro" data-section-number="01" data-section-title="INTRO" aria-labelledby="hero-title">
+        <div className="hero-hc-deco hero-hc-deco-left" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" alt="" />
+          <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=70" alt="" />
+          <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=600&q=70" alt="" />
+        </div>
+        <div className="hero-hc-deco hero-hc-deco-right" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=70" alt="" />
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=70" alt="" />
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=70" alt="" />
+        </div>
+
+        <div className="hero-hc-inner">
+          <Reveal className="hero-hc-copy">
+            <h1 id="hero-title" className="hero-hc-title">
+              Where <span className="hero-hc-rainbow">students</span>
+              <br />
+              make cool stuff.
+            </h1>
+            <p className="hero-hc-sub">
+              St. John&apos;s Hackathon Club is a student community for exploring,
+              collaborating, and building things that don&apos;t exist yet.
             </p>
-            <div className="hero-actions">
-              <Link className="button button-orange" href="/register">Join / Participate <span>↗</span></Link>
-              <Link className="text-link" href="#the-club">See what we make <span>↓</span></Link>
+            <div className="hero-hc-cta-row">
+              <Link className="hero-hc-cta" href="/register">
+                Join the club <span>→</span>
+              </Link>
+              <Link className="hero-hc-cta-ghost" href="/share-your-work">
+                Share your work
+              </Link>
             </div>
-            <div className="hero-footnote"><span>NO PERFECT IDEA REQUIRED</span><span>ADDIS ABABA, ETHIOPIA</span></div>
+            <p className="hero-hc-note">
+              For curious students at St. John&apos;s. Beginners welcome.
+            </p>
           </Reveal>
-          <Reveal className="hero-visual" delay={120}>
-            <div className="visual-overline"><span>FIELD NOTES / STJHC</span><span>01—07</span></div>
-            <figure className="hero-photo">
-              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=82" alt="Close-up of a printed circuit board and electronic components" />
-              <figcaption><span>CURIOUS MINDS</span><span>SHARED WORK <b>↗</b></span></figcaption>
-            </figure>
-            <span className="photo-stamp" aria-hidden="true">MAKE<br />A START</span>
-            <div className="visual-caption"><span>IDEA → EXPERIMENT</span><span>THEN SEE WHAT WORKS</span></div>
-            <span className="visual-cross" aria-hidden="true">+</span>
+
+          <Reveal className="hero-hc-card" delay={120}>
+            <div className="hero-hc-card-top">
+              <span className="hero-hc-card-stamp">STJHC / OPEN CALL</span>
+              <span className="hero-hc-card-pin" aria-hidden="true">●</span>
+            </div>
+            <p className="hero-hc-card-line">You,</p>
+            <p className="hero-hc-card-line hero-hc-card-line-strong">
+              a student with a question
+            </p>
+            <p className="hero-hc-card-line">somewhere in Addis Ababa</p>
+            <p className="hero-hc-card-body">
+              Bring an idea, learn by making, and ship something small and real.
+            </p>
+            <Link className="hero-hc-card-btn" href="/register">
+              Get started <span>→</span>
+            </Link>
           </Reveal>
         </div>
-        <div className="hero-baseline">
+
+        <div className="hero-hc-baseline">
           <span>ST. JOHN&apos;S HACKATHON CLUB</span>
-          <Link href="#the-club">SCROLL TO EXPLORE <span>↓</span></Link>
+          <span>ADDIS ABABA, ETHIOPIA</span>
         </div>
       </section>
 
