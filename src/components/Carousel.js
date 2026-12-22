@@ -85,9 +85,10 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
   };
 
   const kind = name.slice(0, -1);
+  const showSkeleton = loading || items.length === 0;
 
   return (
-    <div className={`carousel-shell ${name}-carousel`} ref={shellRef} data-carousel={name} data-state={loading ? "loading" : items.length ? "ready" : "empty"}>
+    <div className={`carousel-shell ${name}-carousel`} ref={shellRef} data-carousel={name} data-state={showSkeleton ? "loading" : "ready"}>
       <div className="carousel-heading">
         <span>{name === "hackathons" ? "CHALLENGE BOARD" : "MEMBER WORK"}</span>
         <span className="carousel-hint">
@@ -114,10 +115,9 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         onClickCapture={onClickCapture}
       >
         <div className="carousel-track" data-track={name} aria-live="polite">
-          {loading
+          {showSkeleton
             ? Array.from({ length: 5 }, (_, index) => <Skeleton key={index} kind={kind} />)
             : items.map((item) => renderCard(item))}
-          {!loading && items.length === 0 && emptyState}
         </div>
       </div>
     </div>

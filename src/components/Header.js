@@ -9,6 +9,7 @@ const sections = [
   { id: "the-club", title: "What happens", path: "/" },
   { id: "hackathons", title: "Hackathons", path: "/hackathons" },
   { id: "projects", title: "Projects", path: "/projects" },
+  { id: "share-your-work", title: "Share your work", path: "/share-your-work" },
   { id: "community", title: "How it works", path: "/community" },
   { id: "contact", title: "Contact", path: "/contact" },
 ];
