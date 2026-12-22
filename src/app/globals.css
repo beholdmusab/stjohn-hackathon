@@ -26,11 +26,6 @@ body {
   margin: 0;
   color: var(--ink);
   background-color: var(--paper);
-  background-image:
-    linear-gradient(rgba(23, 23, 22, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 23, 22, 0.075) 1px, transparent 1px);
-  background-size: 44px 44px;
-  background-attachment: fixed;
   font-family: var(--sans);
 }
 a {
@@ -589,11 +584,6 @@ textarea:focus-visible {
   padding: 98px 0 105px;
   color: var(--white);
   background: rgba(23, 23, 22, 0.94);
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 44px 44px;
-  background-attachment: fixed;
 }
 .dark-heading {
   grid-template-columns: 130px 1.2fr 0.8fr;
@@ -995,12 +985,7 @@ textarea:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.35;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: linear-gradient(135deg, black, transparent 70%);
+  opacity: 0;
 }
 .project-empty-visual::after {
   content: "";
@@ -2607,10 +2592,6 @@ textarea:focus-visible {
   overflow: hidden;
   color: white;
   background-color: var(--ink);
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 .account-aside::after {
   content: "";
@@ -4267,11 +4248,6 @@ textarea:focus-visible {
 
 body {
   background-color: var(--wine);
-  background-image:
-    linear-gradient(rgba(228, 34, 122, 0.10) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(228, 34, 122, 0.10) 1px, transparent 1px);
-  background-size: 44px 44px;
-  background-attachment: fixed;
   color: var(--wine-ink);
 }
 
@@ -5577,5 +5553,119 @@ body {
   }
   .hack-card-copy {
     padding: 16px 16px 18px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ADMIN LOGIN / PORTAL POLISH
+   ═══════════════════════════════════════════════════════════════════ */
+.admin-main {
+  width: min(960px, calc(100% - 40px));
+  margin: 64px auto 100px;
+  color: var(--wine-ink);
+}
+.admin-panel {
+  background: #2a142a;
+  border: 1px solid var(--wine-line);
+  color: #fff;
+}
+.admin-login {
+  max-width: 520px;
+  margin: 72px auto 120px;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 22px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+.admin-login .section-kicker {
+  margin: 0 0 14px;
+  color: var(--wine-pink);
+  font: 600 10px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.admin-login h1 {
+  margin: 0 0 16px;
+  color: #fff;
+  font: 700 clamp(1.75rem, 3.4vw, 2.5rem) / 1.12 var(--display);
+  letter-spacing: -0.02em;
+}
+.admin-login > p:not(.section-kicker):not(.admin-note) {
+  margin: 0 0 26px;
+  color: var(--wine-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.admin-login form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.admin-login label {
+  display: block;
+  margin: 16px 0 6px;
+  color: #fff;
+  font: 600 10px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.admin-login label:first-of-type {
+  margin-top: 0;
+}
+.admin-login input {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--wine-line);
+  color: #fff;
+  font: 15px var(--sans);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.admin-login input:focus {
+  border-color: var(--wine-pink);
+  box-shadow: 0 0 0 3px rgba(228, 34, 122, 0.2);
+}
+.admin-login .account-submit {
+  margin-top: 24px;
+  align-self: flex-start;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 26px;
+  background: var(--wine-pink);
+  color: #fff;
+  font: 600 15px var(--sans);
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+.admin-login .account-submit:hover {
+  background: var(--wine-pink-dark);
+  transform: translateY(-1px);
+}
+.admin-login .account-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.admin-login .admin-note {
+  margin: 22px 0 0;
+  color: var(--wine-muted);
+  font-size: 13px;
+}
+.admin-login .admin-note a {
+  color: #ffd6ea;
+}
+.admin-login .admin-note a:hover {
+  color: #fff;
+}
+.admin-login .auth-message {
+  margin-bottom: 16px;
+}
+@media (max-width: 640px) {
+  .admin-main {
+    width: calc(100% - 28px);
+    margin-top: 36px;
+  }
+  .admin-login {
+    margin: 40px auto 80px;
   }
 }
