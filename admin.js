@@ -8,15 +8,29 @@
     count = document.querySelector("#registration-count"),
     search = document.querySelector("#registration-search");
 
-  // Initialise Supabase client with the config from the page
+  // Initialise Supabase client
   const db = window.supabase.createClient(c.url, c.anonKey, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
   });
 
   const allowed = u => ["organizer", "admin"].includes(u?.app_metadata?.role);
 
-  const toggle = v => { login.hidden = v; app.hidden = !v; };
-  const td = (tr, t) => { const n = document.createElement("td"); n.textContent = t || "-"; tr.append(n); return n; };
+  // ---------- render helpers ----------
+  const td = (tr, t, cls) => {
+    const n = document.createElement("td");
+    n.className = cls || "";
+    n.textContent = t || "-";
+    tr.append(n);
+    return n;
+  };
+  const th = (txt, cls) => {
+    const n = document.createElement("th");
+    n.className = cls || "";
+    n.textContent = txt;
+    return n;
+  };
+
+  // ---------- render functions ----------
   function render() {
     const q = (search.value || "").trim().toLowerCase(),
       list = items.filter(x =>
@@ -24,52 +38,74 @@
       );
     count.textContent = list.length + " REGISTRATION" + (list.length === 1 ? "" : "S");
     body.replaceChildren();
+    // ----- table -------------------------------------------------
+    const table = document.createElement("table");
+    table.className = "admin-table";
+    // thead with column headers
+    const thead = document.createElement("thead");
+    thead.innerHTML = `
+      <tr>
+        <th class="admin-col-student">Student</th>
+        <th class="admin-col-email">Email</th>
+        <th class="admin-col-grade">Grade</th>
+        <th class="admin-col-interests">Interests</th>
+        <th class="admin-col-received">Received</th>
+        <th class="admin-col-status">Status</th>
+      </tr>
+    `;
+    table.appendChild(thead);
+    const tbody = document.createElement("tbody");
     if (!list.length) {
-      const tr = document.createElement("tr"),
-        n = document.createElement("td");
-      n.colSpan = 6;
-      n.className = "admin-empty";
-      n.textContent = items.length ? "No registrations match this search." : "No registrations yet.";
-      tr.append(n);
-      body.append(tr);
-      return;
-    }
-    list.forEach(x => {
       const tr = document.createElement("tr");
-      td(tr, x.full_name);
-      const em = td(tr, x.email),
-        a = document.createElement("a");
-      a.href = "mailto:" + x.email;
-      a.textContent = x.email;
-      em.replaceChildren(a);
-      td(tr, "Grade " + x.grade);
-      td(tr, x.interests);
-      td(tr, new Date(x.created_at).toLocaleString());
-      const box = document.createElement("td"),
-        s = document.createElement("select");
-      s.setAttribute("aria-label", "Status for " + x.full_name);
-      ["new", "reviewed", "accepted", "declined"].forEach(v => {
-        const o = document.createElement("option");
-        o.value = v;
-        o.textContent = v[0].toUpperCase() + v.slice(1);
-        o.selected = x.status === v;
-        s.append(o);
+      const td = document.createElement("td");
+      td.className = "admin-empty";
+      td.colSpan = 6;
+      td.textContent = items.length ? "No registrations match this search." : "No registrations yet.";
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    } else {
+      list.forEach(x => {
+        const tr = document.createElement("tr");
+        tr.className = "admin-row";
+        td(tr, x.full_name, "admin-cell");
+        const em = td(tr, x.email, "admin-cell"),
+          a = document.createElement("a");
+        a.href = "mailto:" + x.email;
+        a.textContent = x.email;
+        em.replaceChildren(a);
+        td(tr, "Grade " + x.grade, "admin-cell");
+        td(tr, x.interests, "admin-cell");
+        td(tr, new Date(x.created_at).toLocaleString(), "admin-cell");
+        const box = document.createElement("td"),
+          s = document.createElement("select");
+        s.className = "admin-status";
+        s.setAttribute("aria-label", "Status for " + x.full_name);
+        ["new", "reviewed", "accepted", "declined"].forEach(v => {
+          const o = document.createElement("option");
+          o.value = v;
+          o.textContent = v[0].toUpperCase() + v.slice(1);
+          o.selected = x.status === v;
+          s.append(o);
+        });
+        s.addEventListener("change", async () => {
+          s.disabled = true;
+          const { error } = await db.from("member_registrations").update({ status: s.value }).eq("id", x.id);
+          if (error) {
+            say(error.message);
+            s.value = x.status;
+          } else {
+            x.status = s.value;
+          }
+          s.disabled = false;
+        });
+        box.appendChild(s);
+        tr.appendChild(box);
+        tbody.appendChild(tr);
       });
-      s.addEventListener("change", async () => {
-        s.disabled = true;
-        const { error } = await db.from("member_registrations").update({ status: s.value }).eq("id", x.id);
-        if (error) {
-          say(error.message);
-          s.value = x.status;
-        } else {
-          x.status = s.value;
-        }
-        s.disabled = false;
-      });
-      box.append(s);
-      tr.append(box);
-      body.append(tr);
-    });
+    }
+    table.appendChild(tbody);
+    body.appendChild(table);
+    // -------------------------------------------------------------
   }
   async function load() {
     count.textContent = "LOADING…";

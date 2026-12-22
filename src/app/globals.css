@@ -3897,7 +3897,17 @@ textarea:focus-visible {
 .admin-topline,.admin-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .admin-toolbar{margin:22px 0}
 .admin-search{width:min(360px,100%)}
-.admin-table-wrap{overflow-x:auto;border:1px solid #e2dfd8}
+.admin-table-wrap{overflow-x:auto;border:1px solid var(--wine-line)}
+.admin-table{width:100%;border-collapse:collapse;min-width:820px;text-align:left;background:#1e0e1e;color:#f7eef7}
+.admin-table th,.admin-table td{padding:14px 16px;border-bottom:1px solid var(--wine-line);color:#f7eef7}
+.admin-table th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#f7eef7}
+.admin-table td{font-size:13px;color:#f7eef7}
+.admin-table select{min-width:120px;padding:8px;background:#1e0e1e;color:#f7eef7;border:1px solid var(--wine-line)}
+.admin-count{font:500 13px var(--mono);color:#a6a49b}
+.admin-action{border:1px solid var(--wine-line);background:#1e0e1e;color:#fff;padding:11px 16px;cursor:pointer;font:500 12px var(--mono)}
+.admin-empty{padding:28px;color:#a6a49b;text-align:center}
+.admin-note{color:#a6a49b;font-size:13px;margin-top:16px}
+@media(max-width:640px){.admin-main{width:calc(100% - 28px);margin-top:36px}}
 .admin-table{width:100%;border-collapse:collapse;min-width:820px;text-align:left}
 .admin-table th,.admin-table td{padding:14px 16px;border-bottom:1px solid #e9e6df;vertical-align:top}
 .admin-table th{background:#f4f2ec;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
