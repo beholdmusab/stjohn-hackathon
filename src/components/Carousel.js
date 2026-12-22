@@ -27,6 +27,10 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
   const pointer = useRef(null);
   const suppressClick = useRef(false);
   const [controls, setControls] = useState({ hidden: true, prev: true, next: true });
+  const [paused, setPaused] = useState(false);
+  const [interacted, setInteracted] = useState(false);
+  const kind = name.slice(0, -1);
+  const showSkeleton = loading || items.length === 0;
 
   const updateControls = useCallback(() => {
     const viewport = viewportRef.current;
@@ -54,9 +58,26 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     viewport.scrollBy({ left: direction * viewport.clientWidth * 0.8, behavior: "smooth" });
   };
 
+  // Slide automatically, but stop forever once the user touches it.
+  useEffect(() => {
+    if (showSkeleton || interacted || paused) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const timer = window.setInterval(() => {
+      const max = viewport.scrollWidth - viewport.clientWidth;
+      if (max <= 2) return;
+      const step = viewport.clientWidth * 0.8;
+      let next = viewport.scrollLeft + step;
+      if (next >= max - 2) next = 0;
+      viewport.scrollTo({ left: next, behavior: "smooth" });
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [showSkeleton, interacted, paused]);
+
   const onPointerDown = (event) => {
     const viewport = viewportRef.current;
     if (!viewport || viewport.scrollWidth <= viewport.clientWidth || event.button !== 0) return;
+    setInteracted(true);
     pointer.current = { x: event.clientX, scrollLeft: viewport.scrollLeft };
     suppressClick.current = false;
     viewport.setPointerCapture(event.pointerId);
@@ -84,10 +105,16 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     suppressClick.current = false;
   };
 
-  const kind = name.slice(0, -1);
-
   return (
-    <div className={`carousel-shell ${name}-carousel`} ref={shellRef} data-carousel={name} data-state={loading ? "loading" : items.length ? "ready" : "empty"}>
+    <div
+      className={`carousel-shell ${name}-carousel`}
+      ref={shellRef}
+      data-carousel={name}
+      data-state={showSkeleton ? "loading" : "ready"}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setInteracted(true)}
+    >
       <div className="carousel-heading">
         <span>{name === "hackathons" ? "CHALLENGE BOARD" : "MEMBER WORK"}</span>
         <span className="carousel-hint">
@@ -95,8 +122,8 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         </span>
       </div>
       <div className="carousel-controls" aria-label={`${name} cards`} hidden={controls.hidden}>
-        <button type="button" data-direction="previous" aria-label={`Scroll ${name} left`} disabled={controls.prev} onClick={() => scroll(-1)}>←</button>
-        <button type="button" data-direction="next" aria-label={`Scroll ${name} right`} disabled={controls.next} onClick={() => scroll(1)}>→</button>
+        <button type="button" data-direction="previous" aria-label={`Scroll ${name} left`} disabled={controls.prev} onClick={() => { setInteracted(true); scroll(-1); }}>←</button>
+        <button type="button" data-direction="next" aria-label={`Scroll ${name} right`} disabled={controls.next} onClick={() => { setInteracted(true); scroll(1); }}>→</button>
       </div>
       <div
         className="carousel-viewport"
@@ -106,6 +133,10 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         aria-label={name === "hackathons" ? "Hackathon showcase" : "Member project showcase"}
         aria-busy={loading}
         onScroll={updateControls}
+        onWheel={() => setInteracted(true)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") setInteracted(true);
+        }}
         onDragStart={(event) => event.preventDefault()}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -114,10 +145,9 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         onClickCapture={onClickCapture}
       >
         <div className="carousel-track" data-track={name} aria-live="polite">
-          {loading
+          {showSkeleton
             ? Array.from({ length: 5 }, (_, index) => <Skeleton key={index} kind={kind} />)
             : items.map((item) => renderCard(item))}
-          {!loading && items.length === 0 && emptyState}
         </div>
       </div>
     </div>
@@ -129,14 +159,18 @@ export function HackathonCard({ item }) {
     <Link className="carousel-card hackathon-card" href={item.href} draggable={false}>
       <div className="hack-card-visual">
         <img src={item.image || "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=760&q=78"} alt={item.imageAlt || ""} loading="lazy" />
-        <span>{item.category}</span>
+        <div className="hack-card-overlay">
+          <span className="hack-card-theme">{item.theme}</span>
+          <h3 className="hack-card-title">{item.title}</h3>
+        </div>
+        <span className="hack-card-tag">{item.category}</span>
       </div>
       <div className="hack-card-copy">
-        <p>{item.theme}</p>
-        <h3>{item.title}</h3>
         <p className="card-description">{item.description}</p>
-        <p className="hackathon-meta">{item.meta}</p>
-        <span className="card-details">Explore challenge <b>↗</b></span>
+        <div className="hack-card-footer">
+          <span className="card-details">Start now <b>→</b></span>
+          <span className="hack-card-badge">{item.meta}</span>
+        </div>
       </div>
     </Link>
   );

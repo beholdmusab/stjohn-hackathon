@@ -5,65 +5,26 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import BrandMark from "./BrandMark";
 
-const sections = [
-  { id: "the-club", title: "What happens", path: "/" },
-  { id: "hackathons", title: "Hackathons", path: "/hackathons" },
-  { id: "projects", title: "Projects", path: "/projects" },
-  { id: "community", title: "How it works", path: "/community" },
-  { id: "contact", title: "Contact", path: "/contact" },
-];
-
-const positionLabels = [
-  ["01", "INTRO"],
-  ["02", "THE CLUB"],
-  ["03", "HACKATHONS"],
-  ["04", "PROJECTS"],
-  ["05", "COMMUNITY"],
-  ["06", "GET INVOLVED"],
-  ["07", "CONTACT"],
+const navLinks = [
+  { label: "About", path: "/" },
+  { label: "Hackathons", path: "/hackathons" },
+  { label: "Projects", path: "/projects" },
+  { label: "How it works", path: "/community" },
+  { label: "Share your work", path: "/share-your-work" },
+  { label: "Contact", path: "/contact" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [active, setActive] = useState(positionLabels[0]);
-
-  const onHome = pathname === "/";
 
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
-      setScrolled(window.scrollY > 8);
-
-      if (onHome) {
-        const nodes = [...document.querySelectorAll("[data-section-number]")];
-        const marker = (document.querySelector(".site-header")?.getBoundingClientRect().height || 76) + 60;
-        let current = nodes[0];
-        nodes.forEach((section) => {
-          if (section.getBoundingClientRect().top <= marker) current = section;
-        });
-        if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) current = nodes.at(-1);
-        if (current) setActive([current.dataset.sectionNumber, current.dataset.sectionTitle]);
-      }
-      frame = 0;
-    };
-    const request = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", request, { passive: true });
-    window.addEventListener("resize", request);
-    return () => {
-      window.removeEventListener("scroll", request);
-      window.removeEventListener("resize", request);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [onHome]);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -76,47 +37,53 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
-      <Link className="brand" href="/" aria-label="St. John's Hackathon Club home">
-        <BrandMark className="brand-mark-svg" size={36} />
-        <span className="brand-name">HACK<br />CLUB</span>
+    <header className={`site-header hc-header${scrolled ? " is-scrolled" : ""}`}>
+      <Link className="hc-logo" href="/" aria-label="St. John's Hackathon Club home">
+        <span className="hc-logo-mark">
+          <BrandMark size={34} />
+        </span>
+        <span className="hc-logo-text">
+          Hack <span>Club</span>
+        </span>
       </Link>
 
-      <div className="header-location" aria-label="Current section">
-        <span id="section-current-number">{active[0]}</span>
-        <span className="header-location-total">/ 07</span>
-        <span className="header-location-name" id="section-current-title">{active[1]}</span>
-      </div>
-
       <button
-        className="menu-toggle"
+        className="hc-menu-toggle"
         type="button"
         aria-label={open ? "Close navigation" : "Open navigation"}
         aria-expanded={open}
         aria-controls="main-navigation"
         onClick={() => setOpen((value) => !value)}
       >
-        <span /><span />
+        <span />
+        <span />
       </button>
 
-      <nav className="main-nav" id="main-navigation" aria-label="Main navigation" data-open={open}>
-        {sections.map((item) => (
-          <Link
-            key={item.id}
-            href={item.path}
-            onClick={() => setOpen(false)}
-          >
-            {item.title}
+      <nav
+        className={`hc-nav${open ? " is-open" : ""}`}
+        id="main-navigation"
+        aria-label="Main navigation"
+      >
+        {navLinks.map((item) => {
+          const active =
+            item.path === "/" ? pathname === "/" : pathname.startsWith(item.path);
+          return (
+            <Link
+              key={item.path}
+              href={item.path}
+              className={`hc-nav-link${active ? " is-active" : ""}`}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+        <span className="hc-nav-actions">
+          <Link className="hc-nav-cta" href="/register">
+            Join the community
           </Link>
-        ))}
-        <span className="auth-nav">
-          <Link className="public-register" href="/register">Register</Link>
         </span>
       </nav>
-
-      <div className="reading-progress" aria-hidden="true">
-        <span id="reading-progress-fill" style={{ transform: `scaleX(${progress})` }} />
-      </div>
     </header>
   );
 }
