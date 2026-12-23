@@ -4471,3 +4471,30 @@ body {
 .carousel-shell .carousel-loop-group {
   padding-left: 0 !important;
 }
+
+
+/* Fit five showcase cards across a desktop viewport, with restrained depth. */
+.carousel-shell .hackathon-card,
+.carousel-shell .carousel-skeleton,
+.carousel-shell .project-card,
+.carousel-shell .project-skeleton {
+  flex: 0 0 300px !important;
+  width: 300px !important;
+  height: 370px !important;
+  min-height: 370px !important;
+  max-height: 370px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .10),
+              0 1px 3px rgba(0, 0, 0, .08) !important;
+}
+@media (max-width: 760px) {
+  .carousel-shell .hackathon-card,
+  .carousel-shell .carousel-skeleton,
+  .carousel-shell .project-card,
+  .carousel-shell .project-skeleton {
+    flex-basis: min(84vw, 300px) !important;
+    width: min(84vw, 300px) !important;
+    height: 370px !important;
+    min-height: 370px !important;
+    max-height: 370px !important;
+  }
+}
