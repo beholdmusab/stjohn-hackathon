@@ -4399,3 +4399,22 @@ body {
     max-height: 380px !important;
   }
 }
+
+
+/* Full-bleed showcase with subtle edge shadows. */
+.carousel-viewport {
+  position: relative;
+  left: 50%;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: -50vw;
+  padding-inline: 0 !important;
+  box-shadow: inset 22px 0 24px -24px rgba(0, 0, 0, .48),
+              inset -22px 0 24px -24px rgba(0, 0, 0, .48);
+}
+.carousel-track {
+  padding-inline: 0 !important;
+}
+.carousel-loop-group {
+  padding-left: 0 !important;
+}
