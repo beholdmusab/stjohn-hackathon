@@ -58,7 +58,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
 
     let frame;
     let previous = 0;
-    const speed = 26; // pixels per second: deliberately calm, like Hack Club's showcase motion.
+    const speed = 58; // pixels per second: brisk, continuous showcase motion.
     const loopWidth = () => track.scrollWidth / 2;
     const tick = (now) => {
       if (previous && !paused.current && !pointer.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -117,7 +117,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
       <div className="carousel-heading">
         <span>{name === "hackathons" ? "CHALLENGE BOARD" : "MEMBER WORK"}</span>
         <span className="carousel-hint">
-          {name === "hackathons" ? "DRAG OR SCROLL" : "A GALLERY IN THE MAKING"} <b>{name === "hackathons" ? "→" : "↗"}</b>
+          {name === "hackathons" ? "AUTO-SCROLLING" : "A GALLERY IN THE MAKING"} <b>{name === "hackathons" ? "→" : "↗"}</b>
         </span>
       </div>
       <div className="carousel-controls" aria-label={`${name} cards`} hidden={controls.hidden}>
@@ -136,12 +136,6 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         onFocus={() => { paused.current = true; }}
         onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) paused.current = false; }}
         onScroll={updateControls}
-        onDragStart={(event) => event.preventDefault()}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={stopDragging}
-        onPointerCancel={stopDragging}
-        onClickCapture={onClickCapture}
       >
         <div className="carousel-track" data-track={name} aria-live="off">
           <div className="carousel-loop-group">
