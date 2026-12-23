@@ -182,7 +182,7 @@ export default function HomeContent() {
         <div className="hero-inner">
           <Reveal className="hero-copy">
             <p className="eyebrow"><span>01</span> INTRODUCTION <i /> STUDENT-LED / ST. JOHN&apos;S</p>
-            <h1 id="hero-title">Build what<br /><em>you wish</em><br />existed.</h1>
+            <h1 id="hero-title">Where <em>YOU</em><br />make cool<br />stuff.</h1>
             <p className="hero-description">
               A club for students who want to move past “what if?” Bring a question, learn by making, and turn an early idea into something useful with other curious people.
             </p>
