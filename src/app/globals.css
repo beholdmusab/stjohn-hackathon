@@ -4162,28 +4162,14 @@ textarea:focus-visible {
 }
 
 
-/* One fixed, quiet circuit layer. Difference blend makes the same lines invert over dark sections. */
+/* Maker-style atmosphere: keep the existing grid, add quiet hand-drawn circuit notes. */
 body {
-  position: relative;
-  isolation: isolate;
   background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%2349675a' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' opacity='.2'%3E%3Cpath d='M22 86h42v34h42m-42-34V48h46m-88 72v44h36v32h58m-12-76v-22h36M498 432h-42v-34h-42m42 34v38h-46m88-72v-44h-36v-32h-58m12 76v22h-36'/%3E%3Crect x='126' y='44' width='66' height='50' rx='4'/%3E%3Cpath d='M138 44V32m14 12V32m14 12V32m14 12V32M138 94v12m14-12v12m14-12v12m14-12v12M126 56h-12m12 13h-12m12 13h-12m78-26h12m-12 13h12m-12 13h12'/%3E%3Crect x='340' y='366' width='64' height='48' rx='3'/%3E%3Cpath d='M352 366v-12m14 12v-12m14 12v-12m14 12v-12m-42 60v12m14-12v12m14-12v12m14-12v12m-64-34h-12m12 13h-12m76-13h12m-12 13h12'/%3E%3Cpath d='M274 90c24 0 24 24 0 24s-24 24 0 24 24 24 0 24m-6-78v64m12-64v64' stroke='%23f36f43'/%3E%3Ccircle cx='276' cy='84' r='4' fill='%23f36f43'/%3E%3Ccircle cx='276' cy='164' r='4' fill='%23f36f43'/%3E%3Cpath d='M80 338h42v-28h30m-72 28v35h42m-42-35h-28M452 94h-32v24h-24m56-24v-26h-36'/%3E%3Ccircle cx='150' cy='310' r='18'/%3E%3Cpath d='M150 292v-16m-18 34h36m-18 18v-16'/%3E%3C/g%3E%3C/svg%3E"),
     linear-gradient(rgba(23, 23, 22, 0.075) 1px, transparent 1px),
     linear-gradient(90deg, rgba(23, 23, 22, 0.075) 1px, transparent 1px);
-  background-size: 44px 44px, 44px 44px;
-  background-position: 0 0, 0 0;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27520%27%20height=%27520%27%20viewBox=%270%200%20520%20520%27%3E%3Cg%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%271.35%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%20opacity=%27.22%27%3E%3Cpath%20d=%27M22%2086h42v34h42m-42-34V48h46m-88%2072v44h36v32h58m-12-76v-22h36M498%20432h-42v-34h-42m42%2034v38h-46m88-72v-44h-36v-32h-58m12%2076v22h-36%27/%3E%3Crect%20x=%27126%27%20y=%2744%27%20width=%2766%27%20height=%2750%27%20rx=%274%27/%3E%3Cpath%20d=%27M138%2044V32m14%2012V32m14%2012V32m14%2012V32M138%2094v12m14-12v12m14-12v12m14-12v12M126%2056h-12m12%2013h-12m12%2013h-12m78-26h12m-12%2013h12m-12%2013h12%27/%3E%3Crect%20x=%27340%27%20y=%27366%27%20width=%2764%27%20height=%2748%27%20rx=%273%27/%3E%3Cpath%20d=%27M352%20366v-12m14%2012v-12m14%2012v-12m14%2012v-12m-42%2060v12m14-12v12m14-12v12m14-12v12m-64-34h-12m12%2013h-12m76-13h12m-12%2013h12%27/%3E%3Cpath%20d=%27M274%2090c24%200%2024%2024%200%2024s-24%2024%200%2024%2024%2024%200%2024m-6-78v64m12-64v64%27/%3E%3Ccircle%20cx=%27276%27%20cy=%2784%27%20r=%274%27%20fill=%27%23ffffff%27/%3E%3Ccircle%20cx=%27276%27%20cy=%27164%27%20r=%274%27%20fill=%27%23ffffff%27/%3E%3Cpath%20d=%27M80%20338h42v-28h30m-72%2028v35h42m-42-35h-28M452%2094h-32v24h-24m56-24v-26h-36%27/%3E%3Ccircle%20cx=%27150%27%20cy=%27310%27%20r=%2718%27/%3E%3Cpath%20d=%27M150%20292v-16m-18%2034h36m-18%2018v-16%27/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 520px 520px;
-  background-position: 0 0;
-  background-repeat: repeat;
-  opacity: .42;
-  mix-blend-mode: difference;
+  background-size: 520px 520px, 44px 44px, 44px 44px;
+  background-position: 0 0, 0 0, 0 0;
 }
 
 /* More tactile, swipeable showcase cards. */
