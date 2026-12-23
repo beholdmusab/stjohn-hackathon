@@ -4332,7 +4332,7 @@ body {
 .carousel-track { display: flex; width: max-content; gap: 0; }
 .carousel-loop-group { display: flex; flex: 0 0 auto; align-items: stretch; gap: 21px; padding-right: 21px; }
 .carousel-loop-copy { display: contents; }
-.carousel-viewport { overflow-x: auto; scroll-behavior: auto; }
+.carousel-viewport { overflow-x: auto; scroll-behavior: auto; scroll-snap-type: none; }
 .carousel-viewport:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .carousel-track { scroll-behavior: auto; }
