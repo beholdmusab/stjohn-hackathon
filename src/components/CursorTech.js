@@ -20,8 +20,8 @@ export default function CursorTech() {
     let frame = 0;
     let lastSample = null;
     const points = [];
-    const maxPoints = 38;
-    const railOffsets = [-9, -5, -1, 3, 7, 11];
+    const maxPoints = 46;
+    const railOffsets = [-20, -14, -9, -4, 1, 6, 12, 18];
 
     const resize = () => {
       width = window.innerWidth;
@@ -41,7 +41,7 @@ export default function CursorTech() {
       const dx = next.x - lastSample.x;
       const dy = next.y - lastSample.y;
       const distance = Math.hypot(dx, dy);
-      const steps = Math.max(1, Math.ceil(distance / 8));
+      const steps = Math.max(1, Math.ceil(distance / 5));
       for (let i = steps; i >= 1; i--) {
         const t = i / steps;
         points.unshift({ x: lastSample.x + dx * t, y: lastSample.y + dy * t, age: 0 });
@@ -54,60 +54,67 @@ export default function CursorTech() {
 
     const draw = () => {
       context.clearRect(0, 0, width, height);
-      if (points.length > 2) {
-        // A bundle of fine parallel traces, joined by short cross-links like a tiny circuit.
+      if (points.length > 3) {
         for (let rail = 0; rail < railOffsets.length; rail++) {
-          for (let i = points.length - 1; i > 0; i--) {
-            const a = points[i];
-            const b = points[i - 1];
-            const dx = b.x - a.x;
-            const dy = b.y - a.y;
+          const offset = railOffsets[rail];
+          const pathPoints = points.map((point, index) => {
+            const before = points[Math.max(0, index - 1)];
+            const after = points[Math.min(points.length - 1, index + 1)];
+            const dx = after.x - before.x;
+            const dy = after.y - before.y;
             const length = Math.hypot(dx, dy) || 1;
-            const nx = -dy / length;
-            const ny = dx / length;
-            const offset = railOffsets[rail];
-            const ax = a.x + nx * offset;
-            const ay = a.y + ny * offset;
-            const bx = b.x + nx * offset;
-            const by = b.y + ny * offset;
-            const fade = Math.max(0, 1 - i / points.length) * (1 - a.age / 48);
-            const alpha = Math.max(0, fade * (rail === 2 || rail === 3 ? 0.8 : 0.48));
-            context.strokeStyle = rail === 2 || rail === 3
-              ? `rgba(243, 111, 67, ${alpha})`
-              : `rgba(126, 158, 137, ${alpha})`;
-            context.lineWidth = rail === 2 || rail === 3 ? 1.45 : 1;
-            context.beginPath();
-            context.moveTo(ax, ay);
-            if (i % 2 === 0) context.lineTo(bx, ay);
-            else context.lineTo(ax, by);
-            context.lineTo(bx, by);
-            context.stroke();
+            return {
+              x: point.x - (dy / length) * offset,
+              y: point.y + (dx / length) * offset,
+              age: point.age,
+            };
+          });
+
+          const central = rail === 3 || rail === 4;
+          context.strokeStyle = central
+            ? "rgba(243, 111, 67, 0.92)"
+            : rail % 2 === 0
+              ? "rgba(126, 158, 137, 0.68)"
+              : "rgba(243, 111, 67, 0.58)";
+          context.lineWidth = central ? 2.4 : 1.65;
+          context.lineCap = "round";
+          context.lineJoin = "round";
+          context.beginPath();
+          context.moveTo(pathPoints[0].x, pathPoints[0].y);
+          for (let i = 1; i < pathPoints.length - 1; i++) {
+            const current = pathPoints[i];
+            const next = pathPoints[i + 1];
+            const midX = (current.x + next.x) / 2;
+            const midY = (current.y + next.y) / 2;
+            context.quadraticCurveTo(current.x, current.y, midX, midY);
           }
+          const tail = pathPoints[pathPoints.length - 1];
+          context.lineTo(tail.x, tail.y);
+          context.stroke();
         }
 
-        // Small crossbars bind the rails into one technical shape instead of separate trails.
-        for (let i = 3; i < points.length - 2; i += 5) {
-          const a = points[i];
-          const b = points[i - 1];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
+        // Short curved bridges make the parallel strands read as one overlapping structure.
+        for (let i = 5; i < points.length - 3; i += 7) {
+          const point = points[i];
+          const before = points[i - 1];
+          const dx = point.x - before.x;
+          const dy = point.y - before.y;
           const length = Math.hypot(dx, dy) || 1;
           const nx = -dy / length;
           const ny = dx / length;
-          const alpha = Math.max(0, (1 - i / points.length) * (1 - a.age / 48) * 0.65);
-          context.strokeStyle = `rgba(243, 111, 67, ${alpha})`;
-          context.lineWidth = 1;
+          const alpha = Math.max(0, (1 - i / points.length) * (1 - point.age / 54));
+          context.strokeStyle = `rgba(243, 111, 67, ${alpha * 0.8})`;
+          context.lineWidth = 1.25;
           context.beginPath();
-          context.moveTo(a.x + nx * railOffsets[0], a.y + ny * railOffsets[0]);
-          context.lineTo(a.x + nx * railOffsets[railOffsets.length - 1], a.y + ny * railOffsets[railOffsets.length - 1]);
+          context.moveTo(point.x + nx * railOffsets[0], point.y + ny * railOffsets[0]);
+          context.quadraticCurveTo(point.x + dx * 0.7, point.y + dy * 0.7, point.x + nx * railOffsets[railOffsets.length - 1], point.y + ny * railOffsets[railOffsets.length - 1]);
           context.stroke();
-          context.fillStyle = `rgba(243, 111, 67, ${alpha})`;
-          context.fillRect(a.x - 1.5, a.y - 1.5, 3, 3);
         }
       }
+
       for (let i = points.length - 1; i >= 0; i--) {
         points[i].age += 1;
-        if (points[i].age > 48) points.splice(i, 1);
+        if (points[i].age > 54) points.splice(i, 1);
       }
       frame = window.requestAnimationFrame(draw);
     };
