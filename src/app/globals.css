@@ -4578,3 +4578,56 @@ body {
 /* Valid content declaration for the edge fade overlays. */
 .carousel-shell .carousel-viewport::before,
 .carousel-shell .carousel-viewport::after { content: "" !important; }
+
+
+/* Final carousel treatment: animate only the card lane; all surrounding copy stays in normal flow. */
+.carousel-shell {
+  position: relative !important;
+  left: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.carousel-shell .carousel-heading,
+.carousel-shell + .club-notes,
+.carousel-shell + * {
+  position: relative;
+  transform: none !important;
+}
+.carousel-shell .carousel-viewport {
+  position: relative !important;
+  left: 50% !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: -50vw !important;
+  margin-right: 0 !important;
+  padding: 18px 0 30px !important;
+  overflow: hidden !important;
+  isolation: auto !important;
+  box-shadow: none !important;
+}
+.carousel-shell .carousel-viewport::before,
+.carousel-shell .carousel-viewport::after {
+  content: none !important;
+  display: none !important;
+}
+.carousel-shell .carousel-track,
+.carousel-shell .carousel-loop-group {
+  position: relative;
+}
+/* Hack Club-like soft shadow hugging each card edge, with no hard offset slab. */
+.carousel-shell .carousel-card,
+.carousel-shell .carousel-skeleton {
+  box-shadow: 0 2px 5px rgba(20, 24, 21, .07),
+              0 9px 22px rgba(20, 24, 21, .13),
+              0 18px 34px rgba(20, 24, 21, .055) !important;
+  filter: none !important;
+  transition: box-shadow 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1);
+}
+.carousel-shell .carousel-card:hover,
+.carousel-shell .carousel-skeleton:hover {
+  box-shadow: 0 3px 7px rgba(20, 24, 21, .09),
+              0 13px 28px rgba(20, 24, 21, .16),
+              0 22px 40px rgba(20, 24, 21, .07) !important;
+}

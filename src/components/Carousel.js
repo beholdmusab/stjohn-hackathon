@@ -139,6 +139,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         <button type="button" data-direction="previous" aria-label={`Scroll ${name} left`} disabled={controls.prev} onClick={() => scroll(-1)}>←</button>
         <button type="button" data-direction="next" aria-label={`Scroll ${name} right`} disabled={controls.next} onClick={() => scroll(1)}>→</button>
       </div>
+      {/* Only this viewport's card track is animated. Heading and following section content remain in normal document flow. */}
       <div
         className="carousel-viewport"
         ref={viewportRef}
