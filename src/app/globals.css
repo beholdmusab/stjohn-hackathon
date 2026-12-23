@@ -4574,3 +4574,7 @@ body {
     radial-gradient(ellipse at right center, rgba(20, 24, 21, .13), transparent 72%),
     linear-gradient(to left, rgba(20, 24, 21, .22) 0%, rgba(20, 24, 21, .12) 28%, rgba(20, 24, 21, .045) 58%, transparent 100%);
 }
+
+/* Valid content declaration for the edge fade overlays. */
+.carousel-shell .carousel-viewport::before,
+.carousel-shell .carousel-viewport::after { content: "" !important; }
