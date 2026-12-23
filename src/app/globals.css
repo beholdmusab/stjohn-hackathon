@@ -4498,3 +4498,35 @@ body {
     max-height: 370px !important;
   }
 }
+
+
+/* Slightly more compact cards with a visible, soft lift. */
+.carousel-shell .hackathon-card,
+.carousel-shell .carousel-skeleton,
+.carousel-shell .project-card,
+.carousel-shell .project-skeleton {
+  flex: 0 0 280px !important;
+  width: 280px !important;
+  height: 350px !important;
+  min-height: 350px !important;
+  max-height: 350px !important;
+  box-shadow: 0 8px 20px rgba(23, 23, 22, .17),
+              0 2px 5px rgba(23, 23, 22, .11) !important;
+}
+.carousel-shell .carousel-card:hover,
+.carousel-shell .carousel-skeleton:hover {
+  box-shadow: 0 12px 25px rgba(23, 23, 22, .21),
+              0 3px 7px rgba(23, 23, 22, .12) !important;
+}
+@media (max-width: 760px) {
+  .carousel-shell .hackathon-card,
+  .carousel-shell .carousel-skeleton,
+  .carousel-shell .project-card,
+  .carousel-shell .project-skeleton {
+    flex-basis: min(84vw, 300px) !important;
+    width: min(84vw, 300px) !important;
+    height: 360px !important;
+    min-height: 360px !important;
+    max-height: 360px !important;
+  }
+}
