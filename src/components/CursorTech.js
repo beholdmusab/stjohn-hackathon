@@ -20,7 +20,7 @@ export default function CursorTech() {
     let frame = 0;
     let lastSample = null;
     const points = [];
-    const maxPoints = 260;
+    const maxPoints = 300;
 
     const resize = () => {
       width = window.innerWidth;
@@ -51,68 +51,76 @@ export default function CursorTech() {
 
     const leave = () => { lastSample = null; };
 
-    const drawSmoothPath = (pathPoints, alpha, color, lineWidth) => {
-      if (pathPoints.length < 3) return;
+    const drawSegment = (a, b, alpha, color, lineWidth = 1) => {
       context.beginPath();
-      context.moveTo(pathPoints[0].x, pathPoints[0].y);
-      for (let i = 1; i < pathPoints.length - 1; i++) {
-        const p = pathPoints[i];
-        const n = pathPoints[i + 1];
-        context.quadraticCurveTo(p.x, p.y, (p.x + n.x) / 2, (p.y + n.y) / 2);
-      }
-      const end = pathPoints[pathPoints.length - 1];
-      context.lineTo(end.x, end.y);
-      context.strokeStyle = color.replace('ALPHA', String(alpha));
+      context.moveTo(a.x, a.y);
+      context.lineTo(b.x, b.y);
+      context.strokeStyle = color.replace("ALPHA", String(alpha));
       context.lineWidth = lineWidth;
-      context.lineCap = "round";
-      context.lineJoin = "round";
+      context.lineCap = "square";
       context.stroke();
+    };
+
+    const square = (x, y, size, alpha, color) => {
+      context.fillStyle = color.replace("ALPHA", String(alpha));
+      context.fillRect(Math.round(x - size / 2), Math.round(y - size / 2), size, size);
     };
 
     const draw = () => {
       context.clearRect(0, 0, width, height);
       if (points.length > 3) {
-        const trail = points.map((p) => ({ x: p.x, y: p.y }));
-        const mainPath = trail.slice().reverse();
+        // The pointer is the bright head. Every older point is part of its fading wake.
+        for (let i = 0; i < points.length - 1; i++) {
+          const p = points[i];
+          const n = points[i + 1];
+          const fade = Math.max(0, 1 - i / points.length);
+          drawSegment(p, n, fade * 0.9, "rgba(243, 111, 67, ALPHA)", 1.05);
 
-        // One continuous, hairline trail. Its tail fades by distance, without chasing the head.
-        for (let i = 1; i < mainPath.length; i++) {
-          const p = mainPath[i - 1];
-          const n = mainPath[i];
-          const fade = Math.max(0, 1 - i / mainPath.length);
-          context.strokeStyle = `rgba(243, 111, 67, ${fade * 0.88})`;
-          context.lineWidth = 1.05;
-          context.lineCap = "round";
-          context.beginPath();
-          context.moveTo(p.x, p.y);
-          context.lineTo(n.x, n.y);
-          context.stroke();
+          // Tiny square joints make the trail read as connected straight traces.
+          if (i % 5 === 0) square(p.x, p.y, 2.4, fade * 0.95, "rgba(255, 232, 215, ALPHA)");
         }
 
-        // Short, finer strokes sit along the same route as the main line.
-        for (let i = 18; i < mainPath.length - 8; i += 17) {
-          const a = mainPath[i - 2];
-          const b = mainPath[i + 2];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const length = Math.hypot(dx, dy) || 1;
-          const nx = -dy / length;
-          const ny = dx / length;
-          const side = (Math.floor(i / 17) % 2 === 0) ? 1 : -1;
-          const offset = 3 + (i % 4);
-          const strokeLength = 10 + (i % 5) * 3;
-          const p = mainPath[i];
-          const q = mainPath[Math.min(mainPath.length - 1, i + 5)];
-          const tx = (q.x - p.x) / (Math.hypot(q.x - p.x, q.y - p.y) || 1);
-          const ty = (q.y - p.y) / (Math.hypot(q.x - p.x, q.y - p.y) || 1);
-          const fade = Math.max(0, 1 - i / mainPath.length);
-          context.beginPath();
-          context.moveTo(p.x + nx * offset * side, p.y + ny * offset * side);
-          context.lineTo(p.x + nx * offset * side + tx * strokeLength, p.y + ny * offset * side + ty * strokeLength);
-          context.strokeStyle = `rgba(126, 158, 137, ${fade * 0.72})`;
-          context.lineWidth = 0.8;
-          context.lineCap = "round";
-          context.stroke();
+        // Branches are born just behind the head, extend as the head moves on,
+        // and then fade away with the rest of the trail.
+        for (let i = 9; i < points.length - 12; i += 16) {
+          const anchor = points[i];
+          const ahead = points[Math.max(0, i - 3)];
+          const behind = points[Math.min(points.length - 1, i + 3)];
+          const dx = ahead.x - behind.x;
+          const dy = ahead.y - behind.y;
+          const directionLength = Math.hypot(dx, dy) || 1;
+          const tx = dx / directionLength;
+          const ty = dy / directionLength;
+          const side = (Math.floor(i / 16) % 2 === 0) ? 1 : -1;
+          const nx = -ty * side;
+          const ny = tx * side;
+          const fade = Math.max(0, 1 - i / points.length);
+          const grow = Math.min(1, Math.max(0.08, (i - 5) / 23));
+          const length = (27 + (i % 4) * 8) * grow;
+          const elbow = {
+            x: anchor.x + nx * length * 0.58 + tx * length * 0.18,
+            y: anchor.y + ny * length * 0.58 + ty * length * 0.18,
+          };
+          const tip = {
+            x: anchor.x + nx * length + tx * length * 0.38,
+            y: anchor.y + ny * length + ty * length * 0.38,
+          };
+          const branchAlpha = fade * grow * 0.78;
+          drawSegment(anchor, elbow, branchAlpha, "rgba(126, 158, 137, ALPHA)", 0.9);
+          square(elbow.x, elbow.y, 2.1, branchAlpha, "rgba(190, 211, 193, ALPHA)");
+          drawSegment(elbow, tip, branchAlpha, "rgba(126, 158, 137, ALPHA)", 0.9);
+          square(tip.x, tip.y, 2, branchAlpha * 0.9, "rgba(243, 111, 67, ALPHA)");
+
+          // A shorter secondary spur unfolds after the main branch has grown.
+          if (i % 32 === 9 && grow > 0.35) {
+            const spurGrow = Math.min(1, (grow - 0.25) * 1.35);
+            const spur = {
+              x: elbow.x + (nx * 18 - tx * 7) * spurGrow,
+              y: elbow.y + (ny * 18 - ty * 7) * spurGrow,
+            };
+            drawSegment(elbow, spur, branchAlpha * spurGrow * 0.82, "rgba(243, 111, 67, ALPHA)", 0.75);
+            square(spur.x, spur.y, 1.8, branchAlpha * spurGrow, "rgba(255, 232, 215, ALPHA)");
+          }
         }
       }
       frame = window.requestAnimationFrame(draw);
