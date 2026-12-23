@@ -61,11 +61,16 @@ export default function CursorTech() {
           const a = points[i];
           const b = points[i - 1];
           const fade = 1 - i / points.length;
-          const alpha = Math.max(0, fade * 0.78);
+          const alpha = Math.max(0, fade * (1 - a.age / 46) * 0.82);
           context.strokeStyle = i % 4 === 0 ? `rgba(104, 143, 119, ${alpha})` : `rgba(243, 111, 67, ${alpha})`;
-          context.lineWidth = i < 5 ? 2.1 : 1.35;
+          context.lineWidth = i < 5 ? 2 : 1.25;
           context.beginPath();
           context.moveTo(a.x, a.y);
+          if (i % 2 === 0) {
+            context.lineTo(b.x, a.y);
+          } else {
+            context.lineTo(a.x, b.y);
+          }
           context.lineTo(b.x, b.y);
           context.stroke();
 
@@ -87,7 +92,7 @@ export default function CursorTech() {
       }
       for (let i = points.length - 1; i >= 0; i--) {
         points[i].age += 1;
-        if (points[i].age > 2) points.splice(i, 1);
+        if (points[i].age > 46) points.splice(i, 1);
       }
       frame = window.requestAnimationFrame(draw);
     };
