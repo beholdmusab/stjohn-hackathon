@@ -60,8 +60,17 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     let previous = 0;
     const speed = 58; // pixels per second: brisk, continuous showcase motion.
     const loopWidth = () => track.scrollWidth / 2;
+    const resumeAfterTabSwitch = () => {
+      if (!document.hidden) {
+        paused.current = false;
+        pointer.current = null;
+        previous = 0;
+      }
+    };
     const tick = (now) => {
-      if (previous && !paused.current && !pointer.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (document.hidden) {
+        previous = 0;
+      } else if (previous && !paused.current && !pointer.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const elapsed = Math.min(now - previous, 40);
         viewport.scrollLeft += (speed * elapsed) / 1000;
         const boundary = loopWidth();
@@ -70,8 +79,14 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
       previous = now;
       frame = window.requestAnimationFrame(tick);
     };
+    document.addEventListener("visibilitychange", resumeAfterTabSwitch);
+    window.addEventListener("focus", resumeAfterTabSwitch);
     frame = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frame);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", resumeAfterTabSwitch);
+      window.removeEventListener("focus", resumeAfterTabSwitch);
+    };
   }, [items, loading, showProjectPlaceholders]);
 
   const scroll = (direction) => {

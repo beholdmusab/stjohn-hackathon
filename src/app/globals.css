@@ -4353,10 +4353,19 @@ body {
 .carousel-viewport.is-dragging { cursor: default; user-select: auto; }
 .carousel-controls { display: none !important; }
 .carousel-hint { visibility: hidden; }
-.carousel-loop-group { gap: 18px; padding-right: 18px; }
-.hackathon-card, .carousel-skeleton { flex-basis: 300px; min-height: 360px; }
-.project-card, .project-skeleton { flex-basis: 320px; min-height: 390px; }
+.carousel-loop-group { gap: 20px; padding-right: 20px; }
+/* Reference-sized cards: compact width, tall enough for the full project story. */
+.hackathon-card, .carousel-skeleton { flex: 0 0 312px; min-height: 400px; }
+.project-card, .project-skeleton { flex: 0 0 312px; min-height: 400px; }
+/* Soft vignette at both ends makes the moving row feel continuous and layered. */
+.carousel-viewport {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4.5%, #000 95.5%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 4.5%, #000 95.5%, transparent 100%);
+}
+.carousel-card, .carousel-skeleton {
+  box-shadow: 0 8px 0 rgba(23, 23, 22, .10), 0 18px 34px rgba(23, 23, 22, .16), 0 2px 8px rgba(23, 23, 22, .10);
+}
+.project-skeleton { box-shadow: 0 8px 0 rgba(23, 23, 22, .08), 0 18px 34px rgba(23, 23, 22, .12), 0 2px 8px rgba(23, 23, 22, .08); }
 @media (max-width: 760px) {
-  .hackathon-card, .carousel-skeleton { flex-basis: min(82vw, 300px); min-height: 350px; }
-  .project-card, .project-skeleton { flex-basis: min(84vw, 320px); min-height: 390px; }
+  .hackathon-card, .carousel-skeleton, .project-card, .project-skeleton { flex-basis: min(82vw, 312px); min-height: 390px; }
 }
