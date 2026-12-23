@@ -4930,57 +4930,16 @@ body { background-attachment: fixed, fixed, fixed !important; }
 @media (prefers-reduced-motion: reduce) { .maker-sticker { transform: none; } }
 
 
-/* Cursor-driven tech atmosphere — desktop pointer devices only. */
-.tech-cursor-aura,
-.tech-cursor-reticle {
+/* Angular cursor trace — crisp circuit geometry, no glow. */
+.tech-cursor-canvas {
   position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9998;
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform;
-  transition: opacity 220ms ease;
-}
-.tech-cursor-aura {
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(243, 111, 67, 0.105) 0%, rgba(243, 111, 67, 0.045) 28%, transparent 70%);
-  transform: translate3d(calc(var(--cursor-trail-x, -500px) - 50%), calc(var(--cursor-trail-y, -500px) - 50%), 0);
-}
-.tech-cursor-reticle {
+  inset: 0;
   z-index: 9999;
-  width: 26px;
-  height: 26px;
-  border: 1px solid rgba(243, 111, 67, 0.9);
-  border-radius: 50%;
-  transform: translate3d(calc(var(--cursor-x, -500px) - 50%), calc(var(--cursor-y, -500px) - 50%), 0);
-  transition: opacity 180ms ease, width 180ms ease, height 180ms ease, border-color 180ms ease, background 180ms ease;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  display: block;
 }
-.tech-cursor-reticle::before,
-.tech-cursor-reticle::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  background: var(--orange);
-  transform: translate(-50%, -50%);
-}
-.tech-cursor-reticle::before { width: 4px; height: 4px; border-radius: 50%; }
-.tech-cursor-reticle::after { width: 38px; height: 1px; opacity: 0.5; box-shadow: 0 -19px 0 -0.2px rgba(243, 111, 67, 0.0); }
-.tech-cursor-reticle { box-shadow: 0 0 18px rgba(243, 111, 67, 0.16), inset 0 0 10px rgba(243, 111, 67, 0.06); }
-html.has-tech-cursor .tech-cursor-aura,
-html.has-tech-cursor .tech-cursor-reticle { opacity: 1; }
-html.cursor-over-interactive .tech-cursor-reticle {
-  width: 42px;
-  height: 42px;
-  border-color: var(--green);
-  background: rgba(103, 139, 117, 0.08);
-  box-shadow: 0 0 22px rgba(103, 139, 117, 0.2);
-}
-html.cursor-over-interactive .tech-cursor-reticle::before { background: var(--green); }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .tech-cursor-aura,
-  .tech-cursor-reticle { display: none !important; }
+  .tech-cursor-canvas { display: none !important; }
 }

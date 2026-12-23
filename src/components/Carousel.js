@@ -29,6 +29,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
   const pointer = useRef(null);
   const suppressClick = useRef(false);
   const paused = useRef(false);
+  const inView = useRef(false);
   const animationFrame = useRef(null);
   const lastFrame = useRef(0);
   const [controls, setControls] = useState({ hidden: true, prev: false, next: false });
@@ -61,14 +62,15 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     const speed = 92; // pixels per second: faster, continuous showcase motion.
     const loopWidth = () => track.scrollWidth / 2;
     const resumeAfterTabSwitch = () => {
-      if (!document.hidden) {
-        paused.current = false;
-        pointer.current = null;
-        previous = 0;
-      }
+      previous = 0;
     };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView.current = entry.isIntersecting && entry.intersectionRatio > 0.08;
+      previous = 0;
+    }, { threshold: [0, 0.08, 0.25] });
+    observer.observe(shellRef.current || viewport);
     const tick = (now) => {
-      if (document.hidden) {
+      if (document.hidden || !inView.current) {
         previous = 0;
       } else if (previous && !paused.current && !pointer.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const elapsed = Math.min(now - previous, 40);
@@ -86,6 +88,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
       window.cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", resumeAfterTabSwitch);
       window.removeEventListener("focus", resumeAfterTabSwitch);
+      observer.disconnect();
     };
   }, [items, loading, showProjectPlaceholders]);
 
