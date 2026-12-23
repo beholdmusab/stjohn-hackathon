@@ -17,14 +17,11 @@ export default function CursorTech() {
     const LIFE = 760;
     const SAMPLE_DISTANCE = 9;
     const NODE_DISTANCE = 105;
-    const BRANCH_DISTANCE = 155;
     const points = [];
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let frame = 0;
-    let lastNodeAt = 0;
-    let distanceSinceBranch = 0;
     let lastPointer = null;
 
     const resize = () => {
@@ -41,9 +38,7 @@ export default function CursorTech() {
     const addPoint = (x, y, time) => {
       const previous = points[points.length - 1];
       if (!previous) {
-        points.push({ x, y, time, node: false, branch: false });
-        lastNodeAt = 0;
-        distanceSinceBranch = 0;
+        points.push({ x, y, time, node: false });
         return;
       }
       const dx = x - previous.x;
@@ -56,12 +51,8 @@ export default function CursorTech() {
         const px = previous.x + dx * t;
         const py = previous.y + dy * t;
         const segmentDistance = distance / steps;
-        distanceSinceBranch += segmentDistance;
         const node = points.length > 0 && (points[points.length - 1].distanceFromNode || 0) + segmentDistance >= NODE_DISTANCE;
-        const branch = distanceSinceBranch >= BRANCH_DISTANCE;
-        points.push({ x: px, y: py, time, node, branch, distanceFromNode: node ? 0 : (points[points.length - 1].distanceFromNode || 0) + segmentDistance });
-        if (node) lastNodeAt = points.length - 1;
-        if (branch) distanceSinceBranch = 0;
+        points.push({ x: px, y: py, time, node, distanceFromNode: node ? 0 : (points[points.length - 1].distanceFromNode || 0) + segmentDistance });
       }
       if (points.length > 260) points.splice(0, points.length - 260);
     };
@@ -102,37 +93,6 @@ export default function CursorTech() {
           ctx.fillStyle = `rgba(255, 232, 215, ${alpha})`;
           ctx.fillRect(Math.round(b.x - 2), Math.round(b.y - 2), 4, 4);
         }
-      }
-
-      // Sparse branches: one curved offshoot every ~155px of cursor travel.
-      // They emerge behind the head and inherit the age/fade of their anchor.
-      for (let i = 10; i < points.length - 5; i++) {
-        const anchor = points[i];
-        if (!anchor.branch) continue;
-        const before = points[Math.max(0, i - 5)];
-        const after = points[Math.min(points.length - 1, i + 5)];
-        const dx = after.x - before.x;
-        const dy = after.y - before.y;
-        const length = Math.hypot(dx, dy) || 1;
-        const tx = dx / length;
-        const ty = dy / length;
-        const side = (Math.floor(i / 18) % 2 === 0) ? 1 : -1;
-        const nx = -ty * side;
-        const ny = tx * side;
-        const age = Math.max(0, now - anchor.time);
-        const life = Math.max(0, 1 - age / LIFE);
-        const grow = Math.min(1, Math.max(0, age / 150));
-        if (grow <= 0 || life <= 0.01) continue;
-        const reach = 34 * grow;
-        const end = { x: anchor.x + nx * reach + tx * reach * 0.24, y: anchor.y + ny * reach + ty * reach * 0.24 };
-        const control = { x: anchor.x + nx * reach * 0.7 + tx * reach * 0.15, y: anchor.y + ny * reach * 0.7 + ty * reach * 0.15 };
-        ctx.beginPath();
-        ctx.moveTo(anchor.x, anchor.y);
-        ctx.quadraticCurveTo(control.x, control.y, end.x, end.y);
-        ctx.strokeStyle = `rgba(126, 158, 137, ${Math.pow(life, 1.4) * grow * 0.72})`;
-        ctx.lineWidth = 0.95;
-        ctx.lineCap = "round";
-        ctx.stroke();
       }
 
       if (points.length) frame = window.requestAnimationFrame(draw);
