@@ -28,7 +28,10 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
   const viewportRef = useRef(null);
   const pointer = useRef(null);
   const suppressClick = useRef(false);
-  const [controls, setControls] = useState({ hidden: true, prev: true, next: true });
+  const paused = useRef(false);
+  const animationFrame = useRef(null);
+  const lastFrame = useRef(0);
+  const [controls, setControls] = useState({ hidden: true, prev: false, next: false });
   const showProjectPlaceholders = name === "projects" && !loading && items.length === 0;
 
   const updateControls = useCallback(() => {
@@ -36,11 +39,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     if (!viewport) return;
     const hasCards = items.length > 0 || showProjectPlaceholders;
     const canScroll = hasCards && viewport.scrollWidth > viewport.clientWidth + 2;
-    setControls({
-      hidden: !canScroll,
-      prev: viewport.scrollLeft <= 2,
-      next: viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 2,
-    });
+    setControls({ hidden: !canScroll, prev: false, next: false });
   }, [items.length, showProjectPlaceholders]);
 
   useEffect(() => {
@@ -51,6 +50,29 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, [items.length, loading, showProjectPlaceholders, updateControls]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const track = viewport?.querySelector("[data-track]");
+    if (!viewport || !track || loading || (!items.length && !showProjectPlaceholders)) return;
+
+    let frame;
+    let previous = 0;
+    const speed = 26; // pixels per second: deliberately calm, like Hack Club's showcase motion.
+    const loopWidth = () => track.scrollWidth / 2;
+    const tick = (now) => {
+      if (previous && !paused.current && !pointer.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const elapsed = Math.min(now - previous, 40);
+        viewport.scrollLeft += (speed * elapsed) / 1000;
+        const boundary = loopWidth();
+        if (boundary > 0 && viewport.scrollLeft >= boundary) viewport.scrollLeft -= boundary;
+      }
+      previous = now;
+      frame = window.requestAnimationFrame(tick);
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [items, loading, showProjectPlaceholders]);
 
   const scroll = (direction) => {
     const viewport = viewportRef.current;
@@ -109,6 +131,10 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         tabIndex={0}
         aria-label={name === "hackathons" ? "Hackathon showcase" : "Member project showcase"}
         aria-busy={loading}
+        onMouseEnter={() => { paused.current = true; }}
+        onMouseLeave={() => { paused.current = false; }}
+        onFocus={() => { paused.current = true; }}
+        onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) paused.current = false; }}
         onScroll={updateControls}
         onDragStart={(event) => event.preventDefault()}
         onPointerDown={onPointerDown}
@@ -117,10 +143,18 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         onPointerCancel={stopDragging}
         onClickCapture={onClickCapture}
       >
-        <div className="carousel-track" data-track={name} aria-live="polite">
-          {(loading || showProjectPlaceholders) && Array.from({ length: 5 }, (_, index) => <Skeleton key={index} kind={kind} variant={index} />)}
-          {!loading && items.map((item) => renderCard(item))}
-          {!loading && items.length === 0 && !showProjectPlaceholders && emptyState}
+        <div className="carousel-track" data-track={name} aria-live="off">
+          <div className="carousel-loop-group">
+            {(loading || showProjectPlaceholders) && Array.from({ length: 5 }, (_, index) => <Skeleton key={`first-${index}`} kind={kind} variant={index} />)}
+            {!loading && items.map((item) => renderCard(item))}
+            {!loading && items.length === 0 && !showProjectPlaceholders && emptyState}
+          </div>
+          {(items.length > 0 || showProjectPlaceholders) && !loading && (
+            <div className="carousel-loop-group" aria-hidden="true">
+              {showProjectPlaceholders && Array.from({ length: 5 }, (_, index) => <Skeleton key={`loop-${index}`} kind={kind} variant={index} />)}
+              {items.map((item, index) => <div key={`loop-${item.id || item.href || index}`} className="carousel-loop-copy">{renderCard(item)}</div>)}
+            </div>
+          )}
         </div>
         {showProjectPlaceholders && <p className="sr-only">Project showcase placeholders. Member projects will appear here when they are published.</p>}
       </div>
