@@ -75,7 +75,7 @@ export default function CursorTech() {
       context.clearRect(0, 0, width, height);
       const now = performance.now();
       const idleFor = lastMoveTime ? now - lastMoveTime : Infinity;
-      const idleFade = pointerInside ? Math.max(0, 1 - Math.max(0, idleFor - 280) / 1050) : Math.max(0, 1 - idleFor / 700);
+      const idleFade = Math.max(0, 1 - Math.max(0, idleFor - 320) / 1050);
       if (points.length > 3 && idleFade > 0.005) {
         // The pointer is the bright head. Every older point is part of its fading wake.
         for (let i = 0; i < points.length - 1; i++) {
@@ -85,12 +85,12 @@ export default function CursorTech() {
           drawSegment(p, n, fade * 0.9, "rgba(243, 111, 67, ALPHA)", 1.05);
 
           // Tiny square joints make the trail read as connected straight traces.
-          if (i % 5 === 0) square(p.x, p.y, 2.4, fade * 0.95, "rgba(255, 232, 215, ALPHA)");
+          if (i % 8 === 0) square(p.x, p.y, 3.6, fade * 0.95, "rgba(255, 232, 215, ALPHA)");
         }
 
         // Branches are born just behind the head, extend as the head moves on,
         // and then fade away with the rest of the trail.
-        for (let i = 9; i < points.length - 12; i += 16) {
+        for (let i = 12; i < points.length - 14; i += 28) {
           const anchor = points[i];
           const ahead = points[Math.max(0, i - 3)];
           const behind = points[Math.min(points.length - 1, i + 3)];
@@ -99,11 +99,11 @@ export default function CursorTech() {
           const directionLength = Math.hypot(dx, dy) || 1;
           const tx = dx / directionLength;
           const ty = dy / directionLength;
-          const side = (Math.floor(i / 16) % 2 === 0) ? 1 : -1;
+          const side = (Math.floor(i / 28) % 2 === 0) ? 1 : -1;
           const nx = -ty * side;
           const ny = tx * side;
           const fade = Math.max(0, 1 - i / points.length) * idleFade;
-          const grow = Math.min(1, Math.max(0, (now - anchor.time) / 320));
+          const grow = Math.min(1, Math.max(0, (i - 5) / 30));
           const length = (27 + (i % 4) * 8) * grow;
           const elbow = {
             x: anchor.x + nx * length * 0.58 + tx * length * 0.18,
@@ -115,19 +115,19 @@ export default function CursorTech() {
           };
           const branchAlpha = fade * grow * 0.78;
           drawSegment(anchor, elbow, branchAlpha, "rgba(126, 158, 137, ALPHA)", 0.9);
-          square(elbow.x, elbow.y, 2.1, branchAlpha, "rgba(190, 211, 193, ALPHA)");
+          square(elbow.x, elbow.y, 3.2, branchAlpha, "rgba(190, 211, 193, ALPHA)");
           drawSegment(elbow, tip, branchAlpha, "rgba(126, 158, 137, ALPHA)", 0.9);
-          square(tip.x, tip.y, 2, branchAlpha * 0.9, "rgba(243, 111, 67, ALPHA)");
+          square(tip.x, tip.y, 2.8, branchAlpha * 0.9, "rgba(243, 111, 67, ALPHA)");
 
           // A shorter secondary spur unfolds after the main branch has grown.
-          if (i % 32 === 9 && grow > 0.35) {
+          if (i % 56 === 12 && grow > 0.45) {
             const spurGrow = Math.min(1, (grow - 0.25) * 1.35);
             const spur = {
               x: elbow.x + (nx * 18 - tx * 7) * spurGrow,
               y: elbow.y + (ny * 18 - ty * 7) * spurGrow,
             };
             drawSegment(elbow, spur, branchAlpha * spurGrow * 0.82, "rgba(243, 111, 67, ALPHA)", 0.75);
-            square(spur.x, spur.y, 1.8, branchAlpha * spurGrow, "rgba(255, 232, 215, ALPHA)");
+            square(spur.x, spur.y, 2.5, branchAlpha * spurGrow, "rgba(255, 232, 215, ALPHA)");
           }
         }
       }
