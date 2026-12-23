@@ -4354,34 +4354,48 @@ body {
 .carousel-controls { display: none !important; }
 .carousel-hint { visibility: hidden; }
 .carousel-loop-group { gap: 20px; padding-right: 20px; }
-/* Slightly larger compact showcase cards with true 16:9 image panels. */
+/* Wider, roomier showcase cards with a locked 16:9 media frame. */
 .hackathon-card, .carousel-skeleton, .project-card, .project-skeleton {
-  flex: 0 0 270px !important;
-  width: 270px !important;
-  height: 320px !important;
-  min-height: 320px !important;
-  max-height: 320px !important;
+  flex: 0 0 320px !important;
+  width: 320px !important;
+  height: 390px !important;
+  min-height: 390px !important;
+  max-height: 390px !important;
   box-shadow: 0 2px 5px rgba(0, 0, 0, .07) !important;
   filter: none !important;
 }
-.carousel-card:hover, .carousel-skeleton:hover {
-  box-shadow: 0 3px 7px rgba(0, 0, 0, .09) !important;
-}
 .hack-card-visual, .project-card-image {
+  display: block !important;
+  position: relative;
+  box-sizing: border-box;
   width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
   height: auto !important;
   min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
   flex: 0 0 auto !important;
+  overflow: hidden;
+}
+.hack-card-visual img, .project-card-image img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  aspect-ratio: 16 / 9 !important;
+}
+.carousel-card:hover, .carousel-skeleton:hover {
+  box-shadow: 0 3px 7px rgba(0, 0, 0, .09) !important;
 }
 .carousel-card { transform: none; }
 .carousel-card:hover { transform: translateY(-2px); }
 @media (max-width: 760px) {
   .hackathon-card, .carousel-skeleton, .project-card, .project-skeleton {
-    flex-basis: min(80vw, 270px) !important;
-    width: min(80vw, 270px) !important;
-    height: 310px !important;
-    min-height: 310px !important;
-    max-height: 310px !important;
+    flex-basis: min(84vw, 320px) !important;
+    width: min(84vw, 320px) !important;
+    height: 380px !important;
+    min-height: 380px !important;
+    max-height: 380px !important;
   }
 }
