@@ -4714,3 +4714,34 @@ body {
 .carousel-shell .carousel-skeleton {
   box-shadow: none !important;
 }
+
+
+/* Dark, wide feathered edge shadows inspired by Hack Club. These are anchored to the stationary shell, outside the animated card track. */
+.carousel-shell {
+  position: relative !important;
+  isolation: isolate;
+}
+.carousel-shell::before,
+.carousel-shell::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 50 !important;
+  top: 30px !important;
+  bottom: 0 !important;
+  width: clamp(180px, 17vw, 250px) !important;
+  pointer-events: none !important;
+  filter: blur(7px);
+}
+.carousel-shell::before {
+  left: calc((100vw - 100%) / -2) !important;
+  background: linear-gradient(90deg, rgba(12, 14, 13, .48) 0%, rgba(12, 14, 13, .34) 18%, rgba(12, 14, 13, .19) 43%, rgba(12, 14, 13, .07) 72%, transparent 100%) !important;
+}
+.carousel-shell::after {
+  right: calc((100vw - 100%) / -2) !important;
+  background: linear-gradient(270deg, rgba(12, 14, 13, .48) 0%, rgba(12, 14, 13, .34) 18%, rgba(12, 14, 13, .19) 43%, rgba(12, 14, 13, .07) 72%, transparent 100%) !important;
+}
+@media (max-width: 760px) {
+  .carousel-shell::before,
+  .carousel-shell::after { width: 76px !important; filter: blur(4px); }
+}
