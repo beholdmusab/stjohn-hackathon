@@ -4173,7 +4173,7 @@ body {
   background-position: 0 0, 0 0;
 }
 body::before {
-  content: \"\";
+  content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
