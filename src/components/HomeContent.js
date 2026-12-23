@@ -256,19 +256,7 @@ export default function HomeContent() {
               renderCard={(item) => <HackathonCard key={item.href} item={item} />}
             />
           </div>
-          <aside className="club-notes" id="announcements" aria-labelledby="club-notes-title">
-            <div className="club-notes-heading"><p className="section-kicker">CLUB NOTES / PUBLIC UPDATES</p><h3 id="club-notes-title">Announcements</h3></div>
-            <div className="club-notes-list" id="public-announcements" aria-live="polite">
-              {announcements.length === 0 && <p className="club-notes-empty">No public announcements yet.</p>}
-              {announcements.map((announcement) => (
-                <article className="club-note" key={announcement.id}>
-                  <time dateTime={announcement.published_at}>{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(announcement.published_at))}</time>
-                  <h4>{announcement.title}</h4>
-                  <p>{announcement.body}</p>
-                </article>
-              ))}
-            </div>
-          </aside>
+
         </div>
       </section>
 
