@@ -164,7 +164,6 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
             </div>
           )}
         </div>
-        {showProjectPlaceholders && <p className="sr-only">Project showcase placeholders. Member projects will appear here when they are published.</p>}
       </div>
     </div>
   );
