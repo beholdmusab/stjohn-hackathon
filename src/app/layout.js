@@ -1,6 +1,7 @@
 import "./globals.css";
 import { DM_Sans, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import AppChrome from "@/components/AppChrome";
+import CursorTech from "@/components/CursorTech";
 
 const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-dm-sans", display: "swap" });
 const ibmPlexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-ibm-plex-mono", display: "swap" });
@@ -19,6 +20,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${dmSans.variable} ${ibmPlexMono.variable} ${spaceGrotesk.variable}`}>
       <body>
+        <CursorTech />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <AppChrome>{children}</AppChrome>
       </body>
