@@ -23,6 +23,7 @@ export default function Footer() {
           <Link href="/#projects">Projects</Link>
           <Link href="/share-your-work">Share your work</Link>
           <Link href="/#community">How it works</Link>
+          <Link href="/admin">Organizer portal</Link>
           <Link href="/#get-involved">Join</Link>
           <Link href="/#announcements">Announcements</Link>
           <Link href="/#contact">Contact</Link>
