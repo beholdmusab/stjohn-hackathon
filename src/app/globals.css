@@ -4441,3 +4441,33 @@ body {
 }
 .carousel-shell .carousel-track { padding: 14px 0 28px !important; }
 .carousel-shell .carousel-loop-group { padding-left: 0 !important; }
+
+
+/* Only the moving card lane is full-bleed; heading and notes stay in the page column. */
+.carousel-shell {
+  position: relative !important;
+  left: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.carousel-shell .carousel-heading {
+  width: 100%;
+  max-width: 100%;
+}
+.carousel-shell .carousel-viewport {
+  position: relative !important;
+  left: 50% !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: -50vw !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+}
+.carousel-shell .carousel-track {
+  padding: 14px 0 28px !important;
+}
+.carousel-shell .carousel-loop-group {
+  padding-left: 0 !important;
+}
