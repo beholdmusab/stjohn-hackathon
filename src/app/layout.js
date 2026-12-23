@@ -10,7 +10,7 @@ export const metadata = {
   title: "St. John's Hackathon Club | Build what you wish existed",
   description: "St. John's Hackathon Club is a student community for experimenting, collaborating, and building useful things.",
   applicationName: "St. John's Hackathon Club",
-  icons: { icon: "/icon.png", apple: "/apple-icon.png" },
+  icons: { icon: "/icon.svg", apple: "/apple-icon.svg" },
 };
 
 export const viewport = { themeColor: "#101312", width: "device-width", initialScale: 1 };

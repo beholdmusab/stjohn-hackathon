@@ -2,11 +2,11 @@ export default function BrandMark({ className = "brand-mark", size = 36, title =
   return (
     <img
       className={className}
-      src="/icon.png"
+      src="/icon.svg"
       width={size}
       height={size}
       alt={title}
-      style={{ display: "block", objectFit: "contain" }}
+      style={{ display: "block", width: size, height: size, objectFit: "contain", border: 0, borderRadius: 0, padding: 0 }}
     />
   );
 }
