@@ -4418,3 +4418,26 @@ body {
 .carousel-loop-group {
   padding-left: 0 !important;
 }
+
+
+/* Break the entire slideshow out of the centered content column. */
+.carousel-shell {
+  position: relative !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  left: 50% !important;
+  margin-left: -50vw !important;
+  margin-right: 0 !important;
+}
+.carousel-shell .carousel-viewport {
+  position: relative !important;
+  left: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-shadow: inset 26px 0 28px -26px rgba(0,0,0,.5),
+              inset -26px 0 28px -26px rgba(0,0,0,.5);
+}
+.carousel-shell .carousel-track { padding: 14px 0 28px !important; }
+.carousel-shell .carousel-loop-group { padding-left: 0 !important; }
