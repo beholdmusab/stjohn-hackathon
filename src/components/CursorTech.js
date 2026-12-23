@@ -19,6 +19,8 @@ export default function CursorTech() {
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let frame = 0;
     let lastSample = null;
+    let lastMoveTime = 0;
+    let pointerInside = true;
     const points = [];
     const maxPoints = 300;
 
@@ -35,7 +37,10 @@ export default function CursorTech() {
 
     const move = (event) => {
       if (event.pointerType && event.pointerType !== "mouse") return;
-      const next = { x: event.clientX, y: event.clientY };
+      const now = performance.now();
+      lastMoveTime = now;
+      pointerInside = true;
+      const next = { x: event.clientX, y: event.clientY, time: now };
       if (!lastSample) { points.unshift(next); lastSample = next; return; }
       const dx = next.x - lastSample.x;
       const dy = next.y - lastSample.y;
@@ -43,13 +48,13 @@ export default function CursorTech() {
       const steps = Math.max(1, Math.ceil(distance / 4));
       for (let i = steps; i >= 1; i--) {
         const t = i / steps;
-        points.unshift({ x: lastSample.x + dx * t, y: lastSample.y + dy * t, });
+        points.unshift({ x: lastSample.x + dx * t, y: lastSample.y + dy * t, time: now });
       }
       lastSample = next;
       if (points.length > maxPoints) points.length = maxPoints;
     };
 
-    const leave = () => { lastSample = null; };
+    const leave = () => { lastSample = null; pointerInside = false; };
 
     const drawSegment = (a, b, alpha, color, lineWidth = 1) => {
       context.beginPath();
@@ -68,12 +73,15 @@ export default function CursorTech() {
 
     const draw = () => {
       context.clearRect(0, 0, width, height);
-      if (points.length > 3) {
+      const now = performance.now();
+      const idleFor = lastMoveTime ? now - lastMoveTime : Infinity;
+      const idleFade = pointerInside ? Math.max(0, 1 - Math.max(0, idleFor - 280) / 1050) : Math.max(0, 1 - idleFor / 700);
+      if (points.length > 3 && idleFade > 0.005) {
         // The pointer is the bright head. Every older point is part of its fading wake.
         for (let i = 0; i < points.length - 1; i++) {
           const p = points[i];
           const n = points[i + 1];
-          const fade = Math.max(0, 1 - i / points.length);
+          const fade = Math.max(0, 1 - i / points.length) * idleFade;
           drawSegment(p, n, fade * 0.9, "rgba(243, 111, 67, ALPHA)", 1.05);
 
           // Tiny square joints make the trail read as connected straight traces.
@@ -94,8 +102,8 @@ export default function CursorTech() {
           const side = (Math.floor(i / 16) % 2 === 0) ? 1 : -1;
           const nx = -ty * side;
           const ny = tx * side;
-          const fade = Math.max(0, 1 - i / points.length);
-          const grow = Math.min(1, Math.max(0.08, (i - 5) / 23));
+          const fade = Math.max(0, 1 - i / points.length) * idleFade;
+          const grow = Math.min(1, Math.max(0, (now - anchor.time) / 320));
           const length = (27 + (i % 4) * 8) * grow;
           const elbow = {
             x: anchor.x + nx * length * 0.58 + tx * length * 0.18,
@@ -131,6 +139,7 @@ export default function CursorTech() {
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("blur", leave);
     document.addEventListener("mouseleave", leave);
+    window.addEventListener("pointerenter", () => { pointerInside = true; });
     frame = window.requestAnimationFrame(draw);
 
     return () => {
