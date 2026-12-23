@@ -247,13 +247,15 @@ export default function HomeContent() {
             <h2 id="hackathons-title">A question.<br /><em>Many ways in.</em></h2>
             <p>Shared challenges make room to collaborate, try a tool, and learn by building. Confirmed briefs will appear here.</p>
           </Reveal>
-          <Carousel
-            name="hackathons"
-            items={hackathons}
-            loading={loading}
-            emptyState={emptyHackathons}
-            renderCard={(item) => <HackathonCard key={item.href} item={item} />}
-          />
+          <div className="cards-only-marquee">
+            <Carousel
+              name="hackathons"
+              items={hackathons}
+              loading={loading}
+              emptyState={emptyHackathons}
+              renderCard={(item) => <HackathonCard key={item.href} item={item} />}
+            />
+          </div>
           <aside className="club-notes" id="announcements" aria-labelledby="club-notes-title">
             <div className="club-notes-heading"><p className="section-kicker">CLUB NOTES / PUBLIC UPDATES</p><h3 id="club-notes-title">Announcements</h3></div>
             <div className="club-notes-list" id="public-announcements" aria-live="polite">
@@ -277,13 +279,15 @@ export default function HomeContent() {
             <h2 id="projects-title">Made here.<br /><em>Shared here.</em></h2>
             <p>A home for work made by club members: what it does, how it came together, and the people behind it.</p>
           </Reveal>
-          <Carousel
-            name="projects"
-            items={projects}
-            loading={loading}
-            emptyState={emptyProjects}
-            renderCard={(item) => <ProjectCard key={item.href} item={item} />}
-          />
+          <div className="cards-only-marquee">
+            <Carousel
+              name="projects"
+              items={projects}
+              loading={loading}
+              emptyState={emptyProjects}
+              renderCard={(item) => <ProjectCard key={item.href} item={item} />}
+            />
+          </div>
         </div>
       </section>
 

@@ -4844,3 +4844,19 @@ input::placeholder, textarea::placeholder { color: #849187 !important; }
 .account-return, .account-footer, .account-footer a { color: #b8c5ba !important; }
 ::selection { color: #101312; background: #ff9876; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+
+/* Dark background: restore the original fixed circuit doodles in brighter, muted colors. */
+body {
+  background-image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%237fa99a' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' opacity='.34'%3E%3Cpath d='M22 86h42v34h42m-42-34V48h46m-88 72v44h36v32h58m-12-76v-22h36M498 432h-42v-34h-42m42 34v38h-46m88-72v-44h-36v-32h-58m12 76v22h-36'/%3E%3Crect x='126' y='44' width='66' height='50' rx='4' stroke='%237db8d4'/%3E%3Cpath d='M138 44V32m14 12V32m14 12V32m14 12V32M138 94v12m14-12v12m14-12v12m14-12v12M126 56h-12m12 13h-12m12 13h-12m78-26h12m-12 13h12m-12 13h12'/%3E%3Crect x='340' y='366' width='64' height='48' rx='3' stroke='%23ff956f'/%3E%3Cpath d='M352 366v-12m14 12v-12m14 12v-12m14 12v-12m-42 60v12m14-12v12m14-12v12m14-12v12m-64-34h-12m12 13h-12m76-13h12m-12 13h12'/%3E%3Cpath d='M274 90c24 0 24 24 0 24s-24 24 0 24 24 24 0 24m-6-78v64m12-64v64' stroke='%23f36f43'/%3E%3Ccircle cx='276' cy='84' r='4' fill='%23f36f43'/%3E%3Ccircle cx='276' cy='164' r='4' fill='%23f36f43'/%3E%3Cpath d='M80 338h42v-28h30m-72 28v35h42m-42-35h-28M452 94h-32v24h-24m56-24v-26h-36'/%3E%3Ccircle cx='150' cy='310' r='18' stroke='%238b79a8'/%3E%3Cpath d='M150 292v-16m-18 34h36m-18 18v-16'/%3E%3C/g%3E%3C/svg%3E",
+    linear-gradient(rgba(218,235,220,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(218,235,220,.045) 1px, transparent 1px) !important;
+  background-size: 520px 520px, 44px 44px, 44px 44px !important;
+  background-attachment: fixed, fixed, fixed !important;
+}
+
+/* The marquee wrapper contains only the cards. Notes below are normal, stationary page content. */
+.cards-only-marquee { position: relative !important; isolation: isolate; width: 100%; }
+.cards-only-marquee .carousel-shell { transform: none !important; animation: none !important; }
+.cards-only-marquee .carousel-viewport { overflow: hidden !important; }
+.club-notes { position: relative !important; left: auto !important; transform: none !important; animation: none !important; will-change: auto !important; }
