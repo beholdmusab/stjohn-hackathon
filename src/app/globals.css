@@ -4943,3 +4943,25 @@ body { background-attachment: fixed, fixed, fixed !important; }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .tech-cursor-canvas { display: none !important; }
 }
+
+
+/* Feathered slideshow edge shadows: fixed to the shell, with a soft falloff. */
+.cards-only-marquee .carousel-shell::before,
+.cards-only-marquee .carousel-shell::after {
+  top: 18px !important;
+  bottom: -12px !important;
+  width: clamp(150px, 15vw, 230px) !important;
+  filter: blur(18px) !important;
+  opacity: .78 !important;
+  pointer-events: none !important;
+}
+.cards-only-marquee .carousel-shell::before {
+  background: linear-gradient(90deg, rgba(16,19,18,.92) 0%, rgba(16,19,18,.62) 24%, rgba(16,19,18,.25) 55%, rgba(16,19,18,.07) 82%, transparent 100%) !important;
+}
+.cards-only-marquee .carousel-shell::after {
+  background: linear-gradient(270deg, rgba(16,19,18,.92) 0%, rgba(16,19,18,.62) 24%, rgba(16,19,18,.25) 55%, rgba(16,19,18,.07) 82%, transparent 100%) !important;
+}
+@media (max-width: 760px) {
+  .cards-only-marquee .carousel-shell::before,
+  .cards-only-marquee .carousel-shell::after { width: 92px !important; filter: blur(10px) !important; }
+}
