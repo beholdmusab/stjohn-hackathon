@@ -58,7 +58,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
 
     let frame;
     let previous = 0;
-    const speed = 58; // pixels per second: brisk, continuous showcase motion.
+    const speed = 92; // pixels per second: faster, continuous showcase motion.
     const loopWidth = () => track.scrollWidth / 2;
     const resumeAfterTabSwitch = () => {
       if (!document.hidden) {
@@ -147,20 +147,18 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         tabIndex={0}
         aria-label={name === "hackathons" ? "Hackathon showcase" : "Member project showcase"}
         aria-busy={loading}
-        onMouseEnter={() => { paused.current = true; }}
-        onMouseLeave={() => { paused.current = false; }}
         onFocus={() => { paused.current = true; }}
         onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) paused.current = false; }}
         onScroll={updateControls}
       >
         <div className="carousel-track" data-track={name} aria-live="off">
-          <div className="carousel-loop-group">
+          <div className="carousel-loop-group" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }}>
             {(loading || showProjectPlaceholders) && Array.from({ length: 5 }, (_, index) => <Skeleton key={`first-${index}`} kind={kind} variant={index} />)}
             {!loading && items.map((item) => renderCard(item))}
             {!loading && items.length === 0 && !showProjectPlaceholders && emptyState}
           </div>
           {(items.length > 0 || showProjectPlaceholders) && !loading && (
-            <div className="carousel-loop-group" aria-hidden="true">
+            <div className="carousel-loop-group" aria-hidden="true" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }}>
               {showProjectPlaceholders && Array.from({ length: 5 }, (_, index) => <Skeleton key={`loop-${index}`} kind={kind} variant={index} />)}
               {items.map((item, index) => <div key={`loop-${item.id || item.href || index}`} className="carousel-loop-copy">{renderCard(item)}</div>)}
             </div>

@@ -4860,3 +4860,31 @@ body {
 .cards-only-marquee .carousel-shell { transform: none !important; animation: none !important; }
 .cards-only-marquee .carousel-viewport { overflow: hidden !important; }
 .club-notes { position: relative !important; left: auto !important; transform: none !important; animation: none !important; will-change: auto !important; }
+
+
+/* Final carousel tuning: less dead space, clean dark edge fades, and card-only hover zone. */
+.cards-only-marquee .carousel-shell .carousel-track {
+  padding-top: 12px !important;
+  padding-bottom: 8px !important;
+}
+.cards-only-marquee .carousel-shell .carousel-loop-group {
+  padding-bottom: 0 !important;
+}
+.cards-only-marquee .carousel-shell::before,
+.cards-only-marquee .carousel-shell::after {
+  top: 30px !important;
+  bottom: 0 !important;
+  width: clamp(180px, 17vw, 250px) !important;
+  filter: none !important;
+  pointer-events: none !important;
+}
+.cards-only-marquee .carousel-shell::before {
+  background: linear-gradient(90deg, rgba(16,19,18,.96) 0%, rgba(16,19,18,.72) 22%, rgba(16,19,18,.30) 56%, rgba(16,19,18,.08) 82%, transparent 100%) !important;
+}
+.cards-only-marquee .carousel-shell::after {
+  background: linear-gradient(270deg, rgba(16,19,18,.96) 0%, rgba(16,19,18,.72) 22%, rgba(16,19,18,.30) 56%, rgba(16,19,18,.08) 82%, transparent 100%) !important;
+}
+@media (max-width: 760px) {
+  .cards-only-marquee .carousel-shell::before,
+  .cards-only-marquee .carousel-shell::after { width: 76px !important; }
+}
