@@ -4358,12 +4358,13 @@ body {
 .hackathon-card, .carousel-skeleton, .project-card, .project-skeleton {
   flex: 0 0 250px !important;
   width: 250px;
-  min-height: 320px;
+  min-height: 280px;
+  height: 280px;
 }
-/* Keep the cards visibly lifted from the page, including while the row clips overflow. */
+/* Subtle lift, kept tight so shadows don't merge into dark bands between cards. */
 .carousel-card, .carousel-skeleton {
-  box-shadow: 0 5px 0 rgba(0, 0, 0, .18), 0 12px 22px rgba(0, 0, 0, .28), 0 2px 7px rgba(0, 0, 0, .18) !important;
-  filter: drop-shadow(0 8px 9px rgba(0, 0, 0, .16));
+  box-shadow: 0 3px 5px rgba(0, 0, 0, .13), 0 1px 2px rgba(0, 0, 0, .10) !important;
+  filter: none !important;
 }
 /* Soft edge fade on the moving row. */
 .carousel-viewport {
@@ -4374,6 +4375,7 @@ body {
   .hackathon-card, .carousel-skeleton, .project-card, .project-skeleton {
     flex-basis: min(76vw, 250px) !important;
     width: min(76vw, 250px);
-    min-height: 320px;
+    min-height: 270px;
+    height: 270px;
   }
 }
