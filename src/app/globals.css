@@ -4745,4 +4745,102 @@ body {
   .carousel-shell::before,
   .carousel-shell::after { width: 76px !important; filter: blur(4px); }
 }
-\n\n/* ST JOHN'S — dark maker-club visual system */\n:root {\n  color-scheme: dark;\n  --paper: #101312;\n  --white: #f4f5ef;\n  --ink: #f4f5ef;\n  --ink-soft: #d5d9d1;\n  --muted: #a0aaa1;\n  --line: #303a34;\n  --orange: #ff8057;\n  --orange-dark: #ff906d;\n  --green: #9ab6a0;\n}\nhtml, body { background: #101312 !important; color: #f4f5ef; }\nbody {\n  background-color: #101312 !important;\n  background-image: linear-gradient(rgba(218,235,220,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(218,235,220,.045) 1px, transparent 1px) !important;\n  background-size: 44px 44px !important;\n}\n.site-header, .site-header.is-scrolled {\n  color: #f4f5ef; background: rgba(16,19,18,.94) !important;\n  border-bottom-color: rgba(220,235,224,.13) !important;\n  box-shadow: 0 8px 28px rgba(0,0,0,.18); backdrop-filter: blur(16px);\n}\n.brand-mark { border-color: #e8eee8; color: #f4f5ef; }\n.brand-name, .header-location, .main-nav > a:not(.nav-join), .main-nav > a:not(.nav-join):hover, .main-nav > a[aria-current="location"] { color: #e8eee8; }\n.header-location-total, .header-location-name { color: #8e9a91; }\n.nav-join { color: #f4f5ef; border-color: #68776c; }\n.nav-join:hover { color: #101312; background: #ff8057; border-color: #ff8057; }\n.nav-join:hover span { color: #101312; }\n.hero { background: transparent !important; }\n.eyebrow, .visual-overline, .visual-caption, .hero-baseline, .hero-footnote { color: #a5afa6 !important; }\n.hero-description, .section-heading > p, .community-top > p { color: #bdc6bd !important; }\n.hero h1, .section-heading h2, .community-top h2, .capability-row h3, .contact-copy h2 { color: #f4f5ef; }\n.hero h1 em, .section-heading h2 em, .contact-copy h2 em { color: #ff8057 !important; }\n.hero-footnote, .hero-baseline { border-color: #344039 !important; }\n.hero-photo { border-color: #68776c; box-shadow: 12px 12px 0 #ff8057 !important; }\n.photo-stamp { color: #101312; border-color: #ff8057; }\n.text-link, .hero-baseline a, .text-link span { color: #f4f5ef; border-color: #718075; }\n.club-section, .community-section { background: rgba(20,25,22,.94) !important; color: #f4f5ef; }\n.section-marker { color: #aab5ab !important; }\n.section-marker > span, .section-marker b { color: #ff8057 !important; }\n.section-marker i { background: #56635a !important; }\n.capability-list, .capability-row { border-color: #344039 !important; }\n.capability-row { color: #f4f5ef; }\n.capability-row:hover { background: #202923 !important; }\n.capability-row p { color: #aeb9af !important; }\n.capability-symbol { color: #dce8dc; border-color: #617266; }\n.capability-symbol-orange { color: #ff9876; border-color: #b45e43; }\n.capability-symbol-green { color: #a8c7ae; border-color: #607d68; }\n.hackathon-section { background-color: #0b0f0d !important; background-image: linear-gradient(rgba(220,235,224,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(220,235,224,.055) 1px, transparent 1px) !important; }\n.dark-heading .section-marker, .dark-heading > p, .carousel-heading { color: #aeb9af !important; }\n.carousel-card, .hackathon-card, .project-card, .carousel-skeleton, .project-skeleton { color: #f4f5ef !important; background: #1a211d !important; border-color: #35433a !important; }\n.hack-card-copy, .project-card-copy, .empty-hack-copy, .skeleton-copy { color: #f4f5ef !important; background: #1a211d !important; }\n.hack-card-copy h3, .project-card h3, .empty-hack-copy h3 { color: #f4f5ef !important; }\n.hack-card-copy p, .project-card .card-description, .empty-hack-copy > p:not(.empty-label) { color: #b5c0b6 !important; }\n.project-category, .hack-card-copy > p:first-child, .empty-label { color: #ff9876 !important; }\n.tech-list li { color: #c5d8c8 !important; border-color: #45584a !important; background: #202a23; }\n.card-details, .project-details { color: #ff9876 !important; }\n.carousel-shell .carousel-card, .carousel-shell .carousel-skeleton { box-shadow: 0 8px 22px rgba(0,0,0,.28), 0 1px 3px rgba(0,0,0,.3) !important; }\n.carousel-shell .carousel-card:hover, .carousel-shell .carousel-skeleton:hover { box-shadow: 0 13px 30px rgba(0,0,0,.42) !important; }\n.club-notes { border-color: #354139 !important; color: #f4f5ef; }\n.club-notes-heading .section-kicker, .club-note p { color: #aeb9af !important; }\n.club-notes-heading h3, .club-note h4 { color: #f4f5ef !important; }\n.club-note { border-left-color: #59675d !important; }\n.join-section { background: #111713 !important; color: #f4f5ef; }\n.join-panel, .join-form-panel, .contact-panel { background: #1a211d !important; border-color: #3b4940 !important; color: #f4f5ef; }\n.join-content h2, .join-intro h1, .join-content p, .join-intro > p:not(.eyebrow), .contact-copy h2, .contact-copy p { color: #f4f5ef !important; }\n.join-side-note, .join-side-note i, .contact-marker { color: #aeb9af !important; }\n.faq-block, .faq-block details { border-color: #3a463e !important; color: #f4f5ef; }\n.faq-heading h3, .faq-block summary { color: #f4f5ef !important; }\n.faq-block details p { color: #b5c0b6 !important; }\n.contact-section { background: #141a16 !important; color: #f4f5ef; }\n.contact-email { color: #ff9876 !important; }\n.contact-info-card, .community-extra-card, .hackathon-how-card, .projects-kind-card { background: #1a211d !important; border-color: #3b4940 !important; color: #f4f5ef !important; }\n.contact-info-card p, .community-extra-card p, .hackathon-how-card p { color: #b5c0b6 !important; }\n.site-footer { background: #090d0b !important; color: #f4f5ef !important; border-top: 1px solid #303a34; }\n.site-footer > p, .footer-bottom, .footer-nav a, .footer-location { color: #aeb9af !important; }\n.footer-bottom { border-color: #303a34 !important; }\n.button-orange { color: #101312 !important; background: #ff8057 !important; }\n.button-orange:hover { background: #ff9876 !important; }\n.account-page, .join-page, .admin-main { background: #101312 !important; color: #f4f5ef !important; }\n.account-header, .member-header { background: rgba(16,19,18,.96) !important; border-color: #303a34 !important; color: #f4f5ef !important; }\n.account-aside, .account-form-wrap, .admin-panel, .admin-login, .member-sidebar, .member-view, .tile-paper, .member-event-card, .member-card, .member-form, .workspace-note { background: #1a211d !important; color: #f4f5ef !important; border-color: #3b4940 !important; }\n.account-aside h1, .account-form-wrap h2, .admin-login h1, .admin-title, .member-view-heading, .member-event-card h2, .member-form h2 { color: #f4f5ef !important; }\n.account-aside > p:not(.eyebrow), .account-form-wrap small, .member-config-message p:not(.section-kicker), .workspace-note > p:not(.section-kicker) { color: #b5c0b6 !important; }\n.account-form-wrap label, .member-form label, .member-form label span { color: #dce5dc !important; }\ninput, select, textarea, .admin-search, .admin-table select, .account-form-wrap textarea, .member-form textarea { color: #f4f5ef !important; background: #101713 !important; border-color: #48574c !important; }\ninput::placeholder, textarea::placeholder { color: #849187 !important; }\n.admin-topline, .admin-toolbar, .admin-table-wrap { background: #1a211d !important; border-color: #3b4940 !important; color: #f4f5ef !important; }\n.admin-table th, .admin-table td { color: #dce5dc !important; border-color: #354139 !important; }\n.admin-table th { background: #222c25 !important; }\n.admin-count, .admin-note, .admin-empty { color: #aeb9af !important; }\n.admin-action { color: #f4f5ef !important; border-color: #536357 !important; }\n.account-return, .account-footer, .account-footer a { color: #b8c5ba !important; }\n::selection { color: #101312; background: #ff9876; }\n@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }\n
+
+
+/* ST JOHN'S — dark maker-club visual system */
+:root {
+  color-scheme: dark;
+  --paper: #101312;
+  --white: #f4f5ef;
+  --ink: #f4f5ef;
+  --ink-soft: #d5d9d1;
+  --muted: #a0aaa1;
+  --line: #303a34;
+  --orange: #ff8057;
+  --orange-dark: #ff906d;
+  --green: #9ab6a0;
+}
+html, body { background: #101312 !important; color: #f4f5ef; }
+body {
+  background-color: #101312 !important;
+  background-image: linear-gradient(rgba(218,235,220,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(218,235,220,.045) 1px, transparent 1px) !important;
+  background-size: 44px 44px !important;
+}
+.site-header, .site-header.is-scrolled {
+  color: #f4f5ef; background: rgba(16,19,18,.94) !important;
+  border-bottom-color: rgba(220,235,224,.13) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.18); backdrop-filter: blur(16px);
+}
+.brand-mark { border-color: #e8eee8; color: #f4f5ef; }
+.brand-name, .header-location, .main-nav > a:not(.nav-join), .main-nav > a:not(.nav-join):hover, .main-nav > a[aria-current="location"] { color: #e8eee8; }
+.header-location-total, .header-location-name { color: #8e9a91; }
+.nav-join { color: #f4f5ef; border-color: #68776c; }
+.nav-join:hover { color: #101312; background: #ff8057; border-color: #ff8057; }
+.nav-join:hover span { color: #101312; }
+.hero { background: transparent !important; }
+.eyebrow, .visual-overline, .visual-caption, .hero-baseline, .hero-footnote { color: #a5afa6 !important; }
+.hero-description, .section-heading > p, .community-top > p { color: #bdc6bd !important; }
+.hero h1, .section-heading h2, .community-top h2, .capability-row h3, .contact-copy h2 { color: #f4f5ef; }
+.hero h1 em, .section-heading h2 em, .contact-copy h2 em { color: #ff8057 !important; }
+.hero-footnote, .hero-baseline { border-color: #344039 !important; }
+.hero-photo { border-color: #68776c; box-shadow: 12px 12px 0 #ff8057 !important; }
+.photo-stamp { color: #101312; border-color: #ff8057; }
+.text-link, .hero-baseline a, .text-link span { color: #f4f5ef; border-color: #718075; }
+.club-section, .community-section { background: rgba(20,25,22,.94) !important; color: #f4f5ef; }
+.section-marker { color: #aab5ab !important; }
+.section-marker > span, .section-marker b { color: #ff8057 !important; }
+.section-marker i { background: #56635a !important; }
+.capability-list, .capability-row { border-color: #344039 !important; }
+.capability-row { color: #f4f5ef; }
+.capability-row:hover { background: #202923 !important; }
+.capability-row p { color: #aeb9af !important; }
+.capability-symbol { color: #dce8dc; border-color: #617266; }
+.capability-symbol-orange { color: #ff9876; border-color: #b45e43; }
+.capability-symbol-green { color: #a8c7ae; border-color: #607d68; }
+.hackathon-section { background-color: #0b0f0d !important; background-image: linear-gradient(rgba(220,235,224,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(220,235,224,.055) 1px, transparent 1px) !important; }
+.dark-heading .section-marker, .dark-heading > p, .carousel-heading { color: #aeb9af !important; }
+.carousel-card, .hackathon-card, .project-card, .carousel-skeleton, .project-skeleton { color: #f4f5ef !important; background: #1a211d !important; border-color: #35433a !important; }
+.hack-card-copy, .project-card-copy, .empty-hack-copy, .skeleton-copy { color: #f4f5ef !important; background: #1a211d !important; }
+.hack-card-copy h3, .project-card h3, .empty-hack-copy h3 { color: #f4f5ef !important; }
+.hack-card-copy p, .project-card .card-description, .empty-hack-copy > p:not(.empty-label) { color: #b5c0b6 !important; }
+.project-category, .hack-card-copy > p:first-child, .empty-label { color: #ff9876 !important; }
+.tech-list li { color: #c5d8c8 !important; border-color: #45584a !important; background: #202a23; }
+.card-details, .project-details { color: #ff9876 !important; }
+.carousel-shell .carousel-card, .carousel-shell .carousel-skeleton { box-shadow: 0 8px 22px rgba(0,0,0,.28), 0 1px 3px rgba(0,0,0,.3) !important; }
+.carousel-shell .carousel-card:hover, .carousel-shell .carousel-skeleton:hover { box-shadow: 0 13px 30px rgba(0,0,0,.42) !important; }
+.club-notes { border-color: #354139 !important; color: #f4f5ef; }
+.club-notes-heading .section-kicker, .club-note p { color: #aeb9af !important; }
+.club-notes-heading h3, .club-note h4 { color: #f4f5ef !important; }
+.club-note { border-left-color: #59675d !important; }
+.join-section { background: #111713 !important; color: #f4f5ef; }
+.join-panel, .join-form-panel, .contact-panel { background: #1a211d !important; border-color: #3b4940 !important; color: #f4f5ef; }
+.join-content h2, .join-intro h1, .join-content p, .join-intro > p:not(.eyebrow), .contact-copy h2, .contact-copy p { color: #f4f5ef !important; }
+.join-side-note, .join-side-note i, .contact-marker { color: #aeb9af !important; }
+.faq-block, .faq-block details { border-color: #3a463e !important; color: #f4f5ef; }
+.faq-heading h3, .faq-block summary { color: #f4f5ef !important; }
+.faq-block details p { color: #b5c0b6 !important; }
+.contact-section { background: #141a16 !important; color: #f4f5ef; }
+.contact-email { color: #ff9876 !important; }
+.contact-info-card, .community-extra-card, .hackathon-how-card, .projects-kind-card { background: #1a211d !important; border-color: #3b4940 !important; color: #f4f5ef !important; }
+.contact-info-card p, .community-extra-card p, .hackathon-how-card p { color: #b5c0b6 !important; }
+.site-footer { background: #090d0b !important; color: #f4f5ef !important; border-top: 1px solid #303a34; }
+.site-footer > p, .footer-bottom, .footer-nav a, .footer-location { color: #aeb9af !important; }
+.footer-bottom { border-color: #303a34 !important; }
+.button-orange { color: #101312 !important; background: #ff8057 !important; }
+.button-orange:hover { background: #ff9876 !important; }
+.account-page, .join-page, .admin-main { background: #101312 !important; color: #f4f5ef !important; }
+.account-header, .member-header { background: rgba(16,19,18,.96) !important; border-color: #303a34 !important; color: #f4f5ef !important; }
+.account-aside, .account-form-wrap, .admin-panel, .admin-login, .member-sidebar, .member-view, .tile-paper, .member-event-card, .member-card, .member-form, .workspace-note { background: #1a211d !important; color: #f4f5ef !important; border-color: #3b4940 !important; }
+.account-aside h1, .account-form-wrap h2, .admin-login h1, .admin-title, .member-view-heading, .member-event-card h2, .member-form h2 { color: #f4f5ef !important; }
+.account-aside > p:not(.eyebrow), .account-form-wrap small, .member-config-message p:not(.section-kicker), .workspace-note > p:not(.section-kicker) { color: #b5c0b6 !important; }
+.account-form-wrap label, .member-form label, .member-form label span { color: #dce5dc !important; }
+input, select, textarea, .admin-search, .admin-table select, .account-form-wrap textarea, .member-form textarea { color: #f4f5ef !important; background: #101713 !important; border-color: #48574c !important; }
+input::placeholder, textarea::placeholder { color: #849187 !important; }
+.admin-topline, .admin-toolbar, .admin-table-wrap { background: #1a211d !important; border-color: #3b4940 !important; color: #f4f5ef !important; }
+.admin-table th, .admin-table td { color: #dce5dc !important; border-color: #354139 !important; }
+.admin-table th { background: #222c25 !important; }
+.admin-count, .admin-note, .admin-empty { color: #aeb9af !important; }
+.admin-action { color: #f4f5ef !important; border-color: #536357 !important; }
+.account-return, .account-footer, .account-footer a { color: #b8c5ba !important; }
+::selection { color: #101312; background: #ff9876; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
