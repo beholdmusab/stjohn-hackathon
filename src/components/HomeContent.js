@@ -207,6 +207,9 @@ export default function HomeContent() {
           <span>ST. JOHN&apos;S HACKATHON CLUB</span>
           <Link href="#the-club">SCROLL TO EXPLORE <span>↓</span></Link>
         </div>
+        <div className="maker-wordstrip" aria-label="Make, experiment, share, repeat">
+          <span>MAKE</span><i>✳</i><span>EXPERIMENT</span><i>✳</i><span>SHARE</span><i>✳</i><span>REPEAT</span><i>✳</i><span>MAKE</span>
+        </div>
       </section>
 
       <section className="club-section page-section" id="the-club" data-section-number="02" data-section-title="THE CLUB" aria-labelledby="club-title">
@@ -265,6 +268,7 @@ export default function HomeContent() {
             <div className="section-marker"><span>04</span><i /><b>PROJECTS</b></div>
             <h2 id="projects-title">Made here.<br /><em>Shared here.</em></h2>
             <p>A home for work made by club members: what it does, how it came together, and the people behind it.</p>
+            <span className="maker-sticker maker-sticker-projects">WIP IS WELCOME <b>↗</b></span>
           </Reveal>
           <div className="cards-only-marquee">
             <Carousel
@@ -284,6 +288,7 @@ export default function HomeContent() {
             <div className="section-marker"><span>05</span><i /><b>HOW WE WORK</b></div>
             <h2 id="community-title">You don’t need a full idea<br />or a full skill set.</h2>
             <p>Bring what you know. Find people who know something different. Make a small version, see what happens, and learn from it.</p>
+            <span className="maker-sticker maker-sticker-community">NO GATEKEEPING. JUST MAKING.</span>
           </Reveal>
           <div className="work-steps" aria-label="A way to work together">
             {[

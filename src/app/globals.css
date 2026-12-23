@@ -4902,3 +4902,29 @@ body { background-attachment: fixed, fixed, fixed !important; }
   background-color: transparent !important;
   background-image: none !important;
 }
+
+
+/* Playful maker-club details: original copy, small stickers, and a punchy word ribbon. */
+.maker-wordstrip {
+  display: flex; align-items: center; justify-content: space-around; gap: 18px;
+  width: min(100% - 48px, 1180px); margin: 26px auto 0; padding: 13px 18px;
+  border-top: 1px solid rgba(220,235,224,.18); border-bottom: 1px solid rgba(220,235,224,.18);
+  color: #d9e4d9; font: 600 11px/1.2 var(--font-mono, "IBM Plex Mono", monospace);
+  letter-spacing: .18em;
+}
+.maker-wordstrip i { color: #ff8057; font-style: normal; font-size: 15px; }
+.maker-sticker {
+  display: inline-flex; align-items: center; gap: 9px; width: fit-content;
+  margin-top: 22px; padding: 9px 13px; border: 1px solid #718878;
+  border-radius: 5px; color: #dce9dc; background: rgba(24,34,28,.82);
+  font: 600 10px/1 var(--font-mono, "IBM Plex Mono", monospace); letter-spacing: .12em;
+  transform: rotate(-2deg); box-shadow: 3px 3px 0 rgba(255,128,87,.75);
+}
+.maker-sticker b { color: #ff9876; font-size: 14px; }
+.maker-sticker-community { transform: rotate(1.5deg); border-color: #a77c64; box-shadow: 3px 3px 0 rgba(255,128,87,.62); }
+@media (max-width: 640px) {
+  .maker-wordstrip { width: calc(100% - 32px); gap: 10px; padding: 12px 4px; font-size: 8px; letter-spacing: .1em; }
+  .maker-wordstrip i { font-size: 11px; }
+  .maker-sticker { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .maker-sticker { transform: none; } }
