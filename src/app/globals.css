@@ -4676,3 +4676,41 @@ body {
   position: relative !important;
   transform: none !important;
 }
+
+
+/* Fixed edge fades live on the stationary shell, never inside the scrolling viewport. */
+.carousel-shell {
+  position: relative !important;
+  isolation: isolate;
+}
+.carousel-shell .carousel-viewport::before,
+.carousel-shell .carousel-viewport::after {
+  content: none !important;
+  display: none !important;
+}
+.carousel-shell::before,
+.carousel-shell::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 50 !important;
+  top: 30px !important;
+  bottom: 0 !important;
+  width: clamp(76px, 9vw, 144px) !important;
+  pointer-events: none !important;
+}
+.carousel-shell::before {
+  left: calc((100vw - 100%) / -2) !important;
+  background: linear-gradient(90deg, rgba(236,234,227,.94) 0%, rgba(236,234,227,.68) 20%, rgba(236,234,227,.24) 54%, transparent 100%) !important;
+  filter: drop-shadow(10px 0 16px rgba(30,35,31,.13));
+}
+.carousel-shell::after {
+  right: calc((100vw - 100%) / -2) !important;
+  background: linear-gradient(270deg, rgba(236,234,227,.94) 0%, rgba(236,234,227,.68) 20%, rgba(236,234,227,.24) 54%, transparent 100%) !important;
+  filter: drop-shadow(-10px 0 16px rgba(30,35,31,.13));
+}
+/* Do not apply card shadows: the visual depth is the stationary edge fade. */
+.carousel-shell .carousel-card,
+.carousel-shell .carousel-skeleton {
+  box-shadow: none !important;
+}
