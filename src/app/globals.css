@@ -4160,3 +4160,167 @@ textarea:focus-visible {
     min-height: 190px;
   }
 }
+
+
+/* Maker-style atmosphere: keep the existing grid, add quiet hand-drawn circuit notes. */
+body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%2349675a' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' opacity='.2'%3E%3Cpath d='M22 86h42v34h42m-42-34V48h46m-88 72v44h36v32h58m-12-76v-22h36M498 432h-42v-34h-42m42 34v38h-46m88-72v-44h-36v-32h-58m12 76v22h-36'/%3E%3Crect x='126' y='44' width='66' height='50' rx='4'/%3E%3Cpath d='M138 44V32m14 12V32m14 12V32m14 12V32M138 94v12m14-12v12m14-12v12m14-12v12M126 56h-12m12 13h-12m12 13h-12m78-26h12m-12 13h12m-12 13h12'/%3E%3Crect x='340' y='366' width='64' height='48' rx='3'/%3E%3Cpath d='M352 366v-12m14 12v-12m14 12v-12m14 12v-12m-42 60v12m14-12v12m14-12v12m14-12v12m-64-34h-12m12 13h-12m76-13h12m-12 13h12'/%3E%3Cpath d='M274 90c24 0 24 24 0 24s-24 24 0 24 24 24 0 24m-6-78v64m12-64v64' stroke='%23f36f43'/%3E%3Ccircle cx='276' cy='84' r='4' fill='%23f36f43'/%3E%3Ccircle cx='276' cy='164' r='4' fill='%23f36f43'/%3E%3Cpath d='M80 338h42v-28h30m-72 28v35h42m-42-35h-28M452 94h-32v24h-24m56-24v-26h-36'/%3E%3Ccircle cx='150' cy='310' r='18'/%3E%3Cpath d='M150 292v-16m-18 34h36m-18 18v-16'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(rgba(23, 23, 22, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 23, 22, 0.075) 1px, transparent 1px);
+  background-size: 520px 520px, 44px 44px, 44px 44px;
+  background-position: 0 0, 0 0, 0 0;
+}
+
+/* More tactile, swipeable showcase cards. */
+.carousel-track {
+  gap: 21px;
+  padding: 13px 7px 27px;
+}
+.carousel-viewport {
+  scroll-padding-inline: 8px;
+  scrollbar-width: thin;
+}
+.carousel-card,
+.carousel-skeleton {
+  border-radius: 15px;
+}
+.carousel-card {
+  box-shadow: 0 7px 0 rgba(23, 23, 22, 0.08), 0 15px 30px rgba(23, 23, 22, 0.07);
+  transition: transform 240ms cubic-bezier(.2,.8,.2,1), box-shadow 240ms ease, border-color 200ms ease;
+}
+.project-card:nth-child(even),
+.hackathon-card:nth-child(even) {
+  transform: rotate(.65deg);
+}
+.project-card:nth-child(odd),
+.hackathon-card:nth-child(odd) {
+  transform: rotate(-.45deg);
+}
+.carousel-card:hover {
+  transform: translateY(-8px) rotate(0deg);
+  box-shadow: 0 5px 0 rgba(23, 23, 22, 0.08), 0 22px 38px rgba(23, 23, 22, 0.13);
+}
+.project-card,
+.hackathon-card {
+  border-radius: 16px;
+}
+.project-card-image,
+.hack-card-visual {
+  overflow: hidden;
+}
+.project-card-image img,
+.hack-card-visual img {
+  transition: transform 500ms cubic-bezier(.2,.8,.2,1), filter 350ms ease;
+}
+.project-card:hover .project-card-image img,
+.hackathon-card:hover .hack-card-visual img {
+  transform: scale(1.055) rotate(-1deg);
+}
+.carousel-controls button {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+.project-carousel .carousel-controls button {
+  border-radius: 50%;
+}
+
+/* Project placeholders stay visible until real student work is published. */
+.project-carousel[data-state="coming-soon"] .carousel-viewport {
+  scrollbar-color: var(--green) #deded5;
+}
+.project-skeleton {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(73, 103, 90, .34);
+  box-shadow: 0 7px 0 rgba(73, 103, 90, .09), 0 16px 32px rgba(23, 23, 22, .055);
+  transform: rotate(var(--placeholder-tilt, 0deg));
+}
+.project-skeleton.skeleton-variant-1 { --placeholder-tilt: .7deg; }
+.project-skeleton.skeleton-variant-2 { --placeholder-tilt: -.55deg; }
+.project-skeleton.skeleton-variant-3 { --placeholder-tilt: .35deg; }
+.project-skeleton.skeleton-variant-4 { --placeholder-tilt: -.75deg; }
+.project-skeleton .skeleton-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #dce5dc;
+  background-image:
+    linear-gradient(rgba(73, 103, 90, .13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 103, 90, .13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.project-skeleton.skeleton-variant-1 .skeleton-media { background-color: #f3dfd3; }
+.project-skeleton.skeleton-variant-2 .skeleton-media { background-color: #dce6ed; }
+.project-skeleton.skeleton-variant-3 .skeleton-media { background-color: #eee8c9; }
+.project-skeleton.skeleton-variant-4 .skeleton-media { background-color: #e5dff0; }
+.project-skeleton .skeleton-media::before {
+  content: "";
+  position: absolute;
+  width: 102px;
+  height: 76px;
+  border: 2px solid rgba(23, 23, 22, .52);
+  border-radius: 8px;
+  background: rgba(255, 254, 250, .24);
+  box-shadow: 9px 9px 0 rgba(23, 23, 22, .08);
+  transform: rotate(-7deg);
+}
+.project-skeleton .skeleton-chip-art {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 36px;
+  border: 2px solid rgba(23, 23, 22, .62);
+  border-radius: 5px;
+  background: rgba(255, 254, 250, .58);
+}
+.project-skeleton .skeleton-chip-art::before,
+.project-skeleton .skeleton-chip-art::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  right: -9px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgba(23,23,22,.58) 0 2px, transparent 2px 9px);
+}
+.project-skeleton .skeleton-chip-art::before { top: 7px; }
+.project-skeleton .skeleton-chip-art::after { bottom: 7px; }
+.project-skeleton .skeleton-media-note {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 8px;
+  color: var(--ink);
+  background: var(--orange);
+  font: 8px var(--mono);
+  letter-spacing: .04em;
+  transform: rotate(-3deg);
+}
+.project-skeleton .skeleton-media::after {
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35), transparent 65%);
+  animation: skeleton-sheen 2.8s ease-in-out infinite;
+}
+.project-skeleton .skeleton-copy { gap: 13px; }
+.project-skeleton .skeleton-line {
+  border-radius: 20px;
+  background: rgba(73, 103, 90, .14);
+}
+.project-skeleton .skeleton-label { width: 88px; background: rgba(243, 111, 67, .25); }
+.project-skeleton .skeleton-title { width: 70%; height: 22px; background: rgba(23, 23, 22, .12); }
+.project-skeleton .skeleton-description { background: rgba(73, 103, 90, .12); }
+.project-skeleton .skeleton-tags i { border-radius: 20px; background: rgba(73, 103, 90, .13); }
+.project-carousel[data-state="coming-soon"] .carousel-heading .carousel-hint b { color: var(--orange-dark); }
+
+@media (max-width: 760px) {
+  .carousel-track { gap: 15px; padding-inline: 4px; }
+  .project-skeleton { transform: none; }
+  .project-card:nth-child(n), .hackathon-card:nth-child(n) { transform: none; }
+  .carousel-card:hover { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-skeleton .skeleton-media::after { animation: none; }
+}

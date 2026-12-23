@@ -3,10 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-function Skeleton({ kind }) {
+function Skeleton({ kind, variant = 0 }) {
   return (
-    <div className={`carousel-skeleton ${kind}-skeleton`} aria-hidden="true">
-      <div className="skeleton-media" />
+    <div className={`carousel-skeleton ${kind}-skeleton skeleton-variant-${variant % 5}`} aria-hidden="true">
+      <div className="skeleton-media">
+        {kind === "project" && <><span className="skeleton-chip-art" /><span className="skeleton-media-note">IN THE WORKSHOP</span></>}
+      </div>
       <div className="skeleton-copy">
         <span className="skeleton-line skeleton-label" />
         <span className="skeleton-line skeleton-title" />
@@ -27,17 +29,19 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
   const pointer = useRef(null);
   const suppressClick = useRef(false);
   const [controls, setControls] = useState({ hidden: true, prev: true, next: true });
+  const showProjectPlaceholders = name === "projects" && !loading && items.length === 0;
 
   const updateControls = useCallback(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
-    const canScroll = items.length > 0 && viewport.scrollWidth > viewport.clientWidth + 2;
+    const hasCards = items.length > 0 || showProjectPlaceholders;
+    const canScroll = hasCards && viewport.scrollWidth > viewport.clientWidth + 2;
     setControls({
       hidden: !canScroll,
       prev: viewport.scrollLeft <= 2,
       next: viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 2,
     });
-  }, [items.length]);
+  }, [items.length, showProjectPlaceholders]);
 
   useEffect(() => {
     updateControls();
@@ -46,7 +50,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     const onResize = () => updateControls();
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
-  }, [items.length, loading, updateControls]);
+  }, [items.length, loading, showProjectPlaceholders, updateControls]);
 
   const scroll = (direction) => {
     const viewport = viewportRef.current;
@@ -87,7 +91,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
   const kind = name.slice(0, -1);
 
   return (
-    <div className={`carousel-shell ${name}-carousel`} ref={shellRef} data-carousel={name} data-state={loading ? "loading" : items.length ? "ready" : "empty"}>
+    <div className={`carousel-shell ${name}-carousel`} ref={shellRef} data-carousel={name} data-state={loading ? "loading" : items.length ? "ready" : showProjectPlaceholders ? "coming-soon" : "empty"}>
       <div className="carousel-heading">
         <span>{name === "hackathons" ? "CHALLENGE BOARD" : "MEMBER WORK"}</span>
         <span className="carousel-hint">
@@ -114,11 +118,11 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         onClickCapture={onClickCapture}
       >
         <div className="carousel-track" data-track={name} aria-live="polite">
-          {loading
-            ? Array.from({ length: 5 }, (_, index) => <Skeleton key={index} kind={kind} />)
-            : items.map((item) => renderCard(item))}
-          {!loading && items.length === 0 && emptyState}
+          {(loading || showProjectPlaceholders) && Array.from({ length: 5 }, (_, index) => <Skeleton key={index} kind={kind} variant={index} />)}
+          {!loading && items.map((item) => renderCard(item))}
+          {!loading && items.length === 0 && !showProjectPlaceholders && emptyState}
         </div>
+        {showProjectPlaceholders && <p className="sr-only">Project showcase placeholders. Member projects will appear here when they are published.</p>}
       </div>
     </div>
   );
