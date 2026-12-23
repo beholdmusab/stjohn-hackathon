@@ -184,7 +184,7 @@ export default function HomeContent() {
             <p className="eyebrow"><span>01</span> INTRODUCTION <i /> STUDENT-LED / ST. JOHN&apos;S</p>
             <h1 id="hero-title">Where <em>YOU</em><br />make cool<br />stuff.</h1>
             <p className="hero-description">
-              A club for students who want to move past “what if?” Bring a question, learn by making, and turn an early idea into something useful with other curious people.
+              By students, for students. A place to experiment, build cool stuff, and learn by making — together.
             </p>
             <div className="hero-actions">
               <Link className="button button-orange" href="/register">Join / Participate <span>↗</span></Link>
