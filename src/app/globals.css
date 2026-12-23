@@ -4530,3 +4530,47 @@ body {
     max-height: 360px !important;
   }
 }
+
+
+/* Feathered edge shadows belong to the marquee viewport, never to each card. */
+.carousel-shell .carousel-card,
+.carousel-shell .hackathon-card,
+.carousel-shell .carousel-skeleton,
+.carousel-shell .project-card,
+.carousel-shell .project-skeleton,
+.carousel-shell .carousel-card:hover,
+.carousel-shell .hackathon-card:hover,
+.carousel-shell .carousel-skeleton:hover,
+.carousel-shell .project-card:hover,
+.carousel-shell .project-skeleton:hover {
+  box-shadow: none !important;
+  filter: none !important;
+}
+.carousel-shell .carousel-viewport {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+.carousel-shell .carousel-viewport::before,
+.carousel-shell .carousel-viewport::after {
+  content: \"\";
+  position: absolute;
+  z-index: 10;
+  top: -28px;
+  bottom: -28px;
+  width: clamp(72px, 9vw, 150px);
+  pointer-events: none;
+}
+.carousel-shell .carousel-viewport::before {
+  left: 0;
+  background:
+    radial-gradient(ellipse at left center, rgba(20, 24, 21, .13), transparent 72%),
+    linear-gradient(to right, rgba(20, 24, 21, .22) 0%, rgba(20, 24, 21, .12) 28%, rgba(20, 24, 21, .045) 58%, transparent 100%);
+}
+.carousel-shell .carousel-viewport::after {
+  right: 0;
+  background:
+    radial-gradient(ellipse at right center, rgba(20, 24, 21, .13), transparent 72%),
+    linear-gradient(to left, rgba(20, 24, 21, .22) 0%, rgba(20, 24, 21, .12) 28%, rgba(20, 24, 21, .045) 58%, transparent 100%);
+}
