@@ -17,11 +17,11 @@ export default function CursorTech() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let active = false;
     let frame = 0;
     let lastSample = null;
     const points = [];
-    const maxPoints = 34;
+    const maxPoints = 38;
+    const railOffsets = [-9, -5, -1, 3, 7, 11];
 
     const resize = () => {
       width = window.innerWidth;
@@ -37,12 +37,11 @@ export default function CursorTech() {
     const move = (event) => {
       if (event.pointerType && event.pointerType !== "mouse") return;
       const next = { x: event.clientX, y: event.clientY, age: 0 };
-      active = true;
       if (!lastSample) { points.unshift(next); lastSample = next; return; }
       const dx = next.x - lastSample.x;
       const dy = next.y - lastSample.y;
       const distance = Math.hypot(dx, dy);
-      const steps = Math.max(1, Math.ceil(distance / 7));
+      const steps = Math.max(1, Math.ceil(distance / 8));
       for (let i = steps; i >= 1; i--) {
         const t = i / steps;
         points.unshift({ x: lastSample.x + dx * t, y: lastSample.y + dy * t, age: 0 });
@@ -51,48 +50,64 @@ export default function CursorTech() {
       if (points.length > maxPoints) points.length = maxPoints;
     };
 
-    const leave = () => { active = false; lastSample = null; };
+    const leave = () => { lastSample = null; };
 
     const draw = () => {
       context.clearRect(0, 0, width, height);
-      if (points.length > 1) {
-        // Draw a crisp, segmented trace: alternating straight runs and right-angle joints.
-        for (let i = points.length - 1; i > 0; i--) {
-          const a = points[i];
-          const b = points[i - 1];
-          const fade = 1 - i / points.length;
-          const alpha = Math.max(0, fade * (1 - a.age / 46) * 0.82);
-          context.strokeStyle = i % 4 === 0 ? `rgba(104, 143, 119, ${alpha})` : `rgba(243, 111, 67, ${alpha})`;
-          context.lineWidth = i < 5 ? 2 : 1.25;
-          context.beginPath();
-          context.moveTo(a.x, a.y);
-          if (i % 2 === 0) {
-            context.lineTo(b.x, a.y);
-          } else {
-            context.lineTo(a.x, b.y);
-          }
-          context.lineTo(b.x, b.y);
-          context.stroke();
-
-          if (i % 5 === 0 && i < points.length - 2) {
-            context.fillStyle = `rgba(243, 111, 67, ${alpha})`;
-            context.fillRect(a.x - 2, a.y - 2, 4, 4);
+      if (points.length > 2) {
+        // A bundle of fine parallel traces, joined by short cross-links like a tiny circuit.
+        for (let rail = 0; rail < railOffsets.length; rail++) {
+          for (let i = points.length - 1; i > 0; i--) {
+            const a = points[i];
+            const b = points[i - 1];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const length = Math.hypot(dx, dy) || 1;
+            const nx = -dy / length;
+            const ny = dx / length;
+            const offset = railOffsets[rail];
+            const ax = a.x + nx * offset;
+            const ay = a.y + ny * offset;
+            const bx = b.x + nx * offset;
+            const by = b.y + ny * offset;
+            const fade = Math.max(0, 1 - i / points.length) * (1 - a.age / 48);
+            const alpha = Math.max(0, fade * (rail === 2 || rail === 3 ? 0.8 : 0.48));
+            context.strokeStyle = rail === 2 || rail === 3
+              ? `rgba(243, 111, 67, ${alpha})`
+              : `rgba(126, 158, 137, ${alpha})`;
+            context.lineWidth = rail === 2 || rail === 3 ? 1.45 : 1;
+            context.beginPath();
+            context.moveTo(ax, ay);
+            if (i % 2 === 0) context.lineTo(bx, ay);
+            else context.lineTo(ax, by);
+            context.lineTo(bx, by);
+            context.stroke();
           }
         }
-        const head = points[0];
-        context.save();
-        context.translate(head.x, head.y);
-        context.rotate(Math.PI / 4);
-        context.strokeStyle = "#f36f43";
-        context.lineWidth = 1.5;
-        context.strokeRect(-5, -5, 10, 10);
-        context.fillStyle = "#f36f43";
-        context.fillRect(-1.5, -1.5, 3, 3);
-        context.restore();
+
+        // Small crossbars bind the rails into one technical shape instead of separate trails.
+        for (let i = 3; i < points.length - 2; i += 5) {
+          const a = points[i];
+          const b = points[i - 1];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const length = Math.hypot(dx, dy) || 1;
+          const nx = -dy / length;
+          const ny = dx / length;
+          const alpha = Math.max(0, (1 - i / points.length) * (1 - a.age / 48) * 0.65);
+          context.strokeStyle = `rgba(243, 111, 67, ${alpha})`;
+          context.lineWidth = 1;
+          context.beginPath();
+          context.moveTo(a.x + nx * railOffsets[0], a.y + ny * railOffsets[0]);
+          context.lineTo(a.x + nx * railOffsets[railOffsets.length - 1], a.y + ny * railOffsets[railOffsets.length - 1]);
+          context.stroke();
+          context.fillStyle = `rgba(243, 111, 67, ${alpha})`;
+          context.fillRect(a.x - 1.5, a.y - 1.5, 3, 3);
+        }
       }
       for (let i = points.length - 1; i >= 0; i--) {
         points[i].age += 1;
-        if (points[i].age > 46) points.splice(i, 1);
+        if (points[i].age > 48) points.splice(i, 1);
       }
       frame = window.requestAnimationFrame(draw);
     };
