@@ -4888,3 +4888,9 @@ body {
   .cards-only-marquee .carousel-shell::before,
   .cards-only-marquee .carousel-shell::after { width: 76px !important; }
 }
+
+
+/* Keep the cards close to the content that follows; no copy needs removing. */
+.cards-only-marquee .carousel-shell { margin-bottom: 0 !important; }
+.cards-only-marquee .carousel-shell .carousel-viewport { padding-top: 12px !important; padding-bottom: 4px !important; }
+.cards-only-marquee .carousel-shell .carousel-track { padding-top: 0 !important; padding-bottom: 0 !important; }
