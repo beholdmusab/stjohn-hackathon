@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
   <title id="title">St. John's Hackathon Club</title>
-  <desc id="desc">Code brackets and a slash encircled by an orange orbit.</desc>
+  <desc id="desc">Code brackets and a slash encircled by an orange orbit on a white background.</desc>
+  <rect width="256" height="256" fill="#fffefa"/>
   <g fill="none" stroke="#f36f43" stroke-linecap="round">
     <path d="M24 144C47 84 117 38 174 42c32 2 53 18 53 39 0 17-11 34-28 48" stroke-width="13"/>
     <path d="M229 112c-22 44-79 82-132 91-34 6-62-2-70-21-4-10-2-22 4-34" stroke-width="13"/>
