@@ -4631,3 +4631,48 @@ body {
               0 13px 28px rgba(20, 24, 21, .16),
               0 22px 40px rgba(20, 24, 21, .07) !important;
 }
+
+
+/* Fixed, transparent edge shadows: these stay at the viewport edges while cards pass underneath. */
+.carousel-shell .carousel-card,
+.carousel-shell .carousel-skeleton,
+.carousel-shell .hackathon-card,
+.carousel-shell .project-card,
+.carousel-shell .project-skeleton,
+.carousel-shell .carousel-card:hover,
+.carousel-shell .carousel-skeleton:hover {
+  box-shadow: none !important;
+  filter: none !important;
+}
+.carousel-shell .carousel-viewport {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+.carousel-shell .carousel-viewport::before,
+.carousel-shell .carousel-viewport::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 20 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: clamp(64px, 8vw, 132px) !important;
+  pointer-events: none !important;
+}
+.carousel-shell .carousel-viewport::before {
+  left: 0 !important;
+  background: linear-gradient(90deg, rgba(236, 234, 227, .42) 0%, rgba(236, 234, 227, .20) 28%, rgba(236, 234, 227, .07) 58%, transparent 100%) !important;
+  box-shadow: 16px 0 34px -26px rgba(20, 24, 21, .34) !important;
+}
+.carousel-shell .carousel-viewport::after {
+  right: 0 !important;
+  background: linear-gradient(270deg, rgba(236, 234, 227, .42) 0%, rgba(236, 234, 227, .20) 28%, rgba(236, 234, 227, .07) 58%, transparent 100%) !important;
+  box-shadow: -16px 0 34px -26px rgba(20, 24, 21, .34) !important;
+}
+/* The carousel only scrolls its viewport; following notes remain in document flow. */
+.carousel-shell + .club-notes {
+  position: relative !important;
+  transform: none !important;
+}
