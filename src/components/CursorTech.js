@@ -20,7 +20,7 @@ export default function CursorTech() {
     let frame = 0;
     let lastSample = null;
     const points = [];
-    const maxPoints = 190;
+    const maxPoints = 260;
 
     const resize = () => {
       width = window.innerWidth;
@@ -35,7 +35,7 @@ export default function CursorTech() {
 
     const move = (event) => {
       if (event.pointerType && event.pointerType !== "mouse") return;
-      const next = { x: event.clientX, y: event.clientY, age: 0 };
+      const next = { x: event.clientX, y: event.clientY };
       if (!lastSample) { points.unshift(next); lastSample = next; return; }
       const dx = next.x - lastSample.x;
       const dy = next.y - lastSample.y;
@@ -43,7 +43,7 @@ export default function CursorTech() {
       const steps = Math.max(1, Math.ceil(distance / 4));
       for (let i = steps; i >= 1; i--) {
         const t = i / steps;
-        points.unshift({ x: lastSample.x + dx * t, y: lastSample.y + dy * t, age: 0 });
+        points.unshift({ x: lastSample.x + dx * t, y: lastSample.y + dy * t, });
       }
       lastSample = next;
       if (points.length > maxPoints) points.length = maxPoints;
@@ -51,7 +51,7 @@ export default function CursorTech() {
 
     const leave = () => { lastSample = null; };
 
-    const drawSmoothPath = (pathPoints) => {
+    const drawSmoothPath = (pathPoints, alpha, color, lineWidth) => {
       if (pathPoints.length < 3) return;
       context.beginPath();
       context.moveTo(pathPoints[0].x, pathPoints[0].y);
@@ -62,69 +62,58 @@ export default function CursorTech() {
       }
       const end = pathPoints[pathPoints.length - 1];
       context.lineTo(end.x, end.y);
+      context.strokeStyle = color.replace('ALPHA', String(alpha));
+      context.lineWidth = lineWidth;
+      context.lineCap = "round";
+      context.lineJoin = "round";
       context.stroke();
     };
 
     const draw = () => {
       context.clearRect(0, 0, width, height);
       if (points.length > 3) {
-        const trail = points.map((p) => ({ x: p.x, y: p.y, age: p.age }));
+        const trail = points.map((p) => ({ x: p.x, y: p.y }));
+        const mainPath = trail.slice().reverse();
 
-        // A single fine central line, with separate fine branches growing away from it.
-        for (let i = trail.length - 1; i > 1; i--) {
-          const p = trail[i];
-          const n = trail[i - 1];
-          const fade = Math.max(0, 1 - i / trail.length) * Math.max(0, 1 - p.age / 150);
-          context.strokeStyle = i % 9 === 0
-            ? `rgba(126, 158, 137, ${fade * 0.9})`
-            : `rgba(243, 111, 67, ${fade * 0.92})`;
-          context.lineWidth = 1.15;
+        // One continuous, hairline trail. Its tail fades by distance, without chasing the head.
+        for (let i = 1; i < mainPath.length; i++) {
+          const p = mainPath[i - 1];
+          const n = mainPath[i];
+          const fade = Math.max(0, 1 - i / mainPath.length);
+          context.strokeStyle = `rgba(243, 111, 67, ${fade * 0.88})`;
+          context.lineWidth = 1.05;
           context.lineCap = "round";
-          context.lineJoin = "round";
           context.beginPath();
           context.moveTo(p.x, p.y);
           context.lineTo(n.x, n.y);
           context.stroke();
-
-          // Branches split off at intervals, each as its own thin line (never a filled ribbon).
-          if (i > 12 && i % 13 === 0) {
-            const before = trail[Math.min(trail.length - 1, i + 2)];
-            const after = trail[Math.max(0, i - 2)];
-            const dx = after.x - before.x;
-            const dy = after.y - before.y;
-            const length = Math.hypot(dx, dy) || 1;
-            const side = (Math.floor(i / 13) % 2 === 0 ? 1 : -1);
-            const nx = (-dy / length) * side;
-            const ny = (dx / length) * side;
-            const branchLength = 24 + (i % 5) * 13;
-            const branch = [
-              { x: p.x, y: p.y },
-              { x: p.x + nx * branchLength * 0.45 + dx / length * 9, y: p.y + ny * branchLength * 0.45 + dy / length * 9 },
-              { x: p.x + nx * branchLength + dx / length * 18, y: p.y + ny * branchLength + dy / length * 18 },
-            ];
-            context.strokeStyle = `rgba(126, 158, 137, ${fade * 0.82})`;
-            context.lineWidth = 0.95;
-            drawSmoothPath(branch);
-
-            // A few branches split once more for a delicate circuit-like network.
-            if (i % 26 === 0) {
-              const tip = branch[2];
-              const fork = [
-                tip,
-                { x: tip.x + nx * 13 + dx / length * 8, y: tip.y + ny * 13 + dy / length * 8 },
-                { x: tip.x + nx * 24 + dx / length * 16, y: tip.y + ny * 24 + dy / length * 16 },
-              ];
-              context.strokeStyle = `rgba(243, 111, 67, ${fade * 0.72})`;
-              context.lineWidth = 0.9;
-              drawSmoothPath(fork);
-            }
-          }
         }
-      }
 
-      for (let i = points.length - 1; i >= 0; i--) {
-        points[i].age += 1;
-        if (points[i].age > 150) points.splice(i, 1);
+        // Short, finer strokes sit along the same route as the main line.
+        for (let i = 18; i < mainPath.length - 8; i += 17) {
+          const a = mainPath[i - 2];
+          const b = mainPath[i + 2];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const length = Math.hypot(dx, dy) || 1;
+          const nx = -dy / length;
+          const ny = dx / length;
+          const side = (Math.floor(i / 17) % 2 === 0) ? 1 : -1;
+          const offset = 3 + (i % 4);
+          const strokeLength = 10 + (i % 5) * 3;
+          const p = mainPath[i];
+          const q = mainPath[Math.min(mainPath.length - 1, i + 5)];
+          const tx = (q.x - p.x) / (Math.hypot(q.x - p.x, q.y - p.y) || 1);
+          const ty = (q.y - p.y) / (Math.hypot(q.x - p.x, q.y - p.y) || 1);
+          const fade = Math.max(0, 1 - i / mainPath.length);
+          context.beginPath();
+          context.moveTo(p.x + nx * offset * side, p.y + ny * offset * side);
+          context.lineTo(p.x + nx * offset * side + tx * strokeLength, p.y + ny * offset * side + ty * strokeLength);
+          context.strokeStyle = `rgba(126, 158, 137, ${fade * 0.72})`;
+          context.lineWidth = 0.8;
+          context.lineCap = "round";
+          context.stroke();
+        }
       }
       frame = window.requestAnimationFrame(draw);
     };
