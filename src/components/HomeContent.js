@@ -79,7 +79,6 @@ export const emptyProjects = (
     <div className="empty-project-copy">
       <p className="empty-label">THE PROJECT SHELF</p>
       <h3>Nothing published yet.</h3>
-      <p>Member projects will appear here when they are ready to share, with a preview, the tools used, and a page for the full story.</p>
       <span className="empty-rule">NO MADE-UP WORK. JUST SPACE TO GROW.</span>
     </div>
   </article>
