@@ -4965,3 +4965,33 @@ body { background-attachment: fixed, fixed, fixed !important; }
   .cards-only-marquee .carousel-shell::before,
   .cards-only-marquee .carousel-shell::after { width: 92px !important; filter: blur(10px) !important; }
 }
+
+
+/* Final shadow treatment: no shadow beneath or around individual cards.
+   Keep only a faint, stationary feather at the outer screen edges. */
+.cards-only-marquee .carousel-shell .carousel-card,
+.cards-only-marquee .carousel-shell .carousel-skeleton,
+.cards-only-marquee .carousel-shell .carousel-card:hover,
+.cards-only-marquee .carousel-shell .carousel-skeleton:hover {
+  box-shadow: none !important;
+  filter: none !important;
+}
+.cards-only-marquee .carousel-shell::before,
+.cards-only-marquee .carousel-shell::after {
+  top: 0 !important;
+  bottom: 0 !important;
+  width: clamp(110px, 11vw, 170px) !important;
+  filter: blur(20px) !important;
+  opacity: .48 !important;
+  pointer-events: none !important;
+}
+.cards-only-marquee .carousel-shell::before {
+  background: linear-gradient(90deg, rgba(0,0,0,.48) 0%, rgba(0,0,0,.24) 34%, rgba(0,0,0,.08) 68%, transparent 100%) !important;
+}
+.cards-only-marquee .carousel-shell::after {
+  background: linear-gradient(270deg, rgba(0,0,0,.48) 0%, rgba(0,0,0,.24) 34%, rgba(0,0,0,.08) 68%, transparent 100%) !important;
+}
+@media (max-width: 760px) {
+  .cards-only-marquee .carousel-shell::before,
+  .cards-only-marquee .carousel-shell::after { width: 64px !important; filter: blur(12px) !important; }
+}
