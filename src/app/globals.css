@@ -4982,14 +4982,14 @@ body { background-attachment: fixed, fixed, fixed !important; }
   bottom: 0 !important;
   width: clamp(110px, 11vw, 170px) !important;
   filter: blur(20px) !important;
-  opacity: .48 !important;
+  opacity: .55 !important;
   pointer-events: none !important;
 }
 .cards-only-marquee .carousel-shell::before {
-  background: linear-gradient(90deg, rgba(0,0,0,.48) 0%, rgba(0,0,0,.24) 34%, rgba(0,0,0,.08) 68%, transparent 100%) !important;
+  background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.29) 34%, rgba(0,0,0,.10) 68%, transparent 100%) !important;
 }
 .cards-only-marquee .carousel-shell::after {
-  background: linear-gradient(270deg, rgba(0,0,0,.48) 0%, rgba(0,0,0,.24) 34%, rgba(0,0,0,.08) 68%, transparent 100%) !important;
+  background: linear-gradient(270deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.29) 34%, rgba(0,0,0,.10) 68%, transparent 100%) !important;
 }
 @media (max-width: 760px) {
   .cards-only-marquee .carousel-shell::before,
