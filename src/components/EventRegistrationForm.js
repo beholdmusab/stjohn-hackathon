@@ -78,7 +78,7 @@ export default function EventRegistrationForm() {
         </div>
         <div className="event-form-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         {message && <p className="event-form-message" data-kind={message.type} role="status" aria-live="polite">{message.type === "success" ? "✓ " : "! "}{message.text}</p>}
-        <button className="event-primary-button event-form-submit event-form-locked" type="button" disabled aria-disabled="true">Registration opens when the hackathon is official</button>
+        <button className="event-primary-button event-form-submit event-form-locked" type="button" disabled aria-disabled="true">Submit</button>
         <p className="event-form-privacy">Your details are used by the Hackathon Club organizers to manage this event. No account or password is required.</p>
       </form>
     </div>
