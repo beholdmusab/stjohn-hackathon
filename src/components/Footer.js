@@ -12,8 +12,8 @@ export default function Footer() {
           A student community at St. John for building, experimenting, and
           learning together.
         </p>
-        <a className="footer-email" href="mailto:hackathon@stjohn.edu.et">
-          hackathon@stjohn.edu.et ↗
+        <a className="footer-email" href="mailto:beholdmusab@gmail.com">
+          beholdmusab@gmail.com ↗
         </a>
       </div>
       <div className="footer-bottom">

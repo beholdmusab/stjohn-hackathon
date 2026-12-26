@@ -83,12 +83,12 @@ export default function ItemDetail() {
                 {item.rules && <div className="detail-rules">{item.rules}</div>}
               </>
             )}
-            <a className="button button-orange detail-contact" href="mailto:hackathon@stjohn.edu.et">Ask the club about this ↗</a>
+            <a className="button button-orange detail-contact" href="mailto:beholdmusab@gmail.com">Ask the club about this ↗</a>
           </article>
         )}
       </main>
       <footer className="account-footer">
-        <a href="mailto:hackathon@stjohn.edu.et">Contact the club ↗</a>
+        <a href="mailto:beholdmusab@gmail.com">Contact the club ↗</a>
         <span>Public details are open to everyone.</span>
       </footer>
     </div>
