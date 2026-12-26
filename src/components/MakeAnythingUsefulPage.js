@@ -122,7 +122,7 @@ export default function MakeAnythingUsefulPage() {
             <h2>Got an idea?<br /><em>Let&apos;s build it.</em></h2>
             <p>Fill in the form to register for the challenge. You do not need an account. The organizers will review your application and follow up using your email.</p>
             <small>Open to St. John&apos;s students only. Team registration requires a team name.</small>
-            <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>hackathon@stjohn.edu.et</b><a href="mailto:hackathon@stjohn.edu.et">Send a question ↗</a></aside>
+            <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>beholdmusab@gmail.com</b><a href="mailto:beholdmusab@gmail.com">Send a question ↗</a></aside>
           </div>
           <EventRegistrationForm />
         </section>

@@ -47,7 +47,7 @@ export default function EventRegistrationForm() {
       setMessage({ type: "success", text: "Registration received. The Hackathon Club organizers will review it and contact you by email." });
     } catch (error) {
       console.error("Hackathon registration failed:", error);
-      setMessage({ type: "error", text: "We couldn’t submit your registration. Check your details and try again. If it keeps failing, contact hackathon@stjohn.edu.et." });
+      setMessage({ type: "error", text: "We couldn’t submit your registration. Check your details and try again. If it keeps failing, contact beholdmusab@gmail.com." });
     } finally {
       setSending(false);
     }
