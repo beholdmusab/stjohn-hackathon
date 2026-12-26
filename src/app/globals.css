@@ -5097,3 +5097,40 @@ body { background-attachment: fixed, fixed, fixed !important; }
   .event-register-section { grid-template-columns:1fr; gap:25px; margin:48px 0 35px; }
   .event-back-row { align-items:flex-start; flex-direction:column; }
 }
+
+
+/* Single featured hackathon: no carousel, no PCB artwork. */
+.hackathon-feature-wrap { margin: 48px clamp(12px, 2.2vw, 30px) 0; }
+.hackathon-feature-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 260px);
+  min-height: 270px; overflow: hidden; color: #171716; background: #f3f1e9;
+  border: 1px solid #d6d2c6; text-decoration: none;
+  transition: transform 200ms ease, background 200ms ease, border-color 200ms ease;
+}
+.hackathon-feature-card:hover { transform: translateY(-3px); background: #fffefa; border-color: #ff8057; }
+.hackathon-feature-main { padding: clamp(28px, 4.5vw, 54px); align-self: center; }
+.hackathon-feature-kicker { display:flex; align-items:center; gap:10px; margin:0 0 18px; color:#65635c; font:9px var(--mono); letter-spacing:.12em; }
+.hackathon-feature-kicker span { width:7px; height:7px; border-radius:50%; background:#f36f43; }
+.hackathon-feature-main h3 { max-width:700px; margin:0; font:600 clamp(30px,4.2vw,52px)/1.04 var(--display); letter-spacing:-.045em; }
+.hackathon-feature-description { max-width:590px; margin:15px 0 0; color:#66645d; font-size:13px; line-height:1.7; }
+.hackathon-feature-meta { margin:20px 0 0; color:#77746b; font:9px var(--mono); letter-spacing:.08em; }
+.hackathon-feature-side { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:30px clamp(22px,3vw,38px); border-left:1px solid #d5d1c5; background:#e9e6dc; }
+.hackathon-feature-prize-label { color:#77746b; font:9px var(--mono); letter-spacing:.13em; }
+.hackathon-feature-side strong { margin-top:7px; color:#f36f43; font:600 clamp(58px,7vw,82px)/.95 var(--display); letter-spacing:-.07em; }
+.hackathon-feature-prize-detail { margin-top:8px; color:#55534d; font:9px var(--mono); line-height:1.5; }
+.hackathon-feature-open { display:flex; align-items:center; gap:15px; margin-top:27px; color:#171716; font-size:10px; font-weight:700; letter-spacing:.06em; }
+.hackathon-feature-open b { color:#f36f43; font-size:17px; transition:transform 180ms ease; }
+.hackathon-feature-card:hover .hackathon-feature-open b { transform:translate(3px,-3px); }
+.hackathon-feature-index { position:absolute; right:16px; bottom:12px; color:#89867c; font:8px var(--mono); letter-spacing:.1em; }
+.hackathon-feature-loading { min-height:270px; background:#e9e6dc; border:1px solid #d5d1c5; animation:pulse 1.2s ease-in-out infinite alternate; }
+@media (max-width:700px) {
+ .hackathon-feature-wrap { margin-inline:0; }
+ .hackathon-feature-card { grid-template-columns:1fr; }
+ .hackathon-feature-main { padding:28px 24px 24px; }
+ .hackathon-feature-side { display:grid; grid-template-columns:auto 1fr; column-gap:14px; align-items:center; padding:20px 24px 30px; border-left:0; border-top:1px solid #d5d1c5; }
+ .hackathon-feature-prize-label { grid-column:1 / -1; }
+ .hackathon-feature-side strong { grid-row:2 / span 2; margin:0; font-size:54px; }
+ .hackathon-feature-prize-detail { margin:0; }
+ .hackathon-feature-open { grid-column:1 / -1; margin-top:14px; }
+ .hackathon-feature-index { bottom:12px; right:14px; }
+}

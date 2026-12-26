@@ -174,19 +174,20 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
 
 export function HackathonCard({ item }) {
   return (
-    <Link className="carousel-card hackathon-card" href={item.href} draggable={false}>
-      <div className="hack-card-visual">
-        <img src={item.image || "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=760&q=78"} alt={item.imageAlt || ""} loading="lazy" />
-        <span>{item.category}</span>
-      </div>
-      <div className="hack-card-copy">
-        <p>{item.theme}</p>
+    <Link className="hackathon-feature-card" href={item.href} draggable={false}>
+      <div className="hackathon-feature-main">
+        <p className="hackathon-feature-kicker"><span /> {item.category || "STJHC HACKATHON"}</p>
         <h3>{item.title}</h3>
-        <p className="card-description">{item.description}</p>
-        <p className="hackathon-meta">{item.meta}</p>
-        {item.prizeLabel && <span className="hack-card-prize">{item.prizeLabel}</span>}
-        <span className="card-details">Explore challenge <b>↗</b></span>
+        <p className="hackathon-feature-description">{item.description}</p>
+        <p className="hackathon-feature-meta">{item.meta}</p>
       </div>
+      <div className="hackathon-feature-side">
+        <span className="hackathon-feature-prize-label">PRIZES</span>
+        <strong>$30</strong>
+        <span className="hackathon-feature-prize-detail">WORTH OF AI-TOOL PRIZES</span>
+        <span className="hackathon-feature-open">READ THE BRIEF <b>↗</b></span>
+      </div>
+      <span className="hackathon-feature-index" aria-hidden="true">01 / OPEN CHALLENGE</span>
     </Link>
   );
 }

@@ -49,7 +49,6 @@ export async function loadItems(source, kind) {
           href: "/hackathons/make-anything-useful",
           theme: "MAKE ANYTHING USEFUL WITH AI",
           meta: "2–3 DAYS · ST. JOHN'S STUDENTS",
-          image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=82",
           prizeLabel: "$30 WORTH OF AI-TOOL PRIZES",
         };
         return [featured, ...published.filter((item) => item.href !== featured.href)];
@@ -263,14 +262,12 @@ export default function HomeContent() {
             <h2 id="hackathons-title">A question.<br /><em>Many ways in.</em></h2>
             <p>Our current challenge is live. Read the brief, explore the guidelines, and find out how to take part.</p>
           </Reveal>
-          <div className="cards-only-marquee">
-            <Carousel
-              name="hackathons"
-              items={hackathons}
-              loading={loading}
-              emptyState={emptyHackathons}
-              renderCard={(item) => <HackathonCard key={item.href} item={item} />}
-            />
+          <div className="hackathon-feature-wrap">
+            {loading ? (
+              <div className="hackathon-feature-loading" aria-label="Loading current challenge" />
+            ) : hackathons.length > 0 ? (
+              <HackathonCard item={hackathons[0]} />
+            ) : emptyHackathons}
           </div>
 
         </div>
