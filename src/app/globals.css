@@ -5134,3 +5134,44 @@ body { background-attachment: fixed, fixed, fixed !important; }
  .hackathon-feature-open { grid-column:1 / -1; margin-top:14px; }
  .hackathon-feature-index { bottom:12px; right:14px; }
 }
+
+/* Direct event registration form */
+.event-register-form-section { grid-template-columns:minmax(220px,.62fr) minmax(0,1.38fr); align-items:start; }
+.event-register-intro { position:sticky; top:110px; }
+.event-register-intro .event-register-aside { margin-top:28px; }
+.event-form-wrap { min-width:0; padding:clamp(20px,3.2vw,38px); border:1px solid #405044; background:#111913; }
+.event-registration-form { display:flex; flex-direction:column; gap:18px; }
+.event-form-heading { display:flex; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid #354238; color:#ff9876; font:9px var(--font-ibm-plex-mono,monospace); letter-spacing:.12em; }
+.event-form-heading b { color:#9ba99d; font-weight:400; }
+.event-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; }
+.event-registration-form label { display:flex; flex-direction:column; gap:8px; min-width:0; color:#e8eee7; font-size:11px; font-weight:600; }
+.event-registration-form input:not([type=radio]), .event-registration-form select, .event-registration-form textarea { width:100%; min-width:0; border:1px solid #405044; border-radius:0; outline:none; padding:12px 13px; color:#f4f5ef; background:#18231b; font:12px/1.5 inherit; }
+.event-registration-form input::placeholder, .event-registration-form textarea::placeholder { color:#77847a; }
+.event-registration-form input:focus, .event-registration-form select:focus, .event-registration-form textarea:focus { border-color:#ff8057; box-shadow:0 0 0 2px rgba(255,128,87,.12); }
+.event-registration-form select { color-scheme:dark; }
+.event-registration-form textarea { resize:vertical; }
+.event-form-full { grid-column:1 / -1; }
+.event-form-optional { margin-left:6px; color:#879589; font:8px var(--font-ibm-plex-mono,monospace); letter-spacing:.08em; }
+.event-form-divider { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:17px; border-top:1px solid #354238; color:#ff9876; font:9px var(--font-ibm-plex-mono,monospace); letter-spacing:.1em; }
+.event-form-divider small { color:#879589; font-size:8px; }
+.event-participation-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.event-participation-options label { display:flex; flex-direction:row; align-items:center; gap:11px; padding:14px; border:1px solid #405044; background:#18231b; cursor:pointer; }
+.event-participation-options input { accent-color:#ff8057; }
+.event-participation-options span { display:flex; flex-direction:column; gap:4px; }
+.event-participation-options b { color:#f4f5ef; font-size:11px; }
+.event-participation-options small { color:#9eaa9f; font-size:9px; font-weight:400; }
+.event-team-fields { padding:15px; border:1px solid #354238; background:#151e18; }
+.event-form-honeypot { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+.event-form-message { margin:0; padding:12px 14px; border:1px solid #405044; color:#dfe9df; background:#1b2a20; font-size:11px; line-height:1.6; }
+.event-form-message[data-kind="error"] { border-color:#985c4b; color:#ffc1ae; background:#2a1b17; }
+.event-form-submit { width:100%; margin-top:2px; cursor:pointer; }
+.event-form-submit:disabled { opacity:.65; cursor:wait; }
+.event-form-privacy { margin:0; color:#89968b; font-size:9px; line-height:1.6; }
+@media (max-width:760px) {
+ .event-register-form-section { grid-template-columns:1fr; }
+ .event-register-intro { position:static; }
+ .event-form-wrap { padding:20px 16px; }
+ .event-form-grid { grid-template-columns:1fr; }
+ .event-form-full { grid-column:auto; }
+ .event-form-divider { align-items:flex-start; flex-direction:column; }
+}

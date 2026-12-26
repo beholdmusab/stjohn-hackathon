@@ -1,6 +1,5 @@
 import Link from "next/link";
-
-const registerHref = "mailto:hackathon@stjohn.edu.et?subject=Make%20Anything%20Useful%20with%20AI%20%E2%80%94%20Registration&body=Hi%20St.%20John's%20Hackathon%20Club%2C%0A%0AI'd%20like%20to%20register%20for%20the%20Make%20Anything%20Useful%20with%20AI%20hackathon.%0A%0AFull%20name%3A%0AGrade%3A%0ATeam%20name%20(if%20any)%3A%0ATeam%20members%20(if%20any)%3A%0AContact%20email%3A%0AProject%20idea%20(optional)%3A%0A%0AThank%20you.";
+import EventRegistrationForm from "@/components/EventRegistrationForm";
 
 const judging = [
   ["01", "Usefulness", "Does the project address a real need or make a task meaningfully easier?"],
@@ -117,15 +116,15 @@ export default function MakeAnythingUsefulPage() {
           </div>
         </section>
 
-        <section className="event-register-section" id="register">
-          <div>
+        <section className="event-register-section event-register-form-section" id="register">
+          <div className="event-register-intro">
             <p className="event-section-kicker">06 / GET IN</p>
             <h2>Got an idea?<br /><em>Let&apos;s build it.</em></h2>
-            <p>To register, email the club with your name, grade, team details (if you have a team), and a short note about what you want to build. The organizers will reply with the next steps.</p>
-            <a className="event-primary-button" href={registerHref}>Start registration by email <span>↗</span></a>
-            <small>Registration is for St. John&apos;s students. No student account is needed.</small>
+            <p>Fill in the form to register for the challenge. You do not need an account. The organizers will review your application and follow up using your email.</p>
+            <small>Open to St. John&apos;s students only. Team registration requires a team name.</small>
+            <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>hackathon@stjohn.edu.et</b><a href="mailto:hackathon@stjohn.edu.et">Send a question ↗</a></aside>
           </div>
-          <aside className="event-register-aside"><span>STJHC / CONTACT</span><b>hackathon@stjohn.edu.et</b><a href="mailto:hackathon@stjohn.edu.et">Send a question ↗</a></aside>
+          <EventRegistrationForm />
         </section>
 
         <div className="event-back-row"><Link href="/#hackathons">← Back to hackathons</Link><span>ST. JOHN&apos;S HACKATHON CLUB / MAKE SOMETHING USEFUL.</span></div>
