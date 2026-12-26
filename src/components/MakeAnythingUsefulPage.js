@@ -43,7 +43,7 @@ export default function MakeAnythingUsefulPage() {
           <div className="event-facts">
             <div><span>FORMAT</span><b>Hybrid</b></div>
             <div><span>DURATION</span><b>2–3 days</b></div>
-            <div><span>WHO</span><b>St. John's students</b></div>
+            <div><span>WHO</span><b>St. John&apos;s students</b></div>
             <div><span>AI TOOLS</span><b>Allowed</b></div>
           </div>
         </div>
@@ -71,7 +71,7 @@ export default function MakeAnythingUsefulPage() {
               <article><span>03 / MAKE A PROTOTYPE</span><h3>Show something working.</h3><p>A focused, testable prototype is better than a huge idea that never gets built.</p></article>
               <article><span>04 / OWN YOUR WORK</span><h3>Be transparent.</h3><p>Credit external assets and tools. Be ready to explain what you made and what AI helped you do.</p></article>
               <article><span>05 / RESPECT PEOPLE</span><h3>Build safely.</h3><p>Do not expose private information, impersonate people, or create tools intended to deceive or harm.</p></article>
-              <article><span>06 / KEEP IT HONEST</span><h3>No copied submissions.</h3><p>Start from your own idea and work. You may learn from examples, but do not present someone else's project as yours.</p></article>
+              <article><span>06 / KEEP IT HONEST</span><h3>No copied submissions.</h3><p>Start from your own idea and work. You may learn from examples, but do not present someone else&apos;s project as yours.</p></article>
             </div>
           </div>
         </section>
@@ -111,7 +111,7 @@ export default function MakeAnythingUsefulPage() {
             <div className="event-schedule-grid">
               <article><span>01 / DURATION</span><b>2–3 days</b><p>A compact build-and-showcase event.</p></article>
               <article><span>02 / FORMAT</span><b>Hybrid</b><p>Work can happen remotely or in person.</p></article>
-              <article><span>03 / FINALS</span><b>School hall</b><p>The final showcase takes place at St. John's.</p></article>
+              <article><span>03 / FINALS</span><b>School hall</b><p>The final showcase takes place at St. John&apos;s.</p></article>
               <article><span>04 / DATES</span><b>To be announced</b><p>Exact dates, submission deadline, and session times will be published here.</p></article>
             </div>
           </div>
@@ -120,15 +120,15 @@ export default function MakeAnythingUsefulPage() {
         <section className="event-register-section" id="register">
           <div>
             <p className="event-section-kicker">06 / GET IN</p>
-            <h2>Got an idea?<br /><em>Let's build it.</em></h2>
+            <h2>Got an idea?<br /><em>Let&apos;s build it.</em></h2>
             <p>To register, email the club with your name, grade, team details (if you have a team), and a short note about what you want to build. The organizers will reply with the next steps.</p>
             <a className="event-primary-button" href={registerHref}>Start registration by email <span>↗</span></a>
-            <small>Registration is for St. John's students. No student account is needed.</small>
+            <small>Registration is for St. John&apos;s students. No student account is needed.</small>
           </div>
           <aside className="event-register-aside"><span>STJHC / CONTACT</span><b>hackathon@stjohn.edu.et</b><a href="mailto:hackathon@stjohn.edu.et">Send a question ↗</a></aside>
         </section>
 
-        <div className="event-back-row"><Link href="/#hackathons">← Back to hackathons</Link><span>ST. JOHN'S HACKATHON CLUB / MAKE SOMETHING USEFUL.</span></div>
+        <div className="event-back-row"><Link href="/#hackathons">← Back to hackathons</Link><span>ST. JOHN&apos;S HACKATHON CLUB / MAKE SOMETHING USEFUL.</span></div>
       </div>
     </main>
   );
