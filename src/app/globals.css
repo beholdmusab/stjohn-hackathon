@@ -5183,3 +5183,67 @@ body { background-attachment: fixed, fixed, fixed !important; }
   background:#343b35 !important; box-shadow:none !important; opacity:1 !important;
   cursor:not-allowed !important; pointer-events:none !important; transform:none !important;
 }
+
+
+/* Dark-theme contrast pass: controls must not inherit light-theme ink tokens. */
+.skip-link:focus {
+  color: #f4f5ef !important;
+  background: #1a211d !important;
+}
+.button-dark {
+  color: #f4f5ef !important;
+  background: #26342b !important;
+  border-color: #526457 !important;
+}
+.button-dark:hover {
+  color: #101312 !important;
+  background: #9ab6a0 !important;
+  border-color: #9ab6a0 !important;
+}
+.submit-button,
+.account-submit {
+  color: #f4f5ef !important;
+  background: #26342b !important;
+  border: 1px solid #526457 !important;
+}
+.submit-button:hover,
+.account-submit:hover:not(:disabled) {
+  color: #101312 !important;
+  background: #9ab6a0 !important;
+  border-color: #9ab6a0 !important;
+}
+.back-to-top {
+  color: #f4f5ef !important;
+  background: #1a211d !important;
+  border-color: #68776c !important;
+}
+.back-to-top:hover {
+  color: #101312 !important;
+  background: #ff8057 !important;
+  border-color: #ff8057 !important;
+}
+.nav-contact,
+.member-public-link,
+.member-notice-link,
+.member-signout,
+.detail-nav {
+  color: #dce5dc !important;
+}
+.nav-contact:hover,
+.member-public-link:hover,
+.member-notice-link:hover,
+.member-signout:hover,
+.detail-nav a:hover {
+  color: #ff9876 !important;
+}
+.event-form-submit.event-form-locked,
+.event-form-submit.event-form-locked:disabled {
+  color: #101312 !important;
+  background: #ff8057 !important;
+  border-color: #ff8057 !important;
+  opacity: .42 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
