@@ -184,6 +184,7 @@ export function HackathonCard({ item }) {
         <h3>{item.title}</h3>
         <p className="card-description">{item.description}</p>
         <p className="hackathon-meta">{item.meta}</p>
+        {item.prizeLabel && <span className="hack-card-prize">{item.prizeLabel}</span>}
         <span className="card-details">Explore challenge <b>↗</b></span>
       </div>
     </Link>

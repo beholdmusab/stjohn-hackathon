@@ -22,7 +22,7 @@ export async function loadItems(source, kind) {
         : query.order("created_at", { ascending: false });
     const { data, error } = await query;
     if (!error && Array.isArray(data)) {
-      return data.map((record) => ({
+      const published = data.map((record) => ({
         title: record.title,
         description: record.description,
         category: kind === "hackathon" ? "HACKATHON" : "MEMBER PROJECT",
@@ -41,6 +41,20 @@ export async function loadItems(source, kind) {
               technologies: record.technologies || [],
             }),
       }));
+      if (kind === "hackathon") {
+        const featured = {
+          title: "Make Anything Useful with AI",
+          description: "A student-led challenge to turn an idea into something genuinely useful with AI.",
+          category: "STJHC HACKATHON",
+          href: "/hackathons/make-anything-useful",
+          theme: "MAKE ANYTHING USEFUL WITH AI",
+          meta: "2–3 DAYS · ST. JOHN'S STUDENTS",
+          image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=82",
+          prizeLabel: "$30 WORTH OF AI-TOOL PRIZES",
+        };
+        return [featured, ...published.filter((item) => item.href !== featured.href)];
+      }
+      return published;
     }
   }
   try {
@@ -247,7 +261,7 @@ export default function HomeContent() {
           <Reveal className="section-heading dark-heading">
             <div className="section-marker"><span>03</span><i /><b>HACKATHONS</b></div>
             <h2 id="hackathons-title">A question.<br /><em>Many ways in.</em></h2>
-            <p>Shared challenges make room to collaborate, try a tool, and learn by building. Confirmed briefs will appear here.</p>
+            <p>Our current challenge is live. Read the brief, explore the guidelines, and find out how to take part.</p>
           </Reveal>
           <div className="cards-only-marquee">
             <Carousel

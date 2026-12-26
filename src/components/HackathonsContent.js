@@ -44,8 +44,8 @@ export default function HackathonsContent() {
               <em>Many ways in.</em>
             </h2>
             <p>
-              Shared challenges make room to collaborate, try a tool, and learn
-              by building. Confirmed briefs will appear here.
+              A student-led challenge is now open: make something genuinely
+              useful with AI. Open the event card for the full brief and details.
             </p>
           </Reveal>
 

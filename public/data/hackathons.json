@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "title": "Make Anything Useful with AI",
+    "description": "A student-led challenge to turn an idea into something genuinely useful with AI.",
+    "category": "STJHC HACKATHON",
+    "href": "/hackathons/make-anything-useful",
+    "theme": "MAKE ANYTHING USEFUL WITH AI",
+    "meta": "2–3 DAYS · ST. JOHN'S STUDENTS",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=82",
+    "prizeLabel": "$30 WORTH OF AI-TOOL PRIZES"
+  }
+]
