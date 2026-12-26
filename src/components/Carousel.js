@@ -174,7 +174,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
 
 export function HackathonCard({ item }) {
   return (
-    <Link className="hackathon-feature-card" href={item.href} draggable={false}>
+    <Link className="hackathon-feature-card" href="/hackathons/make-anything-useful" aria-label="Open Make Anything Useful with AI hackathon guidelines and details" draggable={false}>
       <div className="hackathon-feature-main">
         <p className="hackathon-feature-kicker"><span /> {item.category || "STJHC HACKATHON"}</p>
         <h3>{item.title}</h3>
