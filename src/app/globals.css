@@ -5175,3 +5175,11 @@ body { background-attachment: fixed, fixed, fixed !important; }
  .event-form-full { grid-column:auto; }
  .event-form-divider { align-items:flex-start; flex-direction:column; }
 }
+
+.event-form-submit.event-form-locked,
+.event-form-submit.event-form-locked:disabled {
+  display:flex; align-items:center; justify-content:center; min-height:48px;
+  border:1px solid #48504a !important; color:#929a92 !important;
+  background:#343b35 !important; box-shadow:none !important; opacity:1 !important;
+  cursor:not-allowed !important; pointer-events:none !important; transform:none !important;
+}
