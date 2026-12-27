@@ -62,7 +62,9 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     let frame;
     let previous = 0;
     const speed = 92; // pixels per second: faster, continuous showcase motion.
-    const loopWidth = () => track.scrollWidth / 2;
+    const loopWidth = () => name === "projects"
+      ? Math.max(0, track.scrollWidth - viewport.clientWidth)
+      : track.scrollWidth / 2;
     const resumeAfterTabSwitch = () => {
       previous = 0;
     };
@@ -78,7 +80,9 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         const elapsed = Math.min(now - previous, 40);
         viewport.scrollLeft += (speed * elapsed) / 1000;
         const boundary = loopWidth();
-        if (boundary > 0 && viewport.scrollLeft >= boundary) viewport.scrollLeft -= boundary;
+        if (boundary > 0 && viewport.scrollLeft >= boundary) {
+          viewport.scrollLeft = name === "projects" ? 0 : viewport.scrollLeft - boundary;
+        }
       }
       previous = now;
       frame = window.requestAnimationFrame(tick);
@@ -162,7 +166,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
             {!loading && items.map((item) => renderCard(item))}
             {!loading && items.length === 0 && !showProjectPlaceholders && emptyState}
           </div>
-          {(items.length > 1 || showProjectPlaceholders) && !loading && (
+          {name !== "projects" && (items.length > 1 || showProjectPlaceholders) && !loading && (
             <div className="carousel-loop-group" aria-hidden="true" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }}>
               {showProjectPlaceholders && Array.from({ length: 5 }, (_, index) => <Skeleton key={`loop-${index}`} kind={kind} variant={index} />)}
               {items.map((item, index) => <div key={`loop-${item.id || item.href || index}`} className="carousel-loop-copy">{renderCard(item)}</div>)}

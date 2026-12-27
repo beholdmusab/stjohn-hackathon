@@ -129,20 +129,6 @@ export function Announcements() {
   const [announcements, setAnnouncements] = useState([]);
 
   useEffect(() => {
-    const db = getSupabase();
-    if (!db) return;
-    let alive = true;
-    const channel = db
-      .channel("student-projects-home")
-      .on("postgres_changes", { event: "*", schema: "public", table: "student_projects" }, async () => {
-        const updated = await loadItems("/data/projects.json", "project");
-        if (alive) setProjects(updated);
-      })
-      .subscribe();
-    return () => {
-      alive = false;
-      db.removeChannel(channel);
-    };
   }, []);
 
   useEffect(() => {
@@ -219,6 +205,23 @@ export default function HomeContent() {
       });
     setYear(new Date().getFullYear());
     return () => { alive = false; };
+  }, []);
+
+  useEffect(() => {
+    const db = getSupabase();
+    if (!db) return;
+    let alive = true;
+    const channel = db
+      .channel("student-projects-home")
+      .on("postgres_changes", { event: "*", schema: "public", table: "student_projects" }, async () => {
+        const updated = await loadItems("/data/projects.json", "project");
+        if (alive) setProjects(updated);
+      })
+      .subscribe();
+    return () => {
+      alive = false;
+      db.removeChannel(channel);
+    };
   }, []);
 
   useEffect(() => {
