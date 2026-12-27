@@ -27,8 +27,8 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   background-image:
-    linear-gradient(rgba(23, 23, 22, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 23, 22, 0.075) 1px, transparent 1px);
+    linear-gradient(rgba(23, 23, 22, 0.095) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 23, 22, 0.095) 1px, transparent 1px);
   background-size: 44px 44px;
   background-attachment: fixed;
   font-family: var(--sans);
@@ -90,7 +90,7 @@ textarea:focus-visible {
 }
 .site-header.is-scrolled {
   background: rgba(255, 254, 250, 0.985);
-  box-shadow: 0 7px 25px rgba(23, 23, 22, 0.075);
+  box-shadow: 0 7px 25px rgba(23, 23, 22, 0.095);
 }
 .brand {
   width: fit-content;
@@ -589,8 +589,8 @@ textarea:focus-visible {
   color: var(--white);
   background: rgba(23, 23, 22, 0.94);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.10) 1px, transparent 1px);
   background-size: 44px 44px;
   background-attachment: fixed;
 }
@@ -996,8 +996,8 @@ textarea:focus-visible {
   inset: 0;
   opacity: 0.35;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: linear-gradient(135deg, black, transparent 70%);
 }
@@ -2652,8 +2652,8 @@ textarea:focus-visible {
   color: white;
   background-color: var(--ink);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.10) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 .account-aside::after {
@@ -4219,8 +4219,8 @@ textarea:focus-visible {
 body {
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%2349675a' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' opacity='.2'%3E%3Cpath d='M22 86h42v34h42m-42-34V48h46m-88 72v44h36v32h58m-12-76v-22h36M498 432h-42v-34h-42m42 34v38h-46m88-72v-44h-36v-32h-58m12 76v22h-36'/%3E%3Crect x='126' y='44' width='66' height='50' rx='4' stroke='%235b91a6'/%3E%3Cpath d='M138 44V32m14 12V32m14 12V32m14 12V32M138 94v12m14-12v12m14-12v12m14-12v12M126 56h-12m12 13h-12m12 13h-12m78-26h12m-12 13h12m-12 13h12'/%3E%3Crect x='340' y='366' width='64' height='48' rx='3' stroke='%23c18a55'/%3E%3Cpath d='M352 366v-12m14 12v-12m14 12v-12m14 12v-12m-42 60v12m14-12v12m14-12v12m14-12v12m-64-34h-12m12 13h-12m76-13h12m-12 13h12'/%3E%3Cpath d='M274 90c24 0 24 24 0 24s-24 24 0 24 24 24 0 24m-6-78v64m12-64v64' stroke='%23f36f43'/%3E%3Ccircle cx='276' cy='84' r='4' fill='%23f36f43'/%3E%3Ccircle cx='276' cy='164' r='4' fill='%23f36f43'/%3E%3Cpath d='M80 338h42v-28h30m-72 28v35h42m-42-35h-28M452 94h-32v24h-24m56-24v-26h-36'/%3E%3Ccircle cx='150' cy='310' r='18' stroke='%238b79a8'/%3E%3Cpath d='M150 292v-16m-18 34h36m-18 18v-16'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(rgba(23, 23, 22, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 23, 22, 0.075) 1px, transparent 1px);
+    linear-gradient(rgba(23, 23, 22, 0.095) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 23, 22, 0.095) 1px, transparent 1px);
   background-size: 520px 520px, 44px 44px, 44px 44px;
   background-position: 0 0, 0 0, 0 0;
 }
@@ -4302,8 +4302,8 @@ body {
   overflow: hidden;
   background-color: #dce5dc;
   background-image:
-    linear-gradient(rgba(73, 103, 90, .13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(73, 103, 90, .13) 1px, transparent 1px);
+    linear-gradient(rgba(73, 103, 90, .16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 103, 90, .16) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 .project-skeleton.skeleton-variant-1 .skeleton-media { background-color: #f3dfd3; }
@@ -4365,7 +4365,7 @@ body {
 .project-skeleton .skeleton-label { width: 88px; background: rgba(243, 111, 67, .25); }
 .project-skeleton .skeleton-title { width: 70%; height: 22px; background: rgba(23, 23, 22, .12); }
 .project-skeleton .skeleton-description { background: rgba(73, 103, 90, .12); }
-.project-skeleton .skeleton-tags i { border-radius: 20px; background: rgba(73, 103, 90, .13); }
+.project-skeleton .skeleton-tags i { border-radius: 20px; background: rgba(73, 103, 90, .16); }
 .project-carousel[data-state="coming-soon"] .carousel-heading .carousel-hint b { color: var(--orange-dark); }
 
 @media (max-width: 760px) {
@@ -4816,7 +4816,7 @@ body {
 html, body { background: #101312 !important; color: #f4f5ef; }
 body {
   background-color: #101312 !important;
-  background-image: linear-gradient(rgba(218,235,220,.062) 1px, transparent 1px), linear-gradient(90deg, rgba(218,235,220,.062) 1px, transparent 1px) !important;
+  background-image: linear-gradient(rgba(218,235,220,.085) 1px, transparent 1px), linear-gradient(90deg, rgba(218,235,220,.085) 1px, transparent 1px) !important;
   background-size: 44px 44px !important;
 }
 .site-header, .site-header.is-scrolled {
@@ -4850,7 +4850,7 @@ body {
 .capability-symbol { color: #dce8dc; border-color: #617266; }
 .capability-symbol-orange { color: #ff9876; border-color: #b45e43; }
 .capability-symbol-green { color: #a8c7ae; border-color: #607d68; }
-.hackathon-section { background-color: #0b0f0d !important; background-image: linear-gradient(rgba(220,235,224,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(220,235,224,.055) 1px, transparent 1px) !important; }
+.hackathon-section { background-color: #0b0f0d !important; background-image: linear-gradient(rgba(220,235,224,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(220,235,224,.075) 1px, transparent 1px) !important; }
 .dark-heading .section-marker, .dark-heading > p, .carousel-heading { color: #aeb9af !important; }
 .carousel-card, .hackathon-card, .project-card, .carousel-skeleton, .project-skeleton { color: #f4f5ef !important; background: #1a211d !important; border-color: #35433a !important; }
 .hack-card-copy, .project-card-copy, .empty-hack-copy, .skeleton-copy { color: #f4f5ef !important; background: #1a211d !important; }
@@ -4902,8 +4902,8 @@ input::placeholder, textarea::placeholder { color: #849187 !important; }
 /* Dark background: restore the original fixed circuit doodles in brighter, muted colors. */
 body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%237fa99a' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' opacity='.16'%3E%3Cpath d='M22 86h42v34h42m-42-34V48h46m-88 72v44h36v32h58m-12-76v-22h36M498 432h-42v-34h-42m42 34v38h-46m88-72v-44h-36v-32h-58m12 76v22h-36'/%3E%3Crect x='126' y='44' width='66' height='50' rx='4' stroke='%237db8d4'/%3E%3Cpath d='M138 44V32m14 12V32m14 12V32m14 12V32M138 94v12m14-12v12m14-12v12m14-12v12M126 56h-12m12 13h-12m12 13h-12m78-26h12m-12 13h12m-12 13h12'/%3E%3Crect x='340' y='366' width='64' height='48' rx='3' stroke='%23ff956f'/%3E%3Cpath d='M352 366v-12m14 12v-12m14 12v-12m14 12v-12m-42 60v12m14-12v12m14-12v12m14-12v12m-64-34h-12m12 13h-12m76-13h12m-12 13h12'/%3E%3Cpath d='M274 90c24 0 24 24 0 24s-24 24 0 24 24 24 0 24m-6-78v64m12-64v64' stroke='%23f36f43'/%3E%3Ccircle cx='276' cy='84' r='4' fill='%23f36f43'/%3E%3Ccircle cx='276' cy='164' r='4' fill='%23f36f43'/%3E%3Cpath d='M80 338h42v-28h30m-72 28v35h42m-42-35h-28M452 94h-32v24h-24m56-24v-26h-36'/%3E%3Ccircle cx='150' cy='310' r='18' stroke='%238b79a8'/%3E%3Cpath d='M150 292v-16m-18 34h36m-18 18v-16'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(rgba(218,235,220,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(218,235,220,.045) 1px, transparent 1px) !important;
+    linear-gradient(rgba(218,235,220,.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(218,235,220,.065) 1px, transparent 1px) !important;
   background-size: 520px 520px, 44px 44px, 44px 44px !important;
   background-attachment: fixed, fixed, fixed !important;
 }
@@ -5063,7 +5063,7 @@ body { background-attachment: fixed, fixed, fixed !important; }
 .event-hero {
   position: relative; overflow: hidden; padding: clamp(52px, 8vw, 104px) 0 30px;
   background-color: #0b100d;
-  background-image: linear-gradient(rgba(220,235,224,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(220,235,224,.07) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(220,235,224,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(220,235,224,.09) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 .event-eyebrow, .event-kicker, .event-section-kicker, .event-prize-panel > p, .event-facts span, .event-section-label, .event-guideline-grid article > span, .event-schedule-grid article > span, .event-register-aside > span, .event-back-row span {
