@@ -16,13 +16,13 @@ export default function CursorTech() {
 
     const GRID_SIZE = 44;
     const HOVER_RADIUS = (3 * 96) / 2.54;
-    const TRAIL_LIFETIME = 760;
-    const NODE_SPACING = 96;
-    const MAX_POINTS = 96;
-    const SAMPLE_DISTANCE = 1.8;
-    const ACCENT = [243, 111, 67];
-    const TAIL = [91, 139, 132];
-    const GREEN = [73, 103, 90];
+    const TRAIL_LIFETIME = 2050;
+    const NODE_SPACING = 84;
+    const MAX_POINTS = 300;
+    const SAMPLE_DISTANCE = 1.25;
+    const ACCENT = [255, 128, 87];
+    const CYAN = [112, 184, 192];
+    const VIOLET = [139, 132, 190];
     const cellColors = [
       [243, 111, 67],
       [73, 103, 90],
@@ -118,47 +118,58 @@ export default function CursorTech() {
         const c2x = p2.x - (p3.x - p1.x) / 6;
         const c2y = p2.y - (p3.y - p1.y) / 6;
         const progress = (i + 1) / Math.max(1, count - 1);
-        const ageFade = Math.pow(clamp(1 - (now - p2.time) / TRAIL_LIFETIME, 0, 1), 1.55);
-        const alpha = ageFade * (0.12 + 0.78 * Math.pow(progress, 1.35));
-        if (alpha < 0.008) continue;
+        const ageFade = Math.pow(clamp(1 - (now - p2.time) / TRAIL_LIFETIME, 0, 1), 1.12);
+        const alpha = ageFade * (0.27 + 0.68 * Math.pow(progress, 1.12));
+        if (alpha < 0.006) continue;
 
-        const blend = clamp(progress * 1.12, 0, 1);
-        const base = blend < 0.48
-          ? TAIL.map((value, index) => mix(value, GREEN[index], blend / 0.48))
-          : GREEN.map((value, index) => mix(value, ACCENT[index], (blend - 0.48) / 0.52));
-        const color = `rgba(${Math.round(base[0])}, ${Math.round(base[1])}, ${Math.round(base[2])}, ${alpha})`;
+        const blend = clamp(progress, 0, 1);
+        const base = blend < 0.52
+          ? VIOLET.map((value, index) => mix(value, CYAN[index], blend / 0.52))
+          : CYAN.map((value, index) => mix(value, ACCENT[index], (blend - 0.52) / 0.48));
+        const rgb = `${Math.round(base[0])}, ${Math.round(base[1])}, ${Math.round(base[2])}`;
+        const lineWidth = 1.18 + speedFactor * 0.24;
 
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.bezierCurveTo(c1x, c1y, c2x, c2y, p2.x, p2.y);
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 0.9 + speedFactor * 0.32;
-        ctx.shadowColor = `rgba(243, 111, 67, ${alpha * 0.18})`;
-        ctx.shadowBlur = progress > 0.68 ? 3 : 0;
+        ctx.strokeStyle = `rgba(${rgb}, ${alpha * 0.17})`;
+        ctx.lineWidth = lineWidth + 1.8;
+        ctx.shadowColor = `rgba(255, 128, 87, ${alpha * 0.16})`;
+        ctx.shadowBlur = progress > 0.58 ? 4 : 2;
         ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.bezierCurveTo(c1x, c1y, c2x, c2y, p2.x, p2.y);
+        ctx.strokeStyle = `rgba(${rgb}, ${alpha})`;
+        ctx.lineWidth = lineWidth;
         ctx.shadowBlur = 0;
+        ctx.stroke();
 
         if (p2.node) {
           const nodeAge = Math.max(0, now - p2.time);
           const pulse = Math.exp(-nodeAge / 185);
-          const nodeAlpha = ageFade * (0.12 + pulse * 0.36) * (0.45 + progress * 0.55);
+          const nodeAlpha = ageFade * (0.2 + pulse * 0.48) * (0.5 + progress * 0.5);
           if (nodeAlpha > 0.015) {
-            const size = 2 + pulse * 0.55;
-            ctx.fillStyle = `rgba(255, 173, 139, ${nodeAlpha})`;
+            const size = 2.35 + pulse * 0.55;
+            ctx.fillStyle = `rgba(255, 190, 164, ${nodeAlpha})`;
+            ctx.shadowColor = `rgba(255, 128, 87, ${nodeAlpha * 0.35})`;
+            ctx.shadowBlur = 3;
             ctx.fillRect(Math.round(p2.x - size / 2), Math.round(p2.y - size / 2), size, size);
+            ctx.shadowBlur = 0;
           }
         }
       }
 
       const newest = points[count - 1];
       const headAge = Math.max(0, now - lastMoveAt);
-      const headFade = clamp(1 - Math.max(0, headAge - 70) / 360, 0, 1);
+      const headFade = clamp(1 - Math.max(0, headAge - 90) / 560, 0, 1);
       if (headFade > 0.01 && newest) {
         ctx.beginPath();
-        ctx.arc(head.x, head.y, 1.65, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 153, 116, ${0.88 * headFade})`;
-        ctx.shadowColor = `rgba(243, 111, 67, ${0.22 * headFade})`;
-        ctx.shadowBlur = 4;
+        ctx.arc(head.x, head.y, 1.95, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 176, 145, ${0.98 * headFade})`;
+        ctx.shadowColor = `rgba(255, 128, 87, ${0.34 * headFade})`;
+        ctx.shadowBlur = 5;
         ctx.fill();
         ctx.shadowBlur = 0;
       }
