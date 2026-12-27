@@ -1065,6 +1065,8 @@ textarea:focus-visible {
   color: #6f6e67;
 }
 .project-card {
+  display: flex;
+  flex-direction: column;
   flex: 0 0 360px;
   min-height: 440px;
   position: relative;
