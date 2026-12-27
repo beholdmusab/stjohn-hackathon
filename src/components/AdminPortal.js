@@ -396,7 +396,7 @@ export default function AdminPortal() {
               Project submissions <b>{projectCounts.pending}</b>
             </button>
             <button type="button" role="tab" aria-selected={activeTab === "hackathon"} className={activeTab === "hackathon" ? "is-active" : ""} onClick={() => setActiveTab("hackathon")}>
-              Hackathon applications <b>{applications.filter((row) => row.status === "new").length}</b>
+              Previous hackathon <b>{applications.filter((row) => row.status === "new").length}</b>
             </button>
             <button type="button" role="tab" aria-selected={activeTab === "build-beyond"} className={activeTab === "build-beyond" ? "is-active" : ""} onClick={() => setActiveTab("build-beyond")}>
               BUILD BEYOND <b>{buildBeyondRegistrations.filter((row) => row.status === "new").length}</b>
@@ -485,7 +485,7 @@ export default function AdminPortal() {
           ) : activeTab === "hackathon" ? (
             <section className="admin-panel admin-applications-panel" role="tabpanel">
               <div className="admin-applications-heading">
-                <div><p className="section-kicker">EVENT INTAKE / HACKATHON</p><h2>Hackathon applications.</h2><p>Review solo and team entries, project ideas, and the details submitted by each participant.</p></div>
+                <div><p className="section-kicker">EVENT INTAKE / HACKATHON</p><h2>Make Anything Useful with AI.</h2><p>Previous hackathon applications remain in this separate historical queue.</p></div>
                 <div className="admin-count">{loading ? "Loading…" : filteredApplications.length + " application" + (filteredApplications.length === 1 ? "" : "s")}</div>
               </div>
               <div className="admin-toolbar"><input className="admin-search" type="search" placeholder="Search applicant, team, project, or email…" aria-label="Search hackathon applications" value={applicationSearch} onChange={(event) => setApplicationSearch(event.target.value)} /></div>

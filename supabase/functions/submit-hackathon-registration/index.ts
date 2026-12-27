@@ -3,6 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const ALLOWED_ORIGINS = new Set(["https://hackathon.stjohn.edu.et", "http://localhost:3000"]);
 const CATEGORIES = new Set(["Hardware", "Software", "AI", "Electronics/IoT", "Robotics", "Other"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const REGISTRATION_OPEN = false;
 
 function response(body: unknown, status: number, origin: string) {
   return new Response(JSON.stringify(body), { status, headers: {
@@ -38,6 +39,7 @@ Deno.serve(async (req) => {
   }
   if (requestOrigin && !ALLOWED_ORIGINS.has(requestOrigin)) return response({ error: "Origin not allowed." }, 403, origin);
   if (req.method !== "POST") return response({ error: "Method not allowed." }, 405, origin);
+  if (!REGISTRATION_OPEN) return response({ error: "BUILD BEYOND registration is not open yet." }, 403, origin);
   const length = Number(req.headers.get("content-length") || 0);
   if (length > 20000) return response({ error: "The registration form is too large." }, 413, origin);
   if (!(req.headers.get("content-type") || "").includes("application/json")) return response({ error: "Send the registration as JSON." }, 415, origin);
