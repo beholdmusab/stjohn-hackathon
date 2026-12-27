@@ -589,8 +589,8 @@ textarea:focus-visible {
   color: var(--white);
   background: rgba(23, 23, 22, 0.94);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   background-size: 44px 44px;
   background-attachment: fixed;
 }
@@ -4770,7 +4770,7 @@ body {
 html, body { background: #101312 !important; color: #f4f5ef; }
 body {
   background-color: #101312 !important;
-  background-image: linear-gradient(rgba(218,235,220,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(218,235,220,.045) 1px, transparent 1px) !important;
+  background-image: linear-gradient(rgba(218,235,220,.062) 1px, transparent 1px), linear-gradient(90deg, rgba(218,235,220,.062) 1px, transparent 1px) !important;
   background-size: 44px 44px !important;
 }
 .site-header, .site-header.is-scrolled {
@@ -5017,7 +5017,7 @@ body { background-attachment: fixed, fixed, fixed !important; }
 .event-hero {
   position: relative; overflow: hidden; padding: clamp(52px, 8vw, 104px) 0 30px;
   background-color: #0b100d;
-  background-image: linear-gradient(rgba(220,235,224,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(220,235,224,.055) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(220,235,224,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(220,235,224,.07) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 .event-eyebrow, .event-kicker, .event-section-kicker, .event-prize-panel > p, .event-facts span, .event-section-label, .event-guideline-grid article > span, .event-schedule-grid article > span, .event-register-aside > span, .event-back-row span {
