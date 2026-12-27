@@ -5625,3 +5625,11 @@ body { background-attachment: fixed, fixed, fixed !important; }
 .admin-build-beyond-actions { flex-wrap:wrap; }
 
 .hackathon-feature-wrap .carousel-shell { margin-top: 0; }
+
+
+/* Registration stays visibly unavailable until BUILD BEYOND officially opens. */
+.hackathon-feature-open.is-disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  pointer-events: none;
+}

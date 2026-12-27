@@ -38,7 +38,6 @@ export async function loadItems(source, kind) {
         prizeDetail: "PREVIOUS EVENT · NO BUILD BEYOND PRIZES",
         prizes: [],
         actionLabel: "READ THE BRIEF",
-        registrationOpen: false,
       },
     ];
   }
