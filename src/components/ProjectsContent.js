@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Carousel, { ProjectCard } from "./Carousel";
 import Reveal from "./Reveal";
 import { loadItems, emptyProjects } from "./HomeContent";
+import { getSupabase } from "@/lib/supabase";
 
 export default function ProjectsContent() {
   const [projects, setProjects] = useState([]);
@@ -12,13 +13,22 @@ export default function ProjectsContent() {
 
   useEffect(() => {
     let alive = true;
-    loadItems("/data/projects.json", "project").then((items) => {
+    const refresh = async () => {
+      const items = await loadItems("/data/projects.json", "project");
       if (!alive) return;
       setProjects(items);
       setLoading(false);
-    });
+    };
+    refresh();
+    const db = getSupabase();
+    const channel = db
+      ? db.channel("student-projects-page")
+          .on("postgres_changes", { event: "*", schema: "public", table: "student_projects" }, refresh)
+          .subscribe()
+      : null;
     return () => {
       alive = false;
+      if (db && channel) db.removeChannel(channel);
     };
   }, []);
 

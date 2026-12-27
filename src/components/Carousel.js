@@ -194,7 +194,14 @@ export function HackathonCard({ item }) {
 
 export function ProjectCard({ item }) {
   return (
-    <Link className="carousel-card project-card" href={item.href} draggable={false}>
+    <Link
+      className="carousel-card project-card"
+      href={item.href}
+      target={item.external ? "_blank" : undefined}
+      rel={item.external ? "noopener noreferrer" : undefined}
+      aria-label={item.external ? "Open " + item.title + " in a new tab" : "Open project details for " + item.title}
+      draggable={false}
+    >
       <div className="project-card-image">
         <img src={item.image || "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=760&q=78"} alt={item.imageAlt || ""} loading="lazy" />
         <span>{item.imageLabel}</span>
@@ -206,7 +213,7 @@ export function ProjectCard({ item }) {
         <ul className="tech-list" aria-label="Technologies used">
           {(item.technologies || []).map((tag) => <li key={tag}>{tag}</li>)}
         </ul>
-        <span className="project-details">Project details <b>↗</b></span>
+        <span className="project-details">{item.external ? "Open project" : "Project details"} <b>↗</b></span>
       </div>
     </Link>
   );

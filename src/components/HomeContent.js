@@ -9,53 +9,81 @@ import { getSupabase } from "@/lib/supabase";
 export async function loadItems(source, kind) {
   const db = getSupabase();
   if (db) {
-    const table = kind === "hackathon" ? "hackathons" : "projects";
-    const columns =
-      kind === "hackathon"
-        ? "id,title,theme,description,starts_at"
-        : "id,title,description,preview_url,technologies";
-    let query = db.from(table).select(columns).eq("status", "published");
-    if (kind === "project") query = query.eq("visibility", "public");
-    query =
-      kind === "hackathon"
-        ? query.order("starts_at", { ascending: true })
-        : query.order("created_at", { ascending: false });
-    const { data, error } = await query;
+    if (kind === "project") {
+      const [legacyResult, studentResult] = await Promise.all([
+        db.from("projects")
+          .select("id,title,description,preview_url,technologies,created_at")
+          .eq("status", "published")
+          .eq("visibility", "public")
+          .order("created_at", { ascending: false }),
+        db.from("student_projects")
+          .select("id,project_name,student_name,description,cover_image_url,live_url,technologies,approved_at")
+          .eq("status", "approved")
+          .order("approved_at", { ascending: false }),
+      ]);
+
+      const studentProjects = !studentResult.error && Array.isArray(studentResult.data)
+        ? studentResult.data.map((record) => ({
+            id: record.id,
+            title: record.project_name,
+            description: record.description,
+            category: "STUDENT PROJECT",
+            href: record.live_url,
+            external: true,
+            image: record.cover_image_url,
+            imageAlt: record.project_name + " project cover",
+            imageLabel: "MADE BY " + record.student_name.toUpperCase(),
+            technologies: record.technologies || [],
+          }))
+        : [];
+
+      const memberProjects = !legacyResult.error && Array.isArray(legacyResult.data)
+        ? legacyResult.data.map((record) => ({
+            id: record.id,
+            title: record.title,
+            description: record.description,
+            category: "MEMBER PROJECT",
+            href: "/item?kind=project&id=" + encodeURIComponent(record.id),
+            image: record.preview_url || undefined,
+            imageAlt: record.title ? record.title + " project preview" : "Project preview",
+            imageLabel: "PROJECT PREVIEW",
+            technologies: record.technologies || [],
+          }))
+        : [];
+
+      return [...studentProjects, ...memberProjects];
+    }
+
+    const { data, error } = await db
+      .from("hackathons")
+      .select("id,title,theme,description,starts_at")
+      .eq("status", "published")
+      .order("starts_at", { ascending: true });
+
     if (!error && Array.isArray(data)) {
       const published = data.map((record) => ({
         title: record.title,
         description: record.description,
-        category: kind === "hackathon" ? "HACKATHON" : "MEMBER PROJECT",
-        href: `/item?kind=${kind}&id=${encodeURIComponent(record.id)}`,
-        ...(kind === "hackathon"
-          ? {
-              theme: record.theme || "CLUB CHALLENGE",
-              meta: record.starts_at
-                ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(record.starts_at))
-                : "DETAILS IN EVENT BRIEF",
-            }
-          : {
-              image: record.preview_url || undefined,
-              imageAlt: record.title ? `${record.title} project preview` : "Project preview",
-              imageLabel: "PROJECT PREVIEW",
-              technologies: record.technologies || [],
-            }),
+        category: "HACKATHON",
+        href: "/item?kind=hackathon&id=" + encodeURIComponent(record.id),
+        theme: record.theme || "CLUB CHALLENGE",
+        meta: record.starts_at
+          ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(record.starts_at))
+          : "DETAILS IN EVENT BRIEF",
       }));
-      if (kind === "hackathon") {
-        const featured = {
-          title: "Make Anything Useful with AI",
-          description: "A student-led challenge to turn an idea into something genuinely useful with AI.",
-          category: "STJHC HACKATHON",
-          href: "/hackathons/make-anything-useful",
-          theme: "MAKE ANYTHING USEFUL WITH AI",
-          meta: "2–3 DAYS · ST. JOHN'S STUDENTS",
-          prizeLabel: "$30 WORTH OF AI-TOOL PRIZES",
-        };
-        return [featured, ...published.filter((item) => item.href !== featured.href)];
-      }
-      return published;
+      const featured = {
+        title: "Make Anything Useful with AI",
+        description: "A student-led challenge to turn an idea into something genuinely useful with AI.",
+        category: "STJHC HACKATHON",
+        href: "/hackathons/make-anything-useful",
+        theme: "MAKE ANYTHING USEFUL WITH AI",
+        meta: "2–3 DAYS · ST. JOHN'S STUDENTS",
+        prizeLabel: "$30 WORTH OF AI-TOOL PRIZES",
+      };
+      return [featured, ...published.filter((item) => item.href !== featured.href)];
     }
   }
+
   try {
     const response = await fetch(source, { headers: { Accept: "application/json" } });
     if (!response.ok) return [];
@@ -99,6 +127,23 @@ export const emptyProjects = (
 
 export function Announcements() {
   const [announcements, setAnnouncements] = useState([]);
+
+  useEffect(() => {
+    const db = getSupabase();
+    if (!db) return;
+    let alive = true;
+    const channel = db
+      .channel("student-projects-home")
+      .on("postgres_changes", { event: "*", schema: "public", table: "student_projects" }, async () => {
+        const updated = await loadItems("/data/projects.json", "project");
+        if (alive) setProjects(updated);
+      })
+      .subscribe();
+    return () => {
+      alive = false;
+      db.removeChannel(channel);
+    };
+  }, []);
 
   useEffect(() => {
     const db = getSupabase();
@@ -289,6 +334,13 @@ export default function HomeContent() {
               emptyState={emptyProjects}
               renderCard={(item) => <ProjectCard key={item.href} item={item} />}
             />
+          </div>
+          <div className="projects-cta home-projects-cta">
+            <div>
+              <p className="section-kicker">BUILT SOMETHING?</p>
+              <h3>Share it with the club.</h3>
+            </div>
+            <Link className="button button-orange" href="/share">Share your work <span>↗</span></Link>
           </div>
         </div>
       </section>
