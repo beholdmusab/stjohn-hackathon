@@ -41,8 +41,8 @@ export default function BuildBeyondPage() {
               <h1>BUILD <em>BEYOND</em></h1>
               <p className="build-beyond-tagline">Turn ideas into reality.</p>
               <p className="build-beyond-description">Have an idea worth building? Bring it to life.</p>
-              <p className="build-beyond-description">BUILD BEYOND is an open-ended hardware and software hackathon where students turn their ideas into real projects. Whether you're developing software, designing hardware, experimenting with electronics, or combining different technologies, this is your opportunity to build something meaningful.</p>
-              <p className="build-beyond-description">AI tools are welcome, but they're not required. Your creativity, technical execution, and the usefulness of your project matter most.</p>
+              <p className="build-beyond-description">BUILD BEYOND is an open-ended hardware and software hackathon where students turn their ideas into real projects. Whether you&apos;re developing software, designing hardware, experimenting with electronics, or combining different technologies, this is your opportunity to build something meaningful.</p>
+              <p className="build-beyond-description">AI tools are welcome, but they&apos;re not required. Your creativity, technical execution, and the usefulness of your project matter most.</p>
               <p className="build-beyond-description">Think beyond the ordinary. Build beyond expectations.</p>
               <div className="event-hero-actions">
                 <a className="event-primary-button" href="#register">Registration information <span>↘</span></a>
@@ -118,7 +118,7 @@ export default function BuildBeyondPage() {
           <BuildBeyondRegistrationForm />
         </section>
 
-        <div className="event-back-row"><Link href="/#hackathons">← Back to hackathons</Link><span>ST. JOHN'S HACKATHON CLUB / BUILD BEYOND.</span></div>
+        <div className="event-back-row"><Link href="/#hackathons">← Back to hackathons</Link><span>ST. JOHN&apos;S HACKATHON CLUB / BUILD BEYOND.</span></div>
       </div>
     </main>
   );

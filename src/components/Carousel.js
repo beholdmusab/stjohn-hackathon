@@ -103,7 +103,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
       window.removeEventListener("focus", resumeAfterTabSwitch);
       observer.disconnect();
     };
-  }, [items, loading, showProjectPlaceholders, isHackathonCarousel]);
+  }, [items, loading, showProjectPlaceholders, isHackathonCarousel, name]);
 
   const goToSlide = (index) => {
     const viewport = viewportRef.current;

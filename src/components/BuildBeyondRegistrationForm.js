@@ -84,8 +84,8 @@ export default function BuildBeyondRegistrationForm() {
         {participation === "team" && (
           <div className="event-form-grid build-beyond-team-fields">
             <label className="event-form-full">Team name<input name="team_name" required minLength={2} maxLength={100} placeholder="Your team name" /></label>
-            <label className="event-form-full">Team leader's contact information<input name="team_leader_contact" required maxLength={254} placeholder="Email address or phone number" /></label>
-            <label className="event-form-full">Team members' names and grades<textarea name="team_members" rows={4} required maxLength={4000} placeholder="One member per line: Full name — Grade / class" /></label>
+            <label className="event-form-full">Team leader&apos;s contact information<input name="team_leader_contact" required maxLength={254} placeholder="Email address or phone number" /></label>
+            <label className="event-form-full">Team members&apos; names and grades<textarea name="team_members" rows={4} required maxLength={4000} placeholder="One member per line: Full name — Grade / class" /></label>
           </div>
         )}
         <div className="event-form-divider"><span>WHAT DO YOU WANT TO BUILD?</span></div>
