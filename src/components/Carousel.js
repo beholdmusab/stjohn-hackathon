@@ -241,7 +241,8 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
 }
 
 export function HackathonCard({ item }) {
-  const prizes = item.prizes || [];
+  const isBuildBeyond = item.id === "build-beyond";
+  const prizes = isBuildBeyond ? (item.prizes || []) : [];
   return (
     <article className={`hackathon-feature-card${item.featured ? " is-featured" : ""}`}>
       <div className="hackathon-feature-main">
@@ -255,12 +256,12 @@ export function HackathonCard({ item }) {
         <p className="hackathon-feature-meta">{item.meta}</p>
       </div>
       <aside className="hackathon-feature-side">
-        <span className="hackathon-feature-prize-label">{item.featured ? "BUILD BEYOND PRIZE POOL" : "PREVIOUS HACKATHON"}</span>
-        <strong>{item.featured ? (item.prizeTotal || "—") : "PAST"}</strong>
+        <span className="hackathon-feature-prize-label">{isBuildBeyond ? "BUILD BEYOND PRIZE POOL" : "PREVIOUS HACKATHON"}</span>
+        <strong>{isBuildBeyond ? (item.prizeTotal || "$30") : "PAST"}</strong>
         <div className="hackathon-feature-prize-tiers">
           {prizes.map(([amount, label]) => <div key={label}><b>{amount}</b><span>{label}</span></div>)}
         </div>
-        <span className="hackathon-feature-prize-detail">{item.featured ? (item.prizeDetail || "Subscription-value rewards · not cash") : "Historical event · no BUILD BEYOND prizes"}</span>
+        <span className="hackathon-feature-prize-detail">{isBuildBeyond ? (item.prizeDetail || "Subscription-value rewards · not cash") : "Historical event · no BUILD BEYOND prizes"}</span>
         {item.registrationOpen === false ? (
           <span className="hackathon-feature-open is-disabled" aria-disabled="true">{item.actionLabel || "REGISTRATION CLOSED"}</span>
         ) : (
@@ -269,7 +270,7 @@ export function HackathonCard({ item }) {
           </Link>
         )}
       </aside>
-      <span className="hackathon-feature-index" aria-hidden="true">{item.featured ? "01 / FEATURED HACKATHON" : "02 / PREVIOUS HACKATHON"}</span>
+      <span className="hackathon-feature-index" aria-hidden="true">{isBuildBeyond ? "01 / FEATURED HACKATHON" : "02 / PREVIOUS HACKATHON"}</span>
     </article>
   );
 }

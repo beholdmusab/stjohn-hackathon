@@ -5734,3 +5734,69 @@ body { background-attachment: fixed, fixed, fixed !important; }
   }
   .hackathons-carousel .carousel-controls button { width: 34px; height: 34px; }
 }
+
+
+/* Hackathon carousel: inset the card and keep navigation at the outer edges. */
+.hackathons-carousel .hackathon-slide {
+  box-sizing: border-box;
+  padding-inline: clamp(42px, 5vw, 72px);
+}
+.hackathons-carousel .hackathon-feature-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+.hackathons-carousel .carousel-controls:not([hidden]) {
+  display: flex !important;
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  right: 0;
+  left: 0;
+  width: 100%;
+  padding: 0 8px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.hackathons-carousel .carousel-controls button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #686761;
+  border-radius: 0;
+  color: #f3f1e9;
+  background: rgba(23, 23, 22, .92);
+  box-shadow: none;
+  font: 18px/1 var(--mono);
+  pointer-events: auto;
+  transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+.hackathons-carousel .carousel-controls button:hover:not(:disabled) {
+  color: #171716;
+  border-color: var(--orange, #ff8057);
+  background: var(--orange, #ff8057);
+}
+.hackathons-carousel .carousel-controls button:disabled {
+  opacity: .32;
+  cursor: default;
+}
+.hackathons-carousel .hackathon-feature-main,
+.hackathons-carousel .hackathon-feature-side {
+  padding: clamp(26px, 3.4vw, 42px);
+}
+.hackathons-carousel .hackathon-feature-prize-label {
+  display: block;
+  color: #9b452e;
+  font: 700 10px/1.5 var(--mono);
+  letter-spacing: .12em;
+}
+@media (max-width: 700px) {
+  .hackathons-carousel .hackathon-slide { padding-inline: 38px; }
+  .hackathons-carousel .carousel-controls:not([hidden]) { padding-inline: 3px; }
+  .hackathons-carousel .carousel-controls button { width: 30px; height: 34px; }
+  .hackathons-carousel .hackathon-feature-main,
+  .hackathons-carousel .hackathon-feature-side { padding: 22px; }
+}
