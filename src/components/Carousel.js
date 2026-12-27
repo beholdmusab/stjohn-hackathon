@@ -215,6 +215,7 @@ export function ProjectCard({ item }) {
       <div className="project-card-copy">
         <p className="project-category">{item.category}</p>
         <h3>{item.title}</h3>
+        {item.author && <p className="project-author">BY {item.author}</p>}
         <p className="card-description">{item.description}</p>
         <ul className="tech-list" aria-label="Technologies used">
           {(item.technologies || []).map((tag) => <li key={tag}>{tag}</li>)}

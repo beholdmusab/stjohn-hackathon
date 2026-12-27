@@ -32,7 +32,8 @@ export async function loadItems(source, kind) {
             external: true,
             image: record.cover_image_url,
             imageAlt: record.project_name + " project cover",
-            imageLabel: "MADE BY " + record.student_name.toUpperCase(),
+            imageLabel: "STUDENT PROJECT",
+            author: record.student_name,
             technologies: record.technologies || [],
           }))
         : [];

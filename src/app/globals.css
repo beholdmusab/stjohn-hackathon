@@ -1122,6 +1122,13 @@ textarea:focus-visible {
   margin: 0;
   font: 600 23px/1.15 var(--display);
 }
+.project-author {
+  margin: 7px 0 0;
+  color: #a5b5a8;
+  font: 9px var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
 .project-card .card-description {
   color: #66655e;
 }
