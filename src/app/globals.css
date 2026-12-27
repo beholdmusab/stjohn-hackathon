@@ -5834,3 +5834,39 @@ body { background-attachment: fixed, fixed, fixed !important; }
   .hackathons-carousel .hackathon-feature-main,
   .hackathons-carousel .hackathon-feature-side { padding: 16px; }
 }
+
+
+/* Make every BUILD BEYOND resource reachable directly from its carousel card. */
+.hackathon-feature-view-link,
+.hackathon-feature-actions .hackathon-feature-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: fit-content;
+  margin-top: 12px;
+  color: #9b452e;
+  font: 700 9px/1.5 var(--mono, monospace);
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+.hackathon-feature-view-link:hover,
+.hackathon-feature-actions .hackathon-feature-open:hover {
+  color: #d95e3d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hackathon-feature-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 8px;
+}
+.hackathon-feature-actions .hackathon-feature-open { margin-top: 4px; }
+.hackathon-feature-registration-status {
+  margin-top: 8px;
+  color: #77736b;
+  font: 8px/1.5 var(--mono, monospace);
+  letter-spacing: .06em;
+}

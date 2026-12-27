@@ -254,6 +254,9 @@ export function HackathonCard({ item }) {
         {item.tagline && <p className="hackathon-feature-tagline">{item.tagline}</p>}
         <p className="hackathon-feature-description">{item.description}</p>
         <p className="hackathon-feature-meta">{item.meta}</p>
+        <Link className="hackathon-feature-view-link" href={item.href}>
+          VIEW EVENT DETAILS <b>↗</b>
+        </Link>
       </div>
       <aside className="hackathon-feature-side">
         <span className="hackathon-feature-prize-label">{isBuildBeyond ? "BUILD BEYOND PRIZE POOL" : "PREVIOUS HACKATHON"}</span>
@@ -262,11 +265,19 @@ export function HackathonCard({ item }) {
           {prizes.map(([amount, label]) => <div key={label}><b>{amount}</b><span>{label}</span></div>)}
         </div>
         <span className="hackathon-feature-prize-detail">{isBuildBeyond ? (item.prizeDetail || "Subscription-value rewards · not cash") : "Historical event · no BUILD BEYOND prizes"}</span>
-        {item.registrationOpen === false ? (
-          <span className="hackathon-feature-open is-disabled" aria-disabled="true">{item.actionLabel || "REGISTRATION CLOSED"}</span>
+        {isBuildBeyond ? (
+          <div className="hackathon-feature-actions">
+            <Link className="hackathon-feature-open" href="/hackathons/build-beyond/guidelines">
+              READ GUIDELINES <b>↗</b>
+            </Link>
+            <Link className="hackathon-feature-open" href="/hackathons/build-beyond/register">
+              REGISTRATION DETAILS <b>↗</b>
+            </Link>
+            <span className="hackathon-feature-registration-status">REGISTRATION OPENING SOON</span>
+          </div>
         ) : (
-          <Link className="hackathon-feature-open" href={item.registerHref || item.href}>
-            {item.actionLabel || "READ THE BRIEF"} <b>↗</b>
+          <Link className="hackathon-feature-open" href={item.href}>
+            READ THE ARCHIVED BRIEF <b>↗</b>
           </Link>
         )}
       </aside>
