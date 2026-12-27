@@ -24,10 +24,10 @@ export default function CursorTech() {
     const CYAN = [112, 184, 192];
     const VIOLET = [139, 132, 190];
     const cellColors = [
-      [243, 111, 67],
-      [73, 103, 90],
-      [211, 156, 111],
-      [126, 151, 133],
+      [255, 128, 87],
+      [96, 170, 130],
+      [236, 166, 111],
+      [143, 181, 151],
     ];
 
     const points = [];
@@ -89,7 +89,7 @@ export default function CursorTech() {
           const distance = Math.hypot(centerX - lastPointer.x, centerY - lastPointer.y);
           if (distance > HOVER_RADIUS) continue;
           const falloff = Math.pow(1 - distance / HOVER_RADIUS, 1.7);
-          const alpha = 0.015 + falloff * 0.115;
+          const alpha = 0.035 + falloff * 0.245;
           const color = cellColors[Math.abs((cellX * 7 + cellY * 13) % cellColors.length)];
           ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha})`;
           ctx.fillRect(cellX * GRID_SIZE + 1, cellY * GRID_SIZE + 1, GRID_SIZE - 1, GRID_SIZE - 1);
