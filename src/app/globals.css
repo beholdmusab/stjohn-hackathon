@@ -5368,3 +5368,14 @@ body { background-attachment: fixed, fixed, fixed !important; }
   .admin-project-edit { grid-template-columns: 1fr; }
   .admin-project-edit label, .admin-project-edit label:nth-child(3), .admin-project-edit label:nth-child(8), .admin-project-edit .admin-project-actions { grid-column: 1; }
 }
+
+
+/* Accessible drag-and-drop states for student project file uploads. */
+.share-cover-picker, .share-document-picker { transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease; }
+.share-cover-picker.is-dragging, .share-document-picker.is-dragging { border-color: #ff8057 !important; background: rgba(255,128,87,.10) !important; box-shadow: inset 0 0 0 1px rgba(255,128,87,.24); }
+.share-document-picker { border-style: dashed; min-height: 54px; padding: 12px; line-height: 1.5; }
+.share-cover-picker.is-dragging .share-cover-empty { background: rgba(255,128,87,.08); }
+@media (max-width: 640px) {
+  .share-cover-picker { grid-template-columns: minmax(0, 1fr); }
+  .share-cover-controls { flex-direction: row; flex-wrap: wrap; align-items: center; }
+}

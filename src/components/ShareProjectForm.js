@@ -39,6 +39,7 @@ export default function ShareProjectForm() {
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [dragging, setDragging] = useState({ cover: false, readme: false, documentation: false });
   const coverInput = useRef(null);
 
   useEffect(() => {
@@ -56,41 +57,60 @@ export default function ShareProjectForm() {
     setFields((current) => ({ ...current, [name]: value }));
   };
 
-  const chooseCover = (event) => {
-    const file = event.target.files?.[0];
+  const setCoverFile = (file) => {
     if (!file) return;
     const validType = ["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
-      /\\.(jpe?g|png|webp)$/i.test(file.name);
+      /\.(jpe?g|png|webp)$/i.test(file.name);
     if (!validType) {
       setError("Choose a JPG, PNG, or WebP image.");
-      event.target.value = "";
       return;
     }
     if (file.size > MAX_IMAGE_BYTES) {
       setError("The cover image must be 5 MB or smaller.");
-      event.target.value = "";
       return;
     }
     setCoverImage(file);
     setError("");
   };
 
-  const chooseDocument = (setter) => (event) => {
-    const file = event.target.files?.[0];
+  const chooseCover = (event) => {
+    setCoverFile(event.target.files?.[0]);
+    event.target.value = "";
+  };
+
+  const setDocumentFile = (file, setter) => {
     if (!file) return;
     if (!isAllowedDocument(file)) {
       setError("Documents must be PDF, Markdown, or TXT files.");
-      event.target.value = "";
       return;
     }
     if (file.size > MAX_DOCUMENT_BYTES) {
       setError("Each document must be 10 MB or smaller.");
-      event.target.value = "";
       return;
     }
     setter(file);
     setError("");
   };
+
+  const chooseDocument = (setter) => (event) => {
+    setDocumentFile(event.target.files?.[0], setter);
+    event.target.value = "";
+  };
+
+  const dragHandlers = (key, onFile) => ({
+    onDragEnter: (event) => { event.preventDefault(); setDragging((current) => ({ ...current, [key]: true })); },
+    onDragOver: (event) => { event.preventDefault(); event.dataTransfer.dropEffect = "copy"; },
+    onDragLeave: (event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setDragging((current) => ({ ...current, [key]: false }));
+    },
+    onDrop: (event) => {
+      event.preventDefault();
+      setDragging((current) => ({ ...current, [key]: false }));
+      const files = Array.from(event.dataTransfer.files || []);
+      if (files.length !== 1) { setError("Drop one file at a time."); return; }
+      onFile(files[0]);
+    },
+  });
 
   const submit = (event) => {
     event.preventDefault();
@@ -210,17 +230,18 @@ export default function ShareProjectForm() {
         <div className="share-field share-field-full">
           <span className="share-label">Project cover image <i>REQUIRED · JPG, PNG OR WEBP · 5 MB MAX</i></span>
           <input ref={coverInput} className="share-file-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" onChange={chooseCover} />
-          <div className="share-cover-picker">
+          <div className={`share-cover-picker${dragging.cover ? " is-dragging" : ""}`} {...dragHandlers("cover", setCoverFile)}>
             {previewUrl ? (
               <img className="share-cover-preview" src={previewUrl} alt="Preview of the selected project cover" />
             ) : (
-              <div className="share-cover-empty"><span>＋</span><b>Choose a project image</b><small>Landscape images work best in the showcase.</small></div>
+              <div className="share-cover-empty"><span>＋</span><b>Drop an image here or choose a file</b><small>JPG, PNG or WebP · Up to 5 MB · Landscape images work best.</small></div>
             )}
             <div className="share-cover-controls">
               <button type="button" className="share-secondary-button" onClick={() => coverInput.current?.click()}>
                 {coverImage ? "Replace image" : "Choose image"}
               </button>
               {coverImage && <span>{coverImage.name} · {(coverImage.size / 1024 / 1024).toFixed(1)} MB</span>}
+              <small>Or drag an image into this area.</small>
             </div>
           </div>
         </div>
@@ -247,7 +268,7 @@ export default function ShareProjectForm() {
         <div className="share-field">
           <span className="share-label">README file <i>OPTIONAL · PDF, MD OR TXT</i></span>
           <input className="share-file-input" id="share-readme-file" type="file" accept=".pdf,.md,.markdown,.txt,application/pdf,text/plain,text/markdown" onChange={chooseDocument(setReadmeFile)} />
-          <label className="share-document-picker" htmlFor="share-readme-file">{readmeFile ? readmeFile.name : "Choose README file"}</label>
+          <label className={`share-document-picker${dragging.readme ? " is-dragging" : ""}`} htmlFor="share-readme-file" {...dragHandlers("readme", (file) => setDocumentFile(file, setReadmeFile))}>{readmeFile ? readmeFile.name : "Drop README here or choose file"}</label>
         </div>
         <label className="share-field share-field-full">
           Additional documentation URL <i>OPTIONAL</i>
@@ -256,7 +277,7 @@ export default function ShareProjectForm() {
         <div className="share-field share-field-full">
           <span className="share-label">Additional documentation file <i>OPTIONAL · PDF, MD OR TXT · 10 MB MAX</i></span>
           <input className="share-file-input" id="share-documentation-file" type="file" accept=".pdf,.md,.markdown,.txt,application/pdf,text/plain,text/markdown" onChange={chooseDocument(setDocumentationFile)} />
-          <label className="share-document-picker" htmlFor="share-documentation-file">{documentationFile ? documentationFile.name : "Choose documentation file"}</label>
+          <label className={`share-document-picker${dragging.documentation ? " is-dragging" : ""}`} htmlFor="share-documentation-file" {...dragHandlers("documentation", (file) => setDocumentFile(file, setDocumentationFile))}>{documentationFile ? documentationFile.name : "Drop documentation here or choose file"}</label>
         </div>
         <label className="share-field share-field-full">
           Technologies used <i>OPTIONAL · SEPARATE WITH COMMAS</i>
