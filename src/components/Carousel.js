@@ -55,7 +55,9 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
   useEffect(() => {
     const viewport = viewportRef.current;
     const track = viewport?.querySelector("[data-track]");
-    if (!viewport || !track || loading || (!items.length && !showProjectPlaceholders)) return;
+    // A single real project should appear once and remain still. Cloning it
+    // creates the duplicate card users see when the showcase has one item.
+    if (!viewport || !track || loading || (!items.length && !showProjectPlaceholders) || (items.length === 1 && !showProjectPlaceholders)) return;
 
     let frame;
     let previous = 0;
@@ -160,7 +162,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
             {!loading && items.map((item) => renderCard(item))}
             {!loading && items.length === 0 && !showProjectPlaceholders && emptyState}
           </div>
-          {(items.length > 0 || showProjectPlaceholders) && !loading && (
+          {(items.length > 1 || showProjectPlaceholders) && !loading && (
             <div className="carousel-loop-group" aria-hidden="true" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }}>
               {showProjectPlaceholders && Array.from({ length: 5 }, (_, index) => <Skeleton key={`loop-${index}`} kind={kind} variant={index} />)}
               {items.map((item, index) => <div key={`loop-${item.id || item.href || index}`} className="carousel-loop-copy">{renderCard(item)}</div>)}

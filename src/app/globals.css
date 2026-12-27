@@ -5492,3 +5492,8 @@ body { background-attachment: fixed, fixed, fixed !important; }
 
 .admin-application-status.status-reviewing { border-color: #637e9a; color: #b5d0ec; background: rgba(99,126,154,.1); }
 .admin-application-status.status-rejected { border-color: #8a4c43; color: #e7a69a; background: rgba(138,76,67,.1); }
+
+
+/* Keep the private portal stable while Supabase restores an existing session. */
+.admin-auth-restoring { display: flex; min-height: 300px; align-items: center; justify-content: center; gap: 12px; color: #aab7ac; font: 11px var(--mono); }
+.admin-auth-restoring .admin-login-dot { flex: 0 0 auto; }

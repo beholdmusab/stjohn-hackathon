@@ -27,6 +27,7 @@ export default function AdminPortal() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState(null);
   const [user, setUser] = useState(null);
+  const [authReady, setAuthReady] = useState(false);
   const [registrations, setRegistrations] = useState([]);
   const [applications, setApplications] = useState([]);
   const [projects, setProjects] = useState([]);
@@ -43,15 +44,51 @@ export default function AdminPortal() {
   const db = getSupabaseAdmin();
 
   useEffect(() => {
-    if (!db) return;
-    db.auth.getSession().then(({ data }) => {
-      const found = data?.session?.user;
-      if (hasOrganizerRole(found)) {
-        setUser(found);
-      } else if (found) {
-        db.auth.signOut();
+    if (!db) {
+      setAuthReady(true);
+      return;
+    }
+
+    let active = true;
+    const { data: { subscription } } = db.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+      if (event === "SIGNED_OUT" || !session) {
+        setUser(null);
+        setAuthReady(true);
+        return;
+      }
+      if (hasOrganizerRole(session.user)) {
+        setUser(session.user);
+        setAuthReady(true);
       }
     });
+
+    // Verify the restored account with Supabase instead of signing out based
+    // only on a possibly stale locally cached session object.
+    db.auth.getUser().then(({ data, error }) => {
+      if (!active) return;
+      if (error) {
+        // A temporary network/refresh error must not destroy a valid session.
+        setAuthReady(true);
+        return;
+      }
+      const verifiedUser = data?.user;
+      if (hasOrganizerRole(verifiedUser)) {
+        setUser(verifiedUser);
+      } else if (verifiedUser) {
+        setUser(null);
+        setMessage({ text: "This account does not have organizer access.", kind: "error" });
+        db.auth.signOut();
+      }
+      setAuthReady(true);
+    }).catch(() => {
+      if (active) setAuthReady(true);
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, [db]);
 
   const loadAdminData = async () => {
@@ -259,7 +296,12 @@ export default function AdminPortal() {
 
   return (
     <main className="admin-main">
-      {!user ? (
+      {!authReady ? (
+        <section className="admin-auth-restoring" role="status" aria-live="polite">
+          <span className="admin-login-dot" />
+          <p>Restoring organizer session…</p>
+        </section>
+      ) : !user ? (
         <section className="admin-login-shell">
           <div className="admin-login-intro">
             <div className="admin-login-brand"><BrandMark className="brand-mark-svg" size={44} /><span>STJHC <b>·</b> ORGANIZER ACCESS</span></div>
