@@ -6,6 +6,7 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 import BrandMark from "./BrandMark";
 
 const registrationStatuses = ["new", "reviewed", "accepted", "declined"];
+const applicationStatuses = ["new", "reviewing", "accepted", "rejected"];
 
 function hasOrganizerRole(user) {
   return ["organizer", "admin"].includes(user?.app_metadata?.role);
@@ -27,8 +28,10 @@ export default function AdminPortal() {
   const [message, setMessage] = useState(null);
   const [user, setUser] = useState(null);
   const [registrations, setRegistrations] = useState([]);
+  const [applications, setApplications] = useState([]);
   const [projects, setProjects] = useState([]);
   const [search, setSearch] = useState("");
+  const [applicationSearch, setApplicationSearch] = useState("");
   const [projectSearch, setProjectSearch] = useState("");
   const [projectFilter, setProjectFilter] = useState("pending");
   const [activeTab, setActiveTab] = useState("projects");
@@ -54,15 +57,23 @@ export default function AdminPortal() {
   const loadAdminData = async () => {
     if (!db) return;
     setLoading(true);
-    const [registrationResult, projectResult] = await Promise.all([
+    const [registrationResult, applicationResult, projectResult] = await Promise.all([
       db.from("member_registrations")
         .select("id,full_name,email,grade,interests,created_at,status")
+        .order("created_at", { ascending: false }),
+      db.from("applications")
+        .select("id,full_name,email,grade,class_section,phone,participation,team_name,team_members,project_name,project_idea,ai_tools,status,created_at")
         .order("created_at", { ascending: false }),
       db.from("student_projects")
         .select("*")
         .order("created_at", { ascending: false }),
     ]);
     if (!registrationResult.error) setRegistrations(registrationResult.data || []);
+    if (applicationResult.error) {
+      setProjectMessage({ kind: "error", text: "Could not load hackathon applications. Check organizer permissions and try refreshing." });
+    } else {
+      setApplications(applicationResult.data || []);
+    }
     if (projectResult.error) {
       setProjectMessage({ kind: "error", text: "Could not load project submissions. Check the organizer permissions and try refreshing." });
     } else {
@@ -103,13 +114,24 @@ export default function AdminPortal() {
     await db?.auth.signOut();
     setUser(null);
     setRegistrations([]);
+    setApplications([]);
     setProjects([]);
+  };
+
+  const updateApplicationStatus = async (id, status) => {
+    const { error } = await db.from("applications").update({ status }).eq("id", id);
+    if (error) {
+      setProjectMessage({ kind: "error", text: "Could not update that hackathon application." });
+      return;
+    }
+    setApplications((rows) => rows.map((row) => row.id === id ? { ...row, status } : row));
+    setProjectMessage({ kind: "success", text: "Hackathon application status updated." });
   };
 
   const updateRegistrationStatus = async (id, status) => {
     const { error } = await db.from("member_registrations").update({ status }).eq("id", id);
     if (error) {
-      setMessage({ kind: "error", text: "Could not update that registration." });
+      setProjectMessage({ kind: "error", text: "Could not update that registration." });
       return;
     }
     setRegistrations((rows) => rows.map((row) => row.id === id ? { ...row, status } : row));
@@ -214,6 +236,13 @@ export default function AdminPortal() {
     return [row.full_name, row.email, row.grade].some((value) => String(value).toLowerCase().includes(query));
   });
 
+  const filteredApplications = applications.filter((row) => {
+    const query = applicationSearch.trim().toLowerCase();
+    if (!query) return true;
+    return [row.full_name, row.email, row.grade, row.class_section, row.team_name, row.project_name, row.project_idea, row.ai_tools]
+      .some((value) => String(value || "").toLowerCase().includes(query));
+  });
+
   const filteredProjects = projects.filter((project) => {
     const matchesStatus = projectFilter === "all" || project.status === projectFilter;
     const query = projectSearch.trim().toLowerCase();
@@ -231,19 +260,29 @@ export default function AdminPortal() {
   return (
     <main className="admin-main">
       {!user ? (
-        <section className="admin-panel admin-login">
-          <p className="section-kicker">STJHC / ORGANIZER PORTAL</p>
-          <h1>Sign in to manage club submissions.</h1>
-          <p>Only designated organizers can review student projects and registrations.</p>
-          {message && <div className="auth-message" data-kind={message.kind} role="status">{message.text}</div>}
-          <form id="admin-login-form" onSubmit={login}>
-            <label htmlFor="admin-email">Organizer email</label>
-            <input id="admin-email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required />
-            <label htmlFor="admin-password">Password</label>
-            <input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
-            <button className="account-submit" type="submit" disabled={loading}>{loading ? "Opening…" : <>Open portal <span>↗</span></>}</button>
-          </form>
-          <p className="admin-note"><Link href="/">← Back to public website</Link></p>
+        <section className="admin-login-shell">
+          <div className="admin-login-intro">
+            <div className="admin-login-brand"><BrandMark className="brand-mark-svg" size={44} /><span>STJHC <b>·</b> ORGANIZER ACCESS</span></div>
+            <p className="section-kicker">PRIVATE WORKSPACE / 01</p>
+            <h1>Your work.<br /><span>One clear view.</span></h1>
+            <p className="admin-login-copy">A private space to review student projects, follow applications, and keep the club moving.</p>
+            <div className="admin-login-assurance"><span className="admin-lock-mark">⌑</span><div><strong>Organizer access only</strong><small>Sign in with your authorized account.</small></div></div>
+            <Link className="admin-login-back" href="/">← Back to public website</Link>
+          </div>
+          <div className="admin-login-form-panel">
+            <div className="admin-login-form-heading"><span className="admin-login-dot" /><span>SECURE SIGN IN</span></div>
+            <h2>Welcome back.</h2>
+            <p>Enter your organizer credentials to continue.</p>
+            {message && <div className="auth-message" data-kind={message.kind} role="status">{message.text}</div>}
+            <form id="admin-login-form" onSubmit={login}>
+              <label htmlFor="admin-email">Email address</label>
+              <input id="admin-email" type="email" autoComplete="username" placeholder="you@school.edu" value={email} onChange={(event) => setEmail(event.target.value)} required />
+              <label htmlFor="admin-password">Password</label>
+              <input id="admin-password" type="password" autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+              <button className="account-submit" type="submit" disabled={loading}>{loading ? "Signing in…" : <>Enter dashboard <span>↗</span></>}</button>
+            </form>
+            <span className="admin-login-footnote">PRIVATE · ST. JOHN HACKATHON CLUB</span>
+          </div>
         </section>
       ) : (
         <>
@@ -256,12 +295,22 @@ export default function AdminPortal() {
             <button className="admin-action" id="admin-signout" type="button" onClick={signOut}>Sign out</button>
           </div>
 
+          <div className="admin-overview-stats" aria-label="Dashboard overview">
+            <article className="admin-stat-card"><span>PROJECTS IN REVIEW</span><strong>{projectCounts.pending}</strong><small>Waiting for a decision</small></article>
+            <article className="admin-stat-card"><span>PUBLIC SHOWCASE</span><strong>{projectCounts.approved}</strong><small>Approved student projects</small></article>
+            <article className="admin-stat-card"><span>HACKATHON APPLICATIONS</span><strong>{applications.length}</strong><small>Event entries received</small></article>
+            <article className="admin-stat-card"><span>CLUB REGISTRATIONS</span><strong>{registrations.length}</strong><small>Student registrations received</small></article>
+          </div>
+
           <div className="admin-tabs" role="tablist" aria-label="Organizer dashboard sections">
             <button type="button" role="tab" aria-selected={activeTab === "projects"} className={activeTab === "projects" ? "is-active" : ""} onClick={() => setActiveTab("projects")}>
               Project submissions <b>{projectCounts.pending}</b>
             </button>
+            <button type="button" role="tab" aria-selected={activeTab === "hackathon"} className={activeTab === "hackathon" ? "is-active" : ""} onClick={() => setActiveTab("hackathon")}>
+              Hackathon applications <b>{applications.filter((row) => row.status === "new").length}</b>
+            </button>
             <button type="button" role="tab" aria-selected={activeTab === "registrations"} className={activeTab === "registrations" ? "is-active" : ""} onClick={() => setActiveTab("registrations")}>
-              Member registrations
+              Club registrations
             </button>
           </div>
 
@@ -341,33 +390,61 @@ export default function AdminPortal() {
               </div>
               <p className="admin-note">Only admin and organizer accounts can view or moderate these submissions. New submissions are always stored as Pending.</p>
             </section>
-          ) : (
-            <section className="admin-panel" role="tabpanel">
-              <div className="admin-toolbar">
-                <span className="admin-count">{loading ? "Loading registrations…" : filteredRegistrations.length + " registration" + (filteredRegistrations.length === 1 ? "" : "s")}</span>
-                <input className="admin-search" type="search" placeholder="Search name, email, or grade…" aria-label="Search registrations" value={search} onChange={(event) => setSearch(event.target.value)} />
+          ) : activeTab === "hackathon" ? (
+            <section className="admin-panel admin-applications-panel" role="tabpanel">
+              <div className="admin-applications-heading">
+                <div><p className="section-kicker">EVENT INTAKE / HACKATHON</p><h2>Hackathon applications.</h2><p>Review solo and team entries, project ideas, and the details submitted by each participant.</p></div>
+                <div className="admin-count">{loading ? "Loading…" : filteredApplications.length + " application" + (filteredApplications.length === 1 ? "" : "s")}</div>
               </div>
-              <div className="admin-table-wrap">
-                <table className="admin-table">
-                  <thead><tr><th>Student</th><th>Email</th><th>Grade</th><th>Interests</th><th>Received</th><th>Status</th></tr></thead>
-                  <tbody>
-                    {filteredRegistrations.length === 0 && <tr><td colSpan={6} className="admin-empty">{loading ? "Loading…" : "No registrations found."}</td></tr>}
-                    {filteredRegistrations.map((row) => (
-                      <tr key={row.id}>
-                        <td>{row.full_name}</td>
-                        <td>{row.email}</td>
-                        <td>{row.grade}</td>
-                        <td>{row.interests}</td>
-                        <td>{formatDate(row.created_at)}</td>
-                        <td>
-                          <select value={row.status || "new"} onChange={(event) => updateRegistrationStatus(row.id, event.target.value)} aria-label={"Status for " + row.full_name}>
-                            {registrationStatuses.map((status) => <option key={status} value={status}>{status}</option>)}
-                          </select>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="admin-toolbar"><input className="admin-search" type="search" placeholder="Search applicant, team, project, or email…" aria-label="Search hackathon applications" value={applicationSearch} onChange={(event) => setApplicationSearch(event.target.value)} /></div>
+              {projectMessage && <p className={"admin-project-message " + projectMessage.kind} role="status">{projectMessage.text}</p>}
+              <div className="admin-application-grid">
+                {filteredApplications.length === 0 ? <p className="admin-empty">{loading ? "Loading applications…" : "No hackathon applications found."}</p> : filteredApplications.map((row) => (
+                  <article className="admin-application-card admin-hackathon-card" key={row.id}>
+                    <div className="admin-application-card-top"><span className={"admin-application-status status-" + (row.status || "new")}>{row.status || "new"}</span><time>{formatDate(row.created_at)}</time></div>
+                    <div className="admin-hackathon-kind">{row.participation === "team" ? "TEAM ENTRY" : "SOLO ENTRY"}</div>
+                    <h3>{row.project_name || row.team_name || row.full_name}</h3>
+                    <p className="admin-hackathon-applicant">{row.full_name} · {row.email}</p>
+                    <div className="admin-application-details admin-hackathon-details">
+                      <div><span>GRADE / SECTION</span><strong>{[row.grade, row.class_section].filter(Boolean).join(" · ") || "Not provided"}</strong></div>
+                      <div><span>TEAM</span><strong>{row.participation === "team" ? (row.team_name || "Team name not provided") : "Individual participant"}</strong></div>
+                      {row.team_members && <div className="admin-hackathon-wide"><span>TEAM MEMBERS</span><strong>{row.team_members}</strong></div>}
+                      {row.phone && <div><span>PHONE</span><strong>{row.phone}</strong></div>}
+                    </div>
+                    {row.project_idea && <div className="admin-hackathon-idea"><span>PROJECT IDEA</span><p>{row.project_idea}</p></div>}
+                    {row.ai_tools && <p className="admin-hackathon-tools"><b>AI TOOLS</b> {row.ai_tools}</p>}
+                    <label className="admin-application-status-control">APPLICATION STATUS
+                      <select value={row.status || "new"} onChange={(event) => updateApplicationStatus(row.id, event.target.value)} aria-label={"Status for " + row.full_name}>
+                        {applicationStatuses.map((status) => <option key={status} value={status}>{status.charAt(0).toUpperCase() + status.slice(1)}</option>)}
+                      </select>
+                    </label>
+                  </article>
+                ))}
+              </div>
+              <p className="admin-note">Application details are visible only to authorized organizers. Status changes are saved immediately.</p>
+            </section>
+          ) : (
+            <section className="admin-panel admin-applications-panel" role="tabpanel">
+              <div className="admin-applications-heading">
+                <div><p className="section-kicker">STUDENT INTAKE / CLUB</p><h2>Club registrations.</h2><p>Each student request is kept in its own card. Update its status as you review it.</p></div>
+                <div className="admin-count">{loading ? "Loading…" : filteredRegistrations.length + " registration" + (filteredRegistrations.length === 1 ? "" : "s")}</div>
+              </div>
+              <div className="admin-toolbar"><input className="admin-search" type="search" placeholder="Search name, email, or grade…" aria-label="Search registrations" value={search} onChange={(event) => setSearch(event.target.value)} /></div>
+              {projectMessage && <p className={"admin-project-message " + projectMessage.kind} role="status">{projectMessage.text}</p>}
+              <div className="admin-application-grid">
+                {filteredRegistrations.length === 0 ? <p className="admin-empty">{loading ? "Loading registrations…" : "No registrations found."}</p> : filteredRegistrations.map((row) => (
+                  <article className="admin-application-card" key={row.id}>
+                    <div className="admin-application-card-top"><span className={"admin-application-status status-" + (row.status || "new")}>{row.status || "new"}</span><time>{formatDate(row.created_at)}</time></div>
+                    <h3>{row.full_name}</h3>
+                    <a className="admin-application-email" href={"mailto:" + row.email}>{row.email}</a>
+                    <div className="admin-application-details"><div><span>GRADE</span><strong>{row.grade || "Not provided"}</strong></div><div><span>INTERESTS</span><strong>{row.interests || "Not provided"}</strong></div></div>
+                    <label className="admin-application-status-control">APPLICATION STATUS
+                      <select value={row.status || "new"} onChange={(event) => updateRegistrationStatus(row.id, event.target.value)} aria-label={"Status for " + row.full_name}>
+                        {registrationStatuses.map((status) => <option key={status} value={status}>{status.charAt(0).toUpperCase() + status.slice(1)}</option>)}
+                      </select>
+                    </label>
+                  </article>
+                ))}
               </div>
               <p className="admin-note">Only organizer accounts can read these records. Status changes are saved immediately.</p>
             </section>
