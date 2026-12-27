@@ -5800,3 +5800,37 @@ body { background-attachment: fixed, fixed, fixed !important; }
   .hackathons-carousel .hackathon-feature-main,
   .hackathons-carousel .hackathon-feature-side { padding: 22px; }
 }
+
+
+/* Responsive hackathon cards: keep the full card inside every viewport. */
+.hackathons-carousel .carousel-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-sizing: border-box;
+}
+.hackathons-carousel .hackathon-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-inline: clamp(12px, 2.5vw, 34px);
+}
+.hackathons-carousel .hackathon-feature-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 700px) {
+  .hackathons-carousel .hackathon-slide { padding-inline: 12px; }
+  .hackathons-carousel .hackathon-feature-main,
+  .hackathons-carousel .hackathon-feature-side { min-width: 0; }
+}
+@media (max-width: 360px) {
+  .hackathons-carousel .hackathon-slide { padding-inline: 8px; }
+  .hackathons-carousel .hackathon-feature-main,
+  .hackathons-carousel .hackathon-feature-side { padding: 16px; }
+}
