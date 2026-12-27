@@ -191,6 +191,11 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         aria-busy={loading}
         onFocus={() => { paused.current = true; }}
         onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) paused.current = false; }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={stopDragging}
+        onPointerCancel={stopDragging}
+        onClickCapture={onClickCapture}
         onScroll={isHackathonCarousel ? handleHackathonScroll : updateControls}
       >
         {isHackathonCarousel ? (

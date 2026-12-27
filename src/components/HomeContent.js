@@ -344,7 +344,7 @@ export default function HomeContent() {
           <Reveal className="section-heading dark-heading">
             <div className="section-marker"><span>03</span><i /><b>HACKATHONS</b></div>
             <h2 id="hackathons-title">A question.<br /><em>Many ways in.</em></h2>
-            <p>Our current challenge is live. Read the brief, explore the guidelines, and find out how to take part.</p>
+            <p>BUILD BEYOND is our featured open-ended challenge. The previous AI hackathon remains available in the second slide.</p>
           </Reveal>
           <div className="hackathon-feature-wrap">
             {loading ? (
