@@ -5633,3 +5633,53 @@ body { background-attachment: fixed, fixed, fixed !important; }
   cursor: not-allowed;
   pointer-events: none;
 }
+
+
+/* BUILD BEYOND card alignment and visible side navigation. */
+.hackathon-feature-main {
+  padding: 36px;
+}
+.hackathon-feature-side {
+  padding: 36px;
+}
+.hackathons-carousel .carousel-controls {
+  top: 50%;
+  right: -18px;
+  left: -18px;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.hackathons-carousel .carousel-controls button {
+  width: 38px;
+  height: 38px;
+  border-color: rgba(255, 128, 87, .72);
+  color: #fff;
+  background: rgba(16, 22, 18, .92);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .24);
+  pointer-events: auto;
+}
+.hackathons-carousel .carousel-controls button:hover:not(:disabled) {
+  color: #171716;
+  border-color: #ff8057;
+  background: #ff8057;
+}
+.hackathons-carousel .carousel-controls button:disabled {
+  opacity: .38;
+}
+@media (max-width: 700px) {
+  .hackathon-feature-main {
+    padding: 24px;
+  }
+  .hackathon-feature-side {
+    padding: 24px;
+  }
+  .hackathons-carousel .carousel-controls {
+    right: 7px;
+    left: 7px;
+  }
+  .hackathons-carousel .carousel-controls button {
+    width: 34px;
+    height: 34px;
+  }
+}

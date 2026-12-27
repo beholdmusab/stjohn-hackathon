@@ -255,12 +255,12 @@ export function HackathonCard({ item }) {
         <p className="hackathon-feature-meta">{item.meta}</p>
       </div>
       <aside className="hackathon-feature-side">
-        <span className="hackathon-feature-prize-label">{item.featured ? "TOTAL PRIZE POOL" : "EVENT ARCHIVE"}</span>
-        <strong>{item.prizeTotal || "—"}</strong>
+        <span className="hackathon-feature-prize-label">{item.featured ? "BUILD BEYOND / PRIZE POOL" : "PREVIOUS HACKATHON"}</span>
+        <strong>{item.featured ? (item.prizeTotal || "—") : "PAST"}</strong>
         <div className="hackathon-feature-prize-tiers">
           {prizes.map(([amount, label]) => <div key={label}><b>{amount}</b><span>{label}</span></div>)}
         </div>
-        <span className="hackathon-feature-prize-detail">{item.prizeDetail || "Event details and historical information."}</span>
+        <span className="hackathon-feature-prize-detail">{item.featured ? (item.prizeDetail || "Subscription-value rewards · not cash") : "Historical event · no BUILD BEYOND prizes"}</span>
         {item.registrationOpen === false ? (
           <span className="hackathon-feature-open is-disabled" aria-disabled="true">{item.actionLabel || "REGISTRATION CLOSED"}</span>
         ) : (
