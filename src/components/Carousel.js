@@ -57,14 +57,15 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     const track = viewport?.querySelector("[data-track]");
     // A single real project should appear once and remain still. Cloning it
     // creates the duplicate card users see when the showcase has one item.
-    if (!viewport || !track || loading || (!items.length && !showProjectPlaceholders) || (items.length === 1 && !showProjectPlaceholders)) return;
+    if (!viewport || !track || loading || (!items.length && !showProjectPlaceholders) || (name === "projects" && items.length < 2)) return;
 
     let frame;
     let previous = 0;
-    const speed = 92; // pixels per second: faster, continuous showcase motion.
-    const loopWidth = () => name === "projects"
-      ? Math.max(0, track.scrollWidth - viewport.clientWidth)
-      : track.scrollWidth / 2;
+    const speed = 92; // pixels per second: steady, continuous showcase motion.
+    const loopWidth = () => {
+      const groups = track.querySelectorAll(":scope > .carousel-loop-group");
+      return groups.length > 1 ? groups[1].offsetLeft : 0;
+    };
     const resumeAfterTabSwitch = () => {
       previous = 0;
     };
@@ -81,7 +82,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         viewport.scrollLeft += (speed * elapsed) / 1000;
         const boundary = loopWidth();
         if (boundary > 0 && viewport.scrollLeft >= boundary) {
-          viewport.scrollLeft = name === "projects" ? 0 : viewport.scrollLeft - boundary;
+          viewport.scrollLeft -= boundary;
         }
       }
       previous = now;
@@ -166,7 +167,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
             {!loading && items.map((item) => renderCard(item))}
             {!loading && items.length === 0 && !showProjectPlaceholders && emptyState}
           </div>
-          {name !== "projects" && (items.length > 1 || showProjectPlaceholders) && !loading && (
+          {(items.length > 1 || (name !== "projects" && showProjectPlaceholders)) && !loading && (
             <div className="carousel-loop-group" aria-hidden="true" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }}>
               {showProjectPlaceholders && Array.from({ length: 5 }, (_, index) => <Skeleton key={`loop-${index}`} kind={kind} variant={index} />)}
               {items.map((item, index) => <div key={`loop-${item.id || item.href || index}`} className="carousel-loop-copy">{renderCard(item)}</div>)}
