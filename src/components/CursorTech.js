@@ -42,6 +42,7 @@ export default function CursorTech() {
     let head = null;
     let pathDistance = 0;
     let disabled = false;
+    let startNewStroke = false;
 
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
     const mix = (a, b, t) => a + (b - a) * t;
@@ -57,10 +58,11 @@ export default function CursorTech() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const addTrailPoint = (x, y, time, force = false) => {
+    const addTrailPoint = (x, y, time, force = false, breakBefore = false) => {
       const previous = points[points.length - 1];
-      if (!previous) {
-        points.push({ x, y, time, node: false, distance: 0 });
+      if (!previous || breakBefore) {
+        points.push({ x, y, time, node: false, distance: 0, breakBefore });
+        if (points.length > MAX_POINTS) points.splice(0, points.length - MAX_POINTS);
         return;
       }
 
@@ -110,6 +112,7 @@ export default function CursorTech() {
         const p1 = points[i];
         const p2 = points[i + 1];
         const p3 = points[Math.min(count - 1, i + 2)];
+        if (p2.breakBefore) continue;
         const c1x = p1.x + (p2.x - p0.x) / 6;
         const c1y = p1.y + (p2.y - p0.y) / 6;
         const c2x = p2.x - (p3.x - p1.x) / 6;
@@ -216,7 +219,8 @@ export default function CursorTech() {
       lastMoveAt = now;
       if (!head) {
         head = { x, y, vx: 0, vy: 0 };
-        addTrailPoint(x, y, now, true);
+        addTrailPoint(x, y, now, true, startNewStroke);
+        startNewStroke = false;
       }
       schedule();
     };
@@ -224,6 +228,9 @@ export default function CursorTech() {
     const leave = () => {
       lastPointer = null;
       target = null;
+      head = null;
+      pathDistance = 0;
+      startNewStroke = true;
       lastMoveAt = 0;
       schedule();
     };
@@ -235,6 +242,9 @@ export default function CursorTech() {
         frame = 0;
         points.length = 0;
         target = null;
+        head = null;
+        pathDistance = 0;
+        startNewStroke = true;
         lastPointer = null;
         ctx.clearRect(0, 0, width, height);
       } else {

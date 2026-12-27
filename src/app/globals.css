@@ -4930,7 +4930,7 @@ body { background-attachment: fixed, fixed, fixed !important; }
 @media (prefers-reduced-motion: reduce) { .maker-sticker { transform: none; } }
 
 
-/* Angular cursor trace — crisp circuit geometry, no glow. */
+/* Smooth circuit-signal cursor trail, rendered on one pointer-transparent canvas. */
 .tech-cursor-canvas {
   position: fixed;
   inset: 0;
