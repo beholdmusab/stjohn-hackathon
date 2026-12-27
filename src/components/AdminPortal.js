@@ -50,6 +50,23 @@ export default function AdminPortal() {
     }
 
     let active = true;
+    const navigationEntry = window.performance?.getEntriesByType?.("navigation")?.[0];
+
+    // A full browser refresh should end the organizer session. Normal navigation
+    // to the admin page still restores an existing session as usual.
+    if (navigationEntry?.type === "reload") {
+      db.auth.signOut().finally(() => {
+        if (active) {
+          setUser(null);
+          setAuthReady(true);
+        }
+      });
+
+      return () => {
+        active = false;
+      };
+    }
+
     const { data: { subscription } } = db.auth.onAuthStateChange((event, session) => {
       if (!active) return;
       if (event === "SIGNED_OUT" || !session) {
