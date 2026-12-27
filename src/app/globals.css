@@ -589,8 +589,8 @@ textarea:focus-visible {
   color: var(--white);
   background: rgba(23, 23, 22, 0.94);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
   background-size: 44px 44px;
   background-attachment: fixed;
 }
@@ -2606,8 +2606,8 @@ textarea:focus-visible {
   color: white;
   background-color: var(--ink);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 .account-aside::after {
