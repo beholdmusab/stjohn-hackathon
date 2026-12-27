@@ -54,7 +54,7 @@ export default function BuildBeyondGuidelinesPage() {
               <div className="event-prize-line"><b>$15</b><span>1st Place</span></div>
               <div className="event-prize-line"><b>$10</b><span>2nd Place</span></div>
               <div className="event-prize-line"><b>$5</b><span>3rd Place</span></div>
-              <small>Any available subscription of the winner's choice, within the allocated value. Not limited to AI or technology subscriptions.</small>
+              <small>Any available subscription of the winner&apos;s choice, within the allocated value. Not limited to AI or technology subscriptions.</small>
             </aside>
           </div>
         </div>
