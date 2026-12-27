@@ -255,15 +255,19 @@ export function HackathonCard({ item }) {
         <p className="hackathon-feature-meta">{item.meta}</p>
       </div>
       <aside className="hackathon-feature-side">
-        <span className="hackathon-feature-prize-label">TOTAL PRIZE POOL</span>
-        <strong>{item.prizeTotal || "$30"}</strong>
+        <span className="hackathon-feature-prize-label">{item.featured ? "TOTAL PRIZE POOL" : "EVENT ARCHIVE"}</span>
+        <strong>{item.prizeTotal || "—"}</strong>
         <div className="hackathon-feature-prize-tiers">
           {prizes.map(([amount, label]) => <div key={label}><b>{amount}</b><span>{label}</span></div>)}
         </div>
-        <span className="hackathon-feature-prize-detail">{item.prizeDetail}</span>
-        <Link className="hackathon-feature-open" href={item.registerHref || item.href}>
-          {item.actionLabel || "READ THE BRIEF"} <b>↗</b>
-        </Link>
+        <span className="hackathon-feature-prize-detail">{item.prizeDetail || "Event details and historical information."}</span>
+        {item.registrationOpen === false ? (
+          <span className="hackathon-feature-open is-disabled" aria-disabled="true">{item.actionLabel || "REGISTRATION CLOSED"}</span>
+        ) : (
+          <Link className="hackathon-feature-open" href={item.registerHref || item.href}>
+            {item.actionLabel || "READ THE BRIEF"} <b>↗</b>
+          </Link>
+        )}
       </aside>
       <span className="hackathon-feature-index" aria-hidden="true">{item.featured ? "01 / FEATURED HACKATHON" : "02 / PREVIOUS HACKATHON"}</span>
     </article>

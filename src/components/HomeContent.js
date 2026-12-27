@@ -22,7 +22,8 @@ export async function loadItems(source, kind) {
         prizeTotal: "$30",
         prizeDetail: "SUBSCRIPTION-VALUE REWARDS · NOT CASH",
         prizes: [["$15", "1st place"], ["$10", "2nd place"], ["$5", "3rd place"]],
-        actionLabel: "REGISTER NOW",
+        actionLabel: "REGISTRATION OPENING SOON",
+        registrationOpen: false,
       },
       {
         id: "make-anything-useful-with-ai",
@@ -33,10 +34,11 @@ export async function loadItems(source, kind) {
         registerHref: "/hackathons/make-anything-useful",
         meta: "2–3 DAYS · ST. JOHN'S STUDENTS",
         featured: false,
-        prizeTotal: "$30",
-        prizeDetail: "WORTH OF AI-TOOL PRIZES · NOT CASH",
-        prizes: [["$20", "Overall winner"], ["$5", "Best UI"], ["$5", "Best UX"]],
+        prizeTotal: "ARCHIVE",
+        prizeDetail: "PREVIOUS EVENT · NO BUILD BEYOND PRIZES",
+        prizes: [],
         actionLabel: "READ THE BRIEF",
+        registrationOpen: false,
       },
     ];
   }

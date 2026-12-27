@@ -45,8 +45,8 @@ export default function BuildBeyondPage() {
               <p className="build-beyond-description">AI tools are welcome, but they&apos;re not required. Your creativity, technical execution, and the usefulness of your project matter most.</p>
               <p className="build-beyond-description">Think beyond the ordinary. Build beyond expectations.</p>
               <div className="event-hero-actions">
-                <a className="event-primary-button" href="#register">Registration information <span>↘</span></a>
-                <a className="event-text-link" href="#guidelines">Read the guidelines <span>↓</span></a>
+                <Link className="event-primary-button" href="/hackathons/build-beyond/register">Registration details <span>↗</span></Link>
+                <Link className="event-text-link" href="/hackathons/build-beyond/guidelines">Read the guidelines <span>↗</span></Link>
               </div>
             </div>
             <aside className="event-prize-panel build-beyond-prize-panel" aria-label="BUILD BEYOND thirty dollar subscription-value prize pool">
@@ -112,13 +112,14 @@ export default function BuildBeyondPage() {
             <p className="event-section-kicker">05 / JOIN THE BUILD</p>
             <h2>Have an idea?<br /><em>Bring it.</em></h2>
             <p>Register your interest in BUILD BEYOND. Individual and team participation are both supported. No student account or password is required.</p>
-            <p className="build-beyond-registration-note">Registration is not open yet. The form is prepared, and submissions will be enabled when the competition officially opens. No opening date or deadline has been announced here.</p>
+            <p className="build-beyond-registration-note">Registration is not open yet. No opening date or deadline has been announced. Visit the registration page for the form and current status.</p>
+            <Link className="event-text-link" href="/hackathons/build-beyond/register">Open the registration page ↗</Link>
             <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>beholdmusab@gmail.com</b><a href="mailto:beholdmusab@gmail.com">Send a question ↗</a></aside>
           </div>
           <BuildBeyondRegistrationForm />
         </section>
 
-        <div className="event-back-row"><Link href="/#hackathons">← Back to hackathons</Link><span>ST. JOHN&apos;S HACKATHON CLUB / BUILD BEYOND.</span></div>
+        <div className="event-back-row"><Link href="/hackathons/build-beyond/guidelines">Guidelines ↗</Link><Link href="/hackathons/build-beyond/register">Registration ↗</Link><Link href="/#hackathons">← Back to hackathons</Link><span>ST. JOHN&apos;S HACKATHON CLUB / BUILD BEYOND.</span></div>
       </div>
     </main>
   );

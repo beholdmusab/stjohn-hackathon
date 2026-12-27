@@ -1,10 +1,10 @@
-import BuildBeyondPage from "@/components/BuildBeyondPage";
+import BuildBeyondRegistrationPage from "@/components/BuildBeyondRegistrationPage";
 
 export const metadata = {
   title: "Register for BUILD BEYOND | St. John's Hackathon Club",
-  description: "BUILD BEYOND registration information and form.",
+  description: "BUILD BEYOND registration form, prize details, and participation information.",
 };
 
 export default function RegisterBuildBeyondPage() {
-  return <BuildBeyondPage />;
+  return <BuildBeyondRegistrationPage />;
 }

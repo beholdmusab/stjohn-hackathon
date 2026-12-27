@@ -42,6 +42,7 @@ export default function AdminPortal() {
   const [projectMessage, setProjectMessage] = useState(null);
   const [loading, setLoading] = useState(false);
   const [busyProjectId, setBusyProjectId] = useState("");
+  const [busyBuildBeyondId, setBusyBuildBeyondId] = useState("");
 
   const db = getSupabaseAdmin();
 
@@ -202,6 +203,19 @@ export default function AdminPortal() {
     }
     setBuildBeyondRegistrations((rows) => rows.map((row) => row.id === id ? { ...row, status } : row));
     setProjectMessage({ kind: "success", text: "BUILD BEYOND registration status updated." });
+  };
+
+  const deleteBuildBeyondRegistration = async (row) => {
+    if (!window.confirm(`Delete the BUILD BEYOND registration from ${row.full_name}? This cannot be undone.`)) return;
+    setBusyBuildBeyondId(row.id);
+    const { error } = await db.from("hackathon_registrations").delete().eq("id", row.id).eq("hackathon_slug", "build-beyond");
+    setBusyBuildBeyondId("");
+    if (error) {
+      setProjectMessage({ kind: "error", text: "Could not delete that BUILD BEYOND registration. Check organizer permissions and try again." });
+      return;
+    }
+    setBuildBeyondRegistrations((rows) => rows.filter((entry) => entry.id !== row.id));
+    setProjectMessage({ kind: "success", text: "BUILD BEYOND registration deleted." });
   };
 
   const updateRegistrationStatus = async (id, status) => {
@@ -547,6 +561,7 @@ export default function AdminPortal() {
                       {row.status !== "reviewing" && row.status !== "approved" && <button className="admin-action" type="button" onClick={() => updateBuildBeyondStatus(row.id, "reviewing")}>Mark reviewing</button>}
                       {row.status !== "approved" && <button className="admin-action admin-project-approve" type="button" onClick={() => updateBuildBeyondStatus(row.id, "approved")}>Approve</button>}
                       {row.status !== "rejected" && <button className="admin-action admin-project-reject" type="button" onClick={() => updateBuildBeyondStatus(row.id, "rejected")}>Reject</button>}
+                      <button className="admin-action admin-project-delete" type="button" disabled={busyBuildBeyondId === row.id} onClick={() => deleteBuildBeyondRegistration(row)}>{busyBuildBeyondId === row.id ? "Deleting…" : "Delete"}</button>
                     </div>
                   </article>
                 ))}

@@ -30,13 +30,10 @@ export default function MakeAnythingUsefulPage() {
                 <a className="event-text-link" href="#guidelines">Read the guidelines <span>↓</span></a>
               </div>
             </div>
-            <aside className="event-prize-panel" aria-label="Thirty dollars worth of prizes">
-              <p>THE PRIZE POOL</p>
-              <div className="event-prize-total">$30<span> worth of AI-tool prizes</span></div>
-              <div className="event-prize-line"><b>$20</b><span>Overall winner</span></div>
-              <div className="event-prize-line"><b>$5</b><span>Best UI</span></div>
-              <div className="event-prize-line"><b>$5</b><span>Best UX</span></div>
-              <small>Prize values are for AI tools / subscriptions, not cash.</small>
+            <aside className="event-prize-panel" aria-label="Historical event information">
+              <p>EVENT ARCHIVE</p>
+              <div className="event-prize-total">PAST<span>Previous hackathon</span></div>
+              <small>This historical event is separate from BUILD BEYOND. No BUILD BEYOND prize pool applies to it.</small>
             </aside>
           </div>
           <div className="event-facts">
