@@ -12,12 +12,12 @@ export async function loadItems(source, kind) {
     if (kind === "project") {
       const [legacyResult, studentResult] = await Promise.all([
         db.from("projects")
-          .select("id,title,description,preview_url,technologies,created_at")
+          .select("id,title,description,preview_url,github_url,technologies,created_at")
           .eq("status", "published")
           .eq("visibility", "public")
           .order("created_at", { ascending: false }),
         db.from("student_projects")
-          .select("id,project_name,student_name,description,cover_image_url,live_url,technologies,approved_at")
+          .select("id,project_name,student_name,description,cover_image_url,live_url,github_url,technologies,approved_at")
           .eq("status", "approved")
           .order("approved_at", { ascending: false }),
       ]);
@@ -29,6 +29,7 @@ export async function loadItems(source, kind) {
             description: record.description,
             category: "STUDENT PROJECT",
             href: record.live_url,
+            githubUrl: record.github_url || undefined,
             external: true,
             image: record.cover_image_url,
             imageAlt: record.project_name + " project cover",
@@ -45,6 +46,7 @@ export async function loadItems(source, kind) {
             description: record.description,
             category: "MEMBER PROJECT",
             href: "/item?kind=project&id=" + encodeURIComponent(record.id),
+            githubUrl: record.github_url || undefined,
             image: record.preview_url || undefined,
             imageAlt: record.title ? record.title + " project preview" : "Project preview",
             imageLabel: "PROJECT PREVIEW",
