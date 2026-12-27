@@ -23,6 +23,13 @@ export default function CursorTech() {
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let frame = 0;
     let lastPointer = null;
+    const GRID_SIZE = 44;
+    const cellColors = [
+      [243, 111, 67],  // site orange
+      [73, 103, 90],   // site green
+      [211, 156, 111], // muted warm accent
+      [126, 151, 133], // soft sage
+    ];
 
     const resize = () => {
       width = window.innerWidth;
@@ -70,6 +77,17 @@ export default function CursorTech() {
       ctx.clearRect(0, 0, width, height);
       const now = performance.now();
       while (points.length && now - points[0].time > LIFE) points.shift();
+
+      // Tint only the grid cell currently under the pointer. The coordinates
+      // use the same 44px spacing as the page background grid.
+      if (lastPointer) {
+        const cellX = Math.floor(lastPointer.x / GRID_SIZE);
+        const cellY = Math.floor(lastPointer.y / GRID_SIZE);
+        const color = cellColors[Math.abs((cellX * 7 + cellY * 13) % cellColors.length)];
+        ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, 0.13)`;
+        ctx.fillRect(cellX * GRID_SIZE + 1, cellY * GRID_SIZE + 1, GRID_SIZE - 1, GRID_SIZE - 1);
+      }
+
       if (points.length < 2) return;
 
       // Each segment is aged by its own timestamp: the tail disappears first,
@@ -98,7 +116,10 @@ export default function CursorTech() {
       if (points.length) frame = window.requestAnimationFrame(draw);
     };
 
-    const leave = () => { lastPointer = null; };
+    const leave = () => {
+      lastPointer = null;
+      if (!frame) frame = window.requestAnimationFrame(draw);
+    };
     resize();
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", move, { passive: true });
