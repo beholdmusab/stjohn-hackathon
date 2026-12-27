@@ -32,6 +32,7 @@ export default function AdminPortal() {
   const [applications, setApplications] = useState([]);
   const [buildBeyondRegistrations, setBuildBeyondRegistrations] = useState([]);
   const [buildBeyondSearch, setBuildBeyondSearch] = useState("");
+  const [buildBeyondFilter, setBuildBeyondFilter] = useState("all");
   const [projects, setProjects] = useState([]);
   const [search, setSearch] = useState("");
   const [applicationSearch, setApplicationSearch] = useState("");
@@ -334,6 +335,8 @@ export default function AdminPortal() {
   });
 
   const filteredBuildBeyondRegistrations = buildBeyondRegistrations.filter((row) => {
+    const matchesStatus = buildBeyondFilter === "all" || row.status === buildBeyondFilter;
+    if (!matchesStatus) return false;
     const query = buildBeyondSearch.trim().toLowerCase();
     if (!query) return true;
     return [row.full_name, row.grade_class, row.contact_email, row.participation_type, row.team_name, row.project_idea, row.project_category, row.team_leader_contact]
@@ -535,7 +538,15 @@ export default function AdminPortal() {
                 <div><p className="section-kicker">EVENT INTAKE / BUILD BEYOND</p><h2>BUILD BEYOND registrations.</h2><p>Review individual and team registrations for the new flagship hardware and software hackathon.</p></div>
                 <div className="admin-count">{loading ? "Loading…" : filteredBuildBeyondRegistrations.length + " registration" + (filteredBuildBeyondRegistrations.length === 1 ? "" : "s")}</div>
               </div>
-              <div className="admin-toolbar"><input className="admin-search" type="search" placeholder="Search name, team, email, or idea…" aria-label="Search BUILD BEYOND registrations" value={buildBeyondSearch} onChange={(event) => setBuildBeyondSearch(event.target.value)} /></div>
+              <div className="admin-project-filters admin-build-beyond-filters" aria-label="Filter BUILD BEYOND registrations">
+                {["all", "new", "reviewing", "approved", "rejected"].map((status) => (
+                  <button type="button" key={status} className={buildBeyondFilter === status ? "is-active" : ""} aria-pressed={buildBeyondFilter === status} onClick={() => setBuildBeyondFilter(status)}>
+                    {status === "all" ? "All" : status.charAt(0).toUpperCase() + status.slice(1)}
+                    {status !== "all" && <b>{buildBeyondRegistrations.filter((row) => row.status === status).length}</b>}
+                  </button>
+                ))}
+                <input className="admin-search" type="search" placeholder="Search name, team, email, or idea…" aria-label="Search BUILD BEYOND registrations" value={buildBeyondSearch} onChange={(event) => setBuildBeyondSearch(event.target.value)} />
+              </div>
               {projectMessage && <p className={"admin-project-message " + projectMessage.kind} role="status">{projectMessage.text}</p>}
               <div className="admin-application-grid">
                 {filteredBuildBeyondRegistrations.length === 0 ? <p className="admin-empty">{loading ? "Loading BUILD BEYOND registrations…" : "No BUILD BEYOND registrations found."}</p> : filteredBuildBeyondRegistrations.map((row) => (
