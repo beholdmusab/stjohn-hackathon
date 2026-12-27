@@ -33,6 +33,8 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
   const animationFrame = useRef(null);
   const lastFrame = useRef(0);
   const [controls, setControls] = useState({ hidden: true, prev: false, next: false });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const isHackathonCarousel = name === "hackathons";
   const showProjectPlaceholders = name === "projects" && !loading && items.length === 0;
 
   const updateControls = useCallback(() => {
@@ -40,8 +42,12 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     if (!viewport) return;
     const hasCards = items.length > 0 || showProjectPlaceholders;
     const canScroll = hasCards && viewport.scrollWidth > viewport.clientWidth + 2;
-    setControls({ hidden: !canScroll, prev: false, next: false });
-  }, [items.length, showProjectPlaceholders]);
+    setControls({
+      hidden: isHackathonCarousel ? items.length < 2 : !canScroll,
+      prev: isHackathonCarousel ? activeIndex <= 0 : false,
+      next: isHackathonCarousel ? activeIndex >= items.length - 1 : false,
+    });
+  }, [items.length, showProjectPlaceholders, isHackathonCarousel, activeIndex]);
 
   useEffect(() => {
     updateControls();
@@ -57,7 +63,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     const track = viewport?.querySelector("[data-track]");
     // A single real project should appear once and remain still. Cloning it
     // creates the duplicate card users see when the showcase has one item.
-    if (!viewport || !track || loading || (!items.length && !showProjectPlaceholders) || (name === "projects" && items.length < 2)) return;
+    if (!viewport || !track || loading || isHackathonCarousel || (!items.length && !showProjectPlaceholders) || (name === "projects" && items.length < 2)) return;
 
     let frame;
     let previous = 0;
@@ -97,13 +103,39 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
       window.removeEventListener("focus", resumeAfterTabSwitch);
       observer.disconnect();
     };
-  }, [items, loading, showProjectPlaceholders]);
+  }, [items, loading, showProjectPlaceholders, isHackathonCarousel]);
+
+  const goToSlide = (index) => {
+    const viewport = viewportRef.current;
+    if (!viewport || !items.length) return;
+    const nextIndex = Math.max(0, Math.min(items.length - 1, index));
+    viewport.scrollTo({ left: nextIndex * viewport.clientWidth, behavior: "smooth" });
+    setActiveIndex(nextIndex);
+  };
 
   const scroll = (direction) => {
     const viewport = viewportRef.current;
     if (!viewport) return;
+    if (isHackathonCarousel) {
+      goToSlide(activeIndex + direction);
+      return;
+    }
     viewport.scrollBy({ left: direction * viewport.clientWidth * 0.8, behavior: "smooth" });
   };
+
+  const handleHackathonScroll = () => {
+    const viewport = viewportRef.current;
+    if (!viewport || !isHackathonCarousel) return;
+    const nextIndex = Math.max(0, Math.min(items.length - 1, Math.round(viewport.scrollLeft / Math.max(1, viewport.clientWidth))));
+    setActiveIndex((current) => current === nextIndex ? current : nextIndex);
+    updateControls();
+  };
+
+  useEffect(() => {
+    if (!isHackathonCarousel) return;
+    setActiveIndex(0);
+    if (viewportRef.current) viewportRef.current.scrollLeft = 0;
+  }, [isHackathonCarousel, items.length]);
 
   const onPointerDown = (event) => {
     const viewport = viewportRef.current;
@@ -142,16 +174,16 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
       <div className="carousel-heading">
         <span>{name === "hackathons" ? "CHALLENGE BOARD" : "MEMBER WORK"}</span>
         <span className="carousel-hint">
-          {name === "hackathons" ? "AUTO-SCROLLING" : "A GALLERY IN THE MAKING"} <b>{name === "hackathons" ? "→" : "↗"}</b>
+          {name === "hackathons" ? "SWIPE OR USE ARROWS" : "A GALLERY IN THE MAKING"} <b>{name === "hackathons" ? "→" : "↗"}</b>
         </span>
       </div>
       <div className="carousel-controls" aria-label={`${name} cards`} hidden={controls.hidden}>
-        <button type="button" data-direction="previous" aria-label={`Scroll ${name} left`} disabled={controls.prev} onClick={() => scroll(-1)}>←</button>
-        <button type="button" data-direction="next" aria-label={`Scroll ${name} right`} disabled={controls.next} onClick={() => scroll(1)}>→</button>
+        <button type="button" data-direction="previous" aria-label={`Scroll ${name} left`} disabled={isHackathonCarousel ? activeIndex === 0 : controls.prev} onClick={() => scroll(-1)}>←</button>
+        <button type="button" data-direction="next" aria-label={`Scroll ${name} right`} disabled={isHackathonCarousel ? activeIndex >= items.length - 1 : controls.next} onClick={() => scroll(1)}>→</button>
       </div>
       {/* Only this viewport's card track is animated. Heading and following section content remain in normal document flow. */}
       <div
-        className="carousel-viewport"
+        className={`carousel-viewport${isHackathonCarousel ? " hackathon-carousel-viewport" : ""}`}
         ref={viewportRef}
         data-viewport
         tabIndex={0}
@@ -159,8 +191,17 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         aria-busy={loading}
         onFocus={() => { paused.current = true; }}
         onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) paused.current = false; }}
-        onScroll={updateControls}
+        onScroll={isHackathonCarousel ? handleHackathonScroll : updateControls}
       >
+        {isHackathonCarousel ? (
+          <div className="carousel-track hackathon-slides-track" data-track={name} aria-live="polite">
+            {items.map((item, index) => (
+              <div className="hackathon-slide" key={item.id || item.href || index} aria-hidden={activeIndex !== index}>
+                {renderCard(item)}
+              </div>
+            ))}
+          </div>
+        ) : (
         <div className="carousel-track" data-track={name} aria-live="off">
           <div className="carousel-loop-group" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }}>
             {(loading || showProjectPlaceholders) && Array.from({ length: 5 }, (_, index) => <Skeleton key={`first-${index}`} kind={kind} variant={index} />)}
@@ -174,28 +215,53 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
             </div>
           )}
         </div>
+        )}
       </div>
+      {isHackathonCarousel && items.length > 1 && (
+        <nav className="hackathon-pagination" aria-label="Choose a hackathon slide">
+          {items.map((item, index) => (
+            <button
+              key={item.id || item.href || index}
+              type="button"
+              className={activeIndex === index ? "is-active" : ""}
+              aria-label={`Show ${item.title}`}
+              aria-current={activeIndex === index ? "true" : undefined}
+              onClick={() => goToSlide(index)}
+            />
+          ))}
+        </nav>
+      )}
     </div>
   );
 }
 
 export function HackathonCard({ item }) {
+  const prizes = item.prizes || [];
   return (
-    <Link className="hackathon-feature-card" href="/hackathons/make-anything-useful" aria-label="Open Make Anything Useful with AI hackathon guidelines and details" draggable={false}>
+    <article className={`hackathon-feature-card${item.featured ? " is-featured" : ""}`}>
       <div className="hackathon-feature-main">
         <p className="hackathon-feature-kicker"><span /> {item.category || "STJHC HACKATHON"}</p>
-        <h3>{item.title}</h3>
+        {item.featured && <span className="hackathon-feature-badge">FEATURED</span>}
+        <Link className="hackathon-feature-title-link" href={item.href} draggable={false}>
+          <h3>{item.title}</h3>
+        </Link>
+        {item.tagline && <p className="hackathon-feature-tagline">{item.tagline}</p>}
         <p className="hackathon-feature-description">{item.description}</p>
         <p className="hackathon-feature-meta">{item.meta}</p>
       </div>
-      <div className="hackathon-feature-side">
-        <span className="hackathon-feature-prize-label">PRIZES</span>
-        <strong>$30</strong>
-        <span className="hackathon-feature-prize-detail">WORTH OF AI-TOOL PRIZES</span>
-        <span className="hackathon-feature-open">READ THE BRIEF <b>↗</b></span>
-      </div>
-      <span className="hackathon-feature-index" aria-hidden="true">01 / OPEN CHALLENGE</span>
-    </Link>
+      <aside className="hackathon-feature-side">
+        <span className="hackathon-feature-prize-label">TOTAL PRIZE POOL</span>
+        <strong>{item.prizeTotal || "$30"}</strong>
+        <div className="hackathon-feature-prize-tiers">
+          {prizes.map(([amount, label]) => <div key={label}><b>{amount}</b><span>{label}</span></div>)}
+        </div>
+        <span className="hackathon-feature-prize-detail">{item.prizeDetail}</span>
+        <Link className="hackathon-feature-open" href={item.registerHref || item.href}>
+          {item.actionLabel || "READ THE BRIEF"} <b>↗</b>
+        </Link>
+      </aside>
+      <span className="hackathon-feature-index" aria-hidden="true">{item.featured ? "01 / FEATURED HACKATHON" : "02 / PREVIOUS HACKATHON"}</span>
+    </article>
   );
 }
 

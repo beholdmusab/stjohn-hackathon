@@ -44,8 +44,7 @@ export default function HackathonsContent() {
               <em>Many ways in.</em>
             </h2>
             <p>
-              A student-led challenge is now open: make something genuinely
-              useful with AI. Open the event card for the full brief and details.
+              BUILD BEYOND is our featured open-ended hardware and software challenge. Explore the brief, prizes, guidelines, and registration information.
             </p>
           </Reveal>
 
@@ -103,8 +102,8 @@ export default function HackathonsContent() {
               <p className="section-kicker">READY TO TAKE PART?</p>
               <h3>Bring a question. We’ll bring the space.</h3>
             </div>
-            <Link className="button button-orange" href="/register">
-              Register your interest <span>↗</span>
+            <Link className="button button-orange" href="/hackathons/build-beyond#register">
+              Explore BUILD BEYOND <span>↗</span>
             </Link>
           </div>
         </div>

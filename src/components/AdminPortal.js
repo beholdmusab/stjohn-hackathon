@@ -30,6 +30,8 @@ export default function AdminPortal() {
   const [authReady, setAuthReady] = useState(false);
   const [registrations, setRegistrations] = useState([]);
   const [applications, setApplications] = useState([]);
+  const [buildBeyondRegistrations, setBuildBeyondRegistrations] = useState([]);
+  const [buildBeyondSearch, setBuildBeyondSearch] = useState("");
   const [projects, setProjects] = useState([]);
   const [search, setSearch] = useState("");
   const [applicationSearch, setApplicationSearch] = useState("");
@@ -111,7 +113,7 @@ export default function AdminPortal() {
   const loadAdminData = async () => {
     if (!db) return;
     setLoading(true);
-    const [registrationResult, applicationResult, projectResult] = await Promise.all([
+    const [registrationResult, applicationResult, projectResult, buildBeyondResult] = await Promise.all([
       db.from("member_registrations")
         .select("id,full_name,email,grade,interests,created_at,status")
         .order("created_at", { ascending: false }),
@@ -120,6 +122,10 @@ export default function AdminPortal() {
         .order("created_at", { ascending: false }),
       db.from("student_projects")
         .select("*")
+        .order("created_at", { ascending: false }),
+      db.from("hackathon_registrations")
+        .select("*")
+        .eq("hackathon_slug", "build-beyond")
         .order("created_at", { ascending: false }),
     ]);
     if (!registrationResult.error) setRegistrations(registrationResult.data || []);
@@ -132,6 +138,11 @@ export default function AdminPortal() {
       setProjectMessage({ kind: "error", text: "Could not load project submissions. Check the organizer permissions and try refreshing." });
     } else {
       setProjects(projectResult.data || []);
+    }
+    if (buildBeyondResult.error) {
+      setProjectMessage({ kind: "error", text: "Could not load BUILD BEYOND registrations. Check organizer permissions and try refreshing." });
+    } else {
+      setBuildBeyondRegistrations(buildBeyondResult.data || []);
     }
     setLoading(false);
   };
@@ -169,6 +180,7 @@ export default function AdminPortal() {
     setUser(null);
     setRegistrations([]);
     setApplications([]);
+    setBuildBeyondRegistrations([]);
     setProjects([]);
   };
 
@@ -180,6 +192,16 @@ export default function AdminPortal() {
     }
     setApplications((rows) => rows.map((row) => row.id === id ? { ...row, status } : row));
     setProjectMessage({ kind: "success", text: "Hackathon application status updated." });
+  };
+
+  const updateBuildBeyondStatus = async (id, status) => {
+    const { error } = await db.from("hackathon_registrations").update({ status }).eq("id", id).eq("hackathon_slug", "build-beyond");
+    if (error) {
+      setProjectMessage({ kind: "error", text: "Could not update that BUILD BEYOND registration." });
+      return;
+    }
+    setBuildBeyondRegistrations((rows) => rows.map((row) => row.id === id ? { ...row, status } : row));
+    setProjectMessage({ kind: "success", text: "BUILD BEYOND registration status updated." });
   };
 
   const updateRegistrationStatus = async (id, status) => {
@@ -297,6 +319,13 @@ export default function AdminPortal() {
       .some((value) => String(value || "").toLowerCase().includes(query));
   });
 
+  const filteredBuildBeyondRegistrations = buildBeyondRegistrations.filter((row) => {
+    const query = buildBeyondSearch.trim().toLowerCase();
+    if (!query) return true;
+    return [row.full_name, row.grade_class, row.contact_email, row.participation_type, row.team_name, row.project_idea, row.project_category, row.team_leader_contact]
+      .some((value) => String(value || "").toLowerCase().includes(query));
+  });
+
   const filteredProjects = projects.filter((project) => {
     const matchesStatus = projectFilter === "all" || project.status === projectFilter;
     const query = projectSearch.trim().toLowerCase();
@@ -357,7 +386,8 @@ export default function AdminPortal() {
           <div className="admin-overview-stats" aria-label="Dashboard overview">
             <article className="admin-stat-card"><span>PROJECTS IN REVIEW</span><strong>{projectCounts.pending}</strong><small>Waiting for a decision</small></article>
             <article className="admin-stat-card"><span>PUBLIC SHOWCASE</span><strong>{projectCounts.approved}</strong><small>Approved student projects</small></article>
-            <article className="admin-stat-card"><span>HACKATHON APPLICATIONS</span><strong>{applications.length}</strong><small>Event entries received</small></article>
+            <article className="admin-stat-card"><span>PREVIOUS HACKATHON</span><strong>{applications.length}</strong><small>Make Anything Useful with AI entries</small></article>
+            <article className="admin-stat-card"><span>BUILD BEYOND ENTRIES</span><strong>{buildBeyondRegistrations.length}</strong><small>New flagship registrations</small></article>
             <article className="admin-stat-card"><span>CLUB REGISTRATIONS</span><strong>{registrations.length}</strong><small>Student registrations received</small></article>
           </div>
 
@@ -367,6 +397,9 @@ export default function AdminPortal() {
             </button>
             <button type="button" role="tab" aria-selected={activeTab === "hackathon"} className={activeTab === "hackathon" ? "is-active" : ""} onClick={() => setActiveTab("hackathon")}>
               Hackathon applications <b>{applications.filter((row) => row.status === "new").length}</b>
+            </button>
+            <button type="button" role="tab" aria-selected={activeTab === "build-beyond"} className={activeTab === "build-beyond" ? "is-active" : ""} onClick={() => setActiveTab("build-beyond")}>
+              BUILD BEYOND <b>{buildBeyondRegistrations.filter((row) => row.status === "new").length}</b>
             </button>
             <button type="button" role="tab" aria-selected={activeTab === "registrations"} className={activeTab === "registrations" ? "is-active" : ""} onClick={() => setActiveTab("registrations")}>
               Club registrations
@@ -481,6 +514,44 @@ export default function AdminPortal() {
                 ))}
               </div>
               <p className="admin-note">Application details are visible only to authorized organizers. Status changes are saved immediately.</p>
+            </section>
+                    ) : activeTab === "build-beyond" ? (
+            <section className="admin-panel admin-applications-panel" role="tabpanel">
+              <div className="admin-applications-heading">
+                <div><p className="section-kicker">EVENT INTAKE / BUILD BEYOND</p><h2>BUILD BEYOND registrations.</h2><p>Review individual and team registrations for the new flagship hardware and software hackathon.</p></div>
+                <div className="admin-count">{loading ? "Loading…" : filteredBuildBeyondRegistrations.length + " registration" + (filteredBuildBeyondRegistrations.length === 1 ? "" : "s")}</div>
+              </div>
+              <div className="admin-toolbar"><input className="admin-search" type="search" placeholder="Search name, team, email, or idea…" aria-label="Search BUILD BEYOND registrations" value={buildBeyondSearch} onChange={(event) => setBuildBeyondSearch(event.target.value)} /></div>
+              {projectMessage && <p className={"admin-project-message " + projectMessage.kind} role="status">{projectMessage.text}</p>}
+              <div className="admin-application-grid">
+                {filteredBuildBeyondRegistrations.length === 0 ? <p className="admin-empty">{loading ? "Loading BUILD BEYOND registrations…" : "No BUILD BEYOND registrations found."}</p> : filteredBuildBeyondRegistrations.map((row) => (
+                  <article className="admin-application-card admin-build-beyond-card" key={row.id}>
+                    <div className="admin-application-card-top"><span className={"admin-application-status status-" + (row.status || "new")}>{row.status || "new"}</span><time>{formatDate(row.created_at)}</time></div>
+                    <div className="admin-hackathon-kind">{row.participation_type === "team" ? "TEAM ENTRY" : "INDIVIDUAL ENTRY"} · {row.project_category}</div>
+                    <h3>{row.full_name}</h3>
+                    <a className="admin-application-email" href={"mailto:" + row.contact_email}>{row.contact_email}</a>
+                    <div className="admin-application-details admin-hackathon-details">
+                      <div><span>GRADE / CLASS</span><strong>{row.grade_class}</strong></div>
+                      <div><span>CATEGORY</span><strong>{row.project_category}</strong></div>
+                      {row.participation_type === "team" && <>
+                        <div><span>TEAM NAME</span><strong>{row.team_name}</strong></div>
+                        <div><span>TEAM LEADER CONTACT</span><strong>{row.team_leader_contact}</strong></div>
+                        <div className="admin-hackathon-wide"><span>TEAM MEMBERS</span><strong>{(row.team_members || []).map((member) => `${member.name} · ${member.grade}`).join("; ")}</strong></div>
+                      </>}
+                    </div>
+                    <div className="admin-hackathon-idea"><span>PROJECT IDEA / PROBLEM</span><p>{row.project_idea}</p></div>
+                    {row.previous_experience && <p className="admin-hackathon-tools"><b>EXPERIENCE</b> {row.previous_experience}</p>}
+                    {row.planned_tools && <p className="admin-hackathon-tools"><b>TOOLS</b> {row.planned_tools}</p>}
+                    {row.additional_comments && <p className="admin-hackathon-tools"><b>COMMENTS</b> {row.additional_comments}</p>}
+                    <div className="admin-project-actions admin-build-beyond-actions">
+                      {row.status !== "reviewing" && row.status !== "approved" && <button className="admin-action" type="button" onClick={() => updateBuildBeyondStatus(row.id, "reviewing")}>Mark reviewing</button>}
+                      {row.status !== "approved" && <button className="admin-action admin-project-approve" type="button" onClick={() => updateBuildBeyondStatus(row.id, "approved")}>Approve</button>}
+                      {row.status !== "rejected" && <button className="admin-action admin-project-reject" type="button" onClick={() => updateBuildBeyondStatus(row.id, "rejected")}>Reject</button>}
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <p className="admin-note">BUILD BEYOND entries are stored separately from the previous AI hackathon and permanent student project submissions. Only authorized organizers can review or change status.</p>
             </section>
           ) : (
             <section className="admin-panel admin-applications-panel" role="tabpanel">

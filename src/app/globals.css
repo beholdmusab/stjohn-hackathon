@@ -5550,3 +5550,76 @@ body { background-attachment: fixed, fixed, fixed !important; }
 /* Keep the private portal stable while Supabase restores an existing session. */
 .admin-auth-restoring { display: flex; min-height: 300px; align-items: center; justify-content: center; gap: 12px; color: #aab7ac; font: 11px var(--mono); }
 .admin-auth-restoring .admin-login-dot { flex: 0 0 auto; }
+
+
+/* BUILD BEYOND flagship hackathon cards and fixed pagination. */
+.hackathon-slides-track { gap: 0; }
+.hackathon-slide { flex: 0 0 100%; min-width: 100%; scroll-snap-align: start; }
+.hackathon-carousel-viewport { scrollbar-width: none !important; scrollbar-gutter: auto; }
+.hackathon-carousel-viewport::-webkit-scrollbar { display: none; }
+.hackathon-pagination { display:flex; align-items:center; justify-content:center; gap:9px; min-height:28px; margin:12px auto 0; }
+.hackathon-pagination button { width:7px; height:7px; padding:0; border:1px solid #7c8178; border-radius:50%; background:#424a42; cursor:pointer; transition:width .2s ease, background .2s ease, border-color .2s ease; }
+.hackathon-pagination button.is-active { width:22px; border-color:#ff8057; border-radius:8px; background:#ff8057; }
+.hackathon-pagination button:focus-visible { outline:2px solid #ff9876; outline-offset:4px; }
+.hackathon-feature-card { height:300px; min-height:300px; }
+.hackathon-feature-main { min-width:0; }
+.hackathon-feature-title-link { color:inherit; text-decoration:none; }
+.hackathon-feature-title-link:hover { color:#d95e3d; }
+.hackathon-feature-badge { display:inline-flex; margin:0 0 8px; padding:5px 8px; color:#9b452e; border:1px solid rgba(243,111,67,.45); background:rgba(243,111,67,.1); font:8px var(--mono); letter-spacing:.12em; }
+.hackathon-feature-tagline { margin:8px 0 0; color:#a24e35; font:600 13px var(--display); }
+.hackathon-feature-prize-tiers { width:100%; margin-top:8px; }
+.hackathon-feature-prize-tiers > div { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 0; border-top:1px solid #d5d1c5; }
+.hackathon-feature-prize-tiers b { color:#f36f43; font:600 15px var(--display); }
+.hackathon-feature-prize-tiers span { color:#55534d; font-size:9px; }
+.hackathon-feature-side .hackathon-feature-prize-detail { margin-top:7px; }
+.hackathon-feature-open { text-decoration:none; }
+.hackathon-feature-open:hover { color:#d95e3d; }
+.hackathon-feature-card.is-featured { border-color:#ff8057; box-shadow:inset 3px 0 0 #ff8057; }
+.hackathons-carousel .carousel-controls { top:-8px; }
+@media (max-width:700px) {
+  .hackathon-feature-card { height:390px; min-height:390px; }
+  .hackathon-feature-side { grid-template-columns:1fr; gap:0; align-items:stretch; padding:15px 24px 25px; }
+  .hackathon-feature-side strong { grid-row:auto; margin:5px 0 0; font-size:42px; }
+  .hackathon-feature-prize-tiers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .hackathon-feature-prize-tiers > div { align-items:flex-start; flex-direction:column; gap:2px; }
+  .hackathon-feature-prize-detail { margin:6px 0 0; }
+  .hackathon-feature-open { margin-top:10px; }
+  .hackathon-feature-index { font-size:7px; }
+}
+
+/* BUILD BEYOND event brief additions. */
+.build-beyond-page .event-hero h1 { max-width:760px; }
+.build-beyond-page .build-beyond-tagline { margin:0 0 14px; color:#ff9876; font:600 clamp(17px,2vw,22px) var(--font-space-grotesk,sans-serif); }
+.build-beyond-page .build-beyond-description { max-width:650px; color:#c0c9c0; font-size:14px; line-height:1.85; }
+.build-beyond-prize-panel .event-prize-line { align-items:flex-start; }
+.build-beyond-prize-panel .event-prize-line b { min-width:48px; }
+.build-beyond-prize-panel .event-prize-line span { text-align:right; }
+.build-beyond-prize-panel .event-prize-total span { max-width:180px; }
+.build-beyond-category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:24px; }
+.build-beyond-category-grid article { min-height:92px; padding:17px; border:1px solid #35483a; background:#142018; }
+.build-beyond-category-grid span { display:block; color:#ff9876; font:9px var(--font-ibm-plex-mono,monospace); letter-spacing:.1em; }
+.build-beyond-category-grid b { display:block; margin-top:9px; color:#f4f5ef; font:600 15px var(--font-space-grotesk,sans-serif); }
+.build-beyond-rules { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; margin-top:24px; border-top:1px solid #354238; }
+.build-beyond-rule { display:grid; grid-template-columns:32px 1fr; gap:12px; padding:15px 0; border-bottom:1px solid #354238; }
+.build-beyond-rule > span { color:#ff9876; font:10px var(--font-ibm-plex-mono,monospace); }
+.build-beyond-rule p { margin:0; color:#c5cec5; font-size:11px; line-height:1.7; }
+.build-beyond-scoring { margin-top:24px; border-top:1px solid #354238; }
+.build-beyond-score-row { display:grid; grid-template-columns:minmax(0,1fr) 58px; gap:15px; align-items:center; padding:15px 0; border-bottom:1px solid #354238; }
+.build-beyond-score-row span { color:#e6ece5; font-size:12px; }
+.build-beyond-score-row b { color:#ff9876; text-align:right; font:600 18px var(--font-space-grotesk,sans-serif); }
+.build-beyond-score-total { display:flex; justify-content:space-between; padding-top:17px; color:#f4f5ef; font-weight:700; }
+.build-beyond-registration-note { margin:14px 0 0; padding:12px 14px; border:1px solid rgba(255,128,87,.35); color:#ffc0a9; background:rgba(255,128,87,.08); font-size:11px; line-height:1.6; }
+.build-beyond-form .event-form-locked { width:100%; }
+.build-beyond-team-fields { margin-top:0; }
+.build-beyond-team-member-list { display:grid; gap:10px; }
+.build-beyond-team-member-list label { display:grid; grid-template-columns:1fr 110px; gap:10px; align-items:end; }
+.build-beyond-form .event-form-message { padding:11px 13px; border:1px solid #405044; font-size:11px; line-height:1.6; }
+.build-beyond-form .event-form-message[data-kind="success"] { color:#b6dfbd; border-color:#3d6849; }
+.build-beyond-form .event-form-message[data-kind="error"] { color:#ffb7a4; border-color:#8c5142; }
+@media (max-width:760px) {
+  .build-beyond-category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .build-beyond-rules { grid-template-columns:1fr; }
+  .build-beyond-team-member-list label { grid-template-columns:1fr; }
+}
+.admin-build-beyond-card .admin-hackathon-kind { color:#ff9876; }
+.admin-build-beyond-actions { flex-wrap:wrap; }

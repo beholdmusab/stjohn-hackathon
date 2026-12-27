@@ -7,6 +7,39 @@ import Reveal from "./Reveal";
 import { getSupabase } from "@/lib/supabase";
 
 export async function loadItems(source, kind) {
+  if (kind === "hackathon") {
+    return [
+      {
+        id: "build-beyond",
+        title: "BUILD BEYOND",
+        tagline: "Turn ideas into reality.",
+        description: "An open-ended hardware and software hackathon where students turn ideas into real projects. AI tools are welcome, but never required.",
+        category: "STJHC / FLAGSHIP HACKATHON",
+        href: "/hackathons/build-beyond",
+        registerHref: "/hackathons/build-beyond#register",
+        meta: "HARDWARE + SOFTWARE · OPEN-ENDED",
+        featured: true,
+        prizeTotal: "$30",
+        prizeDetail: "SUBSCRIPTION-VALUE REWARDS · NOT CASH",
+        prizes: [["$15", "1st place"], ["$10", "2nd place"], ["$5", "3rd place"]],
+        actionLabel: "REGISTER NOW",
+      },
+      {
+        id: "make-anything-useful-with-ai",
+        title: "Make Anything Useful with AI",
+        description: "A student-led challenge to turn an idea into something genuinely useful with AI.",
+        category: "STJHC / PREVIOUS HACKATHON",
+        href: "/hackathons/make-anything-useful",
+        registerHref: "/hackathons/make-anything-useful",
+        meta: "2–3 DAYS · ST. JOHN'S STUDENTS",
+        featured: false,
+        prizeTotal: "$30",
+        prizeDetail: "WORTH OF AI-TOOL PRIZES · NOT CASH",
+        prizes: [["$20", "Overall winner"], ["$5", "Best UI"], ["$5", "Best UX"]],
+        actionLabel: "READ THE BRIEF",
+      },
+    ];
+  }
   const db = getSupabase();
   if (db) {
     if (kind === "project") {
@@ -317,7 +350,13 @@ export default function HomeContent() {
             {loading ? (
               <div className="hackathon-feature-loading" aria-label="Loading current challenge" />
             ) : hackathons.length > 0 ? (
-              <HackathonCard item={hackathons[0]} />
+              <Carousel
+                name="hackathons"
+                items={hackathons}
+                loading={loading}
+                emptyState={emptyHackathons}
+                renderCard={(item) => <HackathonCard key={item.id || item.href} item={item} />}
+              />
             ) : emptyHackathons}
           </div>
 
