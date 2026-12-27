@@ -108,8 +108,8 @@ export default function CursorTech() {
       ctx.lineJoin = "round";
 
       for (let i = 0; i < count - 1; i++) {
-        const p0 = points[Math.max(0, i - 1)];
         const p1 = points[i];
+        const p0 = points[p1.breakBefore ? i : Math.max(0, i - 1)];
         const p2 = points[i + 1];
         const p3 = points[Math.min(count - 1, i + 2)];
         if (p2.breakBefore) continue;
