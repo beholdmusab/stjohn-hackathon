@@ -8,7 +8,6 @@ const categories = ["Hardware", "Software", "AI", "Electronics/IoT", "Robotics",
 
 export default function BuildBeyondRegistrationForm() {
   const [participation, setParticipation] = useState("individual");
-  const [memberCount, setMemberCount] = useState(1);
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState(null);
 
@@ -25,10 +24,10 @@ export default function BuildBeyondRegistrationForm() {
       return;
     }
     const teamMembers = participation === "team"
-      ? Array.from({ length: memberCount }, (_, index) => ({
-          name: String(values[`member_name_${index}`] || "").trim(),
-          grade: String(values[`member_grade_${index}`] || "").trim(),
-        }))
+      ? String(values.team_members || "").split(/\r?\n/).map((line) => {
+          const parts = line.split(/\s+[—–-]\s+/);
+          return { name: String(parts[0] || "").trim(), grade: String(parts.slice(1).join(" — ") || "").trim() };
+        }).filter((member) => member.name || member.grade)
       : [];
     setSending(true);
     setMessage(null);
@@ -59,7 +58,6 @@ export default function BuildBeyondRegistrationForm() {
       if (!data?.success) throw new Error(data?.error || "We could not submit your registration.");
       form.reset();
       setParticipation("individual");
-      setMemberCount(1);
       setMessage({ type: "success", text: "Your BUILD BEYOND registration has been received. Organizers will review it and contact you using the email you provided." });
     } catch (error) {
       setMessage({ type: "error", text: error.message || "Registration failed. Please try again later." });
@@ -87,15 +85,7 @@ export default function BuildBeyondRegistrationForm() {
           <div className="event-form-grid build-beyond-team-fields">
             <label className="event-form-full">Team name<input name="team_name" required minLength={2} maxLength={100} placeholder="Your team name" /></label>
             <label className="event-form-full">Team leader's contact information<input name="team_leader_contact" required maxLength={254} placeholder="Email address or phone number" /></label>
-            <div className="event-form-full">
-              <div className="event-form-divider"><span>TEAM MEMBERS / NAMES + GRADES</span></div>
-              <label>Number of team members<select value={memberCount} onChange={(event) => setMemberCount(Number(event.target.value))}>{[1,2,3,4,5,6,7,8].map((count) => <option key={count} value={count}>{count}</option>)}</select></label>
-              <div className="build-beyond-team-member-list">
-                {Array.from({ length: memberCount }, (_, index) => (
-                  <label key={index}><span>Member {index + 1}{index === 0 ? " (team leader)" : ""}<input name={`member_name_${index}`} required minLength={2} maxLength={120} placeholder="Full name" /></span><span>Grade / class<input name={`member_grade_${index}`} required maxLength={40} placeholder="Grade 10A" /></span></label>
-                ))}
-              </div>
-            </div>
+            <label className="event-form-full">Team members' names and grades<textarea name="team_members" rows={4} required maxLength={4000} placeholder="One member per line: Full name — Grade / class" /></label>
           </div>
         )}
         <div className="event-form-divider"><span>WHAT DO YOU WANT TO BUILD?</span></div>

@@ -5623,3 +5623,5 @@ body { background-attachment: fixed, fixed, fixed !important; }
 }
 .admin-build-beyond-card .admin-hackathon-kind { color:#ff9876; }
 .admin-build-beyond-actions { flex-wrap:wrap; }
+
+.hackathon-feature-wrap .carousel-shell { margin-top: 0; }

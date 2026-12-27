@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
       teamLeaderContact = clean(body.team_leader_contact, 254);
       if (teamName.length < 2) throw new Error("Enter your team name.");
       if (teamLeaderContact.length < 3) throw new Error("Enter the team leader's contact information.");
-      if (!Array.isArray(body.team_members) || body.team_members.length < 1 || body.team_members.length > 8) throw new Error("Add between 1 and 8 team member entries.");
+      if (!Array.isArray(body.team_members) || body.team_members.length < 1) throw new Error("Add the names and grades of your team members.");
       teamMembers = body.team_members.map((member: unknown) => {
         const row = member && typeof member === "object" ? member as Record<string, unknown> : {};
         const name = clean(row.name, 120);
