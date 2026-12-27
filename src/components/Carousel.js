@@ -255,7 +255,7 @@ export function HackathonCard({ item }) {
         <p className="hackathon-feature-meta">{item.meta}</p>
       </div>
       <aside className="hackathon-feature-side">
-        <span className="hackathon-feature-prize-label">{item.featured ? "BUILD BEYOND / PRIZE POOL" : "PREVIOUS HACKATHON"}</span>
+        <span className="hackathon-feature-prize-label">{item.featured ? "BUILD BEYOND PRIZE POOL" : "PREVIOUS HACKATHON"}</span>
         <strong>{item.featured ? (item.prizeTotal || "—") : "PAST"}</strong>
         <div className="hackathon-feature-prize-tiers">
           {prizes.map(([amount, label]) => <div key={label}><b>{amount}</b><span>{label}</span></div>)}
