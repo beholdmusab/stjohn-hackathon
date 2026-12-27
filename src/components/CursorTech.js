@@ -7,29 +7,44 @@ export default function CursorTech() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
+    const ctx = canvas?.getContext("2d", { alpha: true });
     if (!canvas || !ctx) return;
 
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!finePointer.matches || reducedMotion.matches) return;
 
-    const LIFE = 760;
-    const SAMPLE_DISTANCE = 9;
-    const NODE_DISTANCE = 105;
+    const GRID_SIZE = 44;
+    const HOVER_RADIUS = (3 * 96) / 2.54;
+    const TRAIL_LIFETIME = 760;
+    const NODE_SPACING = 96;
+    const MAX_POINTS = 96;
+    const SAMPLE_DISTANCE = 1.8;
+    const ACCENT = [243, 111, 67];
+    const TAIL = [91, 139, 132];
+    const GREEN = [73, 103, 90];
+    const cellColors = [
+      [243, 111, 67],
+      [73, 103, 90],
+      [211, 156, 111],
+      [126, 151, 133],
+    ];
+
     const points = [];
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let frame = 0;
+    let lastFrameTime = 0;
+    let lastMoveAt = 0;
     let lastPointer = null;
-    const GRID_SIZE = 44;
-    const cellColors = [
-      [243, 111, 67],  // site orange
-      [73, 103, 90],   // site green
-      [211, 156, 111], // muted warm accent
-      [126, 151, 133], // soft sage
-    ];
+    let target = null;
+    let head = null;
+    let pathDistance = 0;
+    let disabled = false;
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const mix = (a, b, t) => a + (b - a) * t;
 
     const resize = () => {
       width = window.innerWidth;
@@ -42,109 +57,204 @@ export default function CursorTech() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const addPoint = (x, y, time) => {
+    const addTrailPoint = (x, y, time, force = false) => {
       const previous = points[points.length - 1];
       if (!previous) {
-        points.push({ x, y, time, node: false });
+        points.push({ x, y, time, node: false, distance: 0 });
         return;
       }
-      const dx = x - previous.x;
-      const dy = y - previous.y;
-      const distance = Math.hypot(dx, dy);
-      if (distance < SAMPLE_DISTANCE) return;
-      const steps = Math.ceil(distance / SAMPLE_DISTANCE);
-      for (let step = 1; step <= steps; step++) {
-        const t = step / steps;
-        const px = previous.x + dx * t;
-        const py = previous.y + dy * t;
-        const segmentDistance = distance / steps;
-        const node = points.length > 0 && (points[points.length - 1].distanceFromNode || 0) + segmentDistance >= NODE_DISTANCE;
-        points.push({ x: px, y: py, time, node, distanceFromNode: node ? 0 : (points[points.length - 1].distanceFromNode || 0) + segmentDistance });
+
+      const distance = Math.hypot(x - previous.x, y - previous.y);
+      if (!force && distance < SAMPLE_DISTANCE) return;
+      if (distance > 0) pathDistance += distance;
+      const node = pathDistance >= NODE_SPACING;
+      if (node) pathDistance %= NODE_SPACING;
+      points.push({ x, y, time, node, distance: pathDistance });
+      if (points.length > MAX_POINTS) points.splice(0, points.length - MAX_POINTS);
+    };
+
+    const drawGridHover = () => {
+      if (!lastPointer) return;
+      const minX = Math.floor((lastPointer.x - HOVER_RADIUS) / GRID_SIZE);
+      const maxX = Math.floor((lastPointer.x + HOVER_RADIUS) / GRID_SIZE);
+      const minY = Math.floor((lastPointer.y - HOVER_RADIUS) / GRID_SIZE);
+      const maxY = Math.floor((lastPointer.y + HOVER_RADIUS) / GRID_SIZE);
+
+      for (let cellY = minY; cellY <= maxY; cellY++) {
+        for (let cellX = minX; cellX <= maxX; cellX++) {
+          const centerX = (cellX + 0.5) * GRID_SIZE;
+          const centerY = (cellY + 0.5) * GRID_SIZE;
+          const distance = Math.hypot(centerX - lastPointer.x, centerY - lastPointer.y);
+          if (distance > HOVER_RADIUS) continue;
+          const falloff = Math.pow(1 - distance / HOVER_RADIUS, 1.7);
+          const alpha = 0.015 + falloff * 0.115;
+          const color = cellColors[Math.abs((cellX * 7 + cellY * 13) % cellColors.length)];
+          ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha})`;
+          ctx.fillRect(cellX * GRID_SIZE + 1, cellY * GRID_SIZE + 1, GRID_SIZE - 1, GRID_SIZE - 1);
+        }
       }
-      if (points.length > 260) points.splice(0, points.length - 260);
     };
 
-    const move = (event) => {
-      if (event.pointerType && event.pointerType !== "mouse") return;
-      const now = performance.now();
-      addPoint(event.clientX, event.clientY, now);
-      lastPointer = { x: event.clientX, y: event.clientY };
-      if (!frame) frame = window.requestAnimationFrame(draw);
-    };
+    const drawTrail = (now, speed) => {
+      if (!points.length) return;
+      while (points.length && now - points[0].time > TRAIL_LIFETIME) points.shift();
+      if (!points.length) return;
 
-    const draw = () => {
-      frame = 0;
-      ctx.clearRect(0, 0, width, height);
-      const now = performance.now();
-      while (points.length && now - points[0].time > LIFE) points.shift();
+      const count = points.length;
+      const speedFactor = clamp(speed / 1500, 0, 1);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
 
-      // Softly illuminate nearby grid cells within a 3cm radius (CSS pixels
-      // at the standard 96dpi conversion). The falloff keeps the outer edge faint.
-      if (lastPointer) {
-        const HOVER_RADIUS = 3 * 96 / 2.54;
-        const minX = Math.floor((lastPointer.x - HOVER_RADIUS) / GRID_SIZE);
-        const maxX = Math.floor((lastPointer.x + HOVER_RADIUS) / GRID_SIZE);
-        const minY = Math.floor((lastPointer.y - HOVER_RADIUS) / GRID_SIZE);
-        const maxY = Math.floor((lastPointer.y + HOVER_RADIUS) / GRID_SIZE);
+      for (let i = 0; i < count - 1; i++) {
+        const p0 = points[Math.max(0, i - 1)];
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const p3 = points[Math.min(count - 1, i + 2)];
+        const c1x = p1.x + (p2.x - p0.x) / 6;
+        const c1y = p1.y + (p2.y - p0.y) / 6;
+        const c2x = p2.x - (p3.x - p1.x) / 6;
+        const c2y = p2.y - (p3.y - p1.y) / 6;
+        const progress = (i + 1) / Math.max(1, count - 1);
+        const ageFade = Math.pow(clamp(1 - (now - p2.time) / TRAIL_LIFETIME, 0, 1), 1.55);
+        const alpha = ageFade * (0.12 + 0.78 * Math.pow(progress, 1.35));
+        if (alpha < 0.008) continue;
 
-        for (let cellY = minY; cellY <= maxY; cellY++) {
-          for (let cellX = minX; cellX <= maxX; cellX++) {
-            const centerX = (cellX + 0.5) * GRID_SIZE;
-            const centerY = (cellY + 0.5) * GRID_SIZE;
-            const distance = Math.hypot(centerX - lastPointer.x, centerY - lastPointer.y);
-            if (distance > HOVER_RADIUS) continue;
-            const falloff = Math.pow(1 - distance / HOVER_RADIUS, 1.7);
-            const alpha = 0.015 + falloff * 0.115;
-            const color = cellColors[Math.abs((cellX * 7 + cellY * 13) % cellColors.length)];
-            ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha})`;
-            ctx.fillRect(cellX * GRID_SIZE + 1, cellY * GRID_SIZE + 1, GRID_SIZE - 1, GRID_SIZE - 1);
+        const blend = clamp(progress * 1.12, 0, 1);
+        const base = blend < 0.48
+          ? TAIL.map((value, index) => mix(value, GREEN[index], blend / 0.48))
+          : GREEN.map((value, index) => mix(value, ACCENT[index], (blend - 0.48) / 0.52));
+        const color = `rgba(${Math.round(base[0])}, ${Math.round(base[1])}, ${Math.round(base[2])}, ${alpha})`;
+
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.bezierCurveTo(c1x, c1y, c2x, c2y, p2.x, p2.y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 0.9 + speedFactor * 0.32;
+        ctx.shadowColor = `rgba(243, 111, 67, ${alpha * 0.18})`;
+        ctx.shadowBlur = progress > 0.68 ? 3 : 0;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        if (p2.node) {
+          const nodeAge = Math.max(0, now - p2.time);
+          const pulse = Math.exp(-nodeAge / 185);
+          const nodeAlpha = ageFade * (0.12 + pulse * 0.36) * (0.45 + progress * 0.55);
+          if (nodeAlpha > 0.015) {
+            const size = 2 + pulse * 0.55;
+            ctx.fillStyle = `rgba(255, 173, 139, ${nodeAlpha})`;
+            ctx.fillRect(Math.round(p2.x - size / 2), Math.round(p2.y - size / 2), size, size);
           }
         }
       }
 
-      if (points.length < 2) return;
-
-      // Each segment is aged by its own timestamp: the tail disappears first,
-      // while the newest section stays visible as the pointer keeps moving.
-      for (let i = 1; i < points.length; i++) {
-        const a = points[i - 1];
-        const b = points[i];
-        const age = Math.max(0, now - b.time);
-        const life = Math.max(0, 1 - age / LIFE);
-        const alpha = Math.pow(life, 1.35) * 0.92;
-        if (alpha <= 0.008) continue;
+      const newest = points[count - 1];
+      const headAge = Math.max(0, now - lastMoveAt);
+      const headFade = clamp(1 - Math.max(0, headAge - 70) / 360, 0, 1);
+      if (headFade > 0.01 && newest) {
         ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = `rgba(243, 111, 67, ${alpha})`;
-        ctx.lineWidth = 1.15;
-        ctx.lineCap = "square";
-        ctx.stroke();
+        ctx.arc(head.x, head.y, 1.65, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 153, 116, ${0.88 * headFade})`;
+        ctx.shadowColor = `rgba(243, 111, 67, ${0.22 * headFade})`;
+        ctx.shadowBlur = 4;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    };
 
-        if (b.node) {
-          ctx.fillStyle = `rgba(255, 232, 215, ${alpha})`;
-          ctx.fillRect(Math.round(b.x - 2), Math.round(b.y - 2), 4, 4);
+    const draw = (time) => {
+      frame = 0;
+      if (disabled) return;
+      const now = Number.isFinite(time) ? time : performance.now();
+      const dt = lastFrameTime ? clamp((now - lastFrameTime) / 1000, 0.001, 0.032) : 1 / 60;
+      lastFrameTime = now;
+      ctx.clearRect(0, 0, width, height);
+
+      if (target && head) {
+        const dx = target.x - head.x;
+        const dy = target.y - head.y;
+        // Critically damped spring: responsive at low speed, naturally stretched at high speed.
+        const stiffness = 58;
+        const damping = 15;
+        head.vx += (dx * stiffness - head.vx * damping) * dt;
+        head.vy += (dy * stiffness - head.vy * damping) * dt;
+        head.x += head.vx * dt;
+        head.y += head.vy * dt;
+        if (Math.hypot(target.x - head.x, target.y - head.y) < 0.12 && Math.hypot(head.vx, head.vy) < 1.2) {
+          head.x = target.x;
+          head.y = target.y;
+          head.vx = 0;
+          head.vy = 0;
         }
+        if (Math.hypot(head.vx, head.vy) > 0.7) addTrailPoint(head.x, head.y, now);
       }
 
-      if (points.length) frame = window.requestAnimationFrame(draw);
+      const speed = head ? Math.hypot(head.vx, head.vy) : 0;
+      drawGridHover();
+      drawTrail(now, speed);
+
+      const hasFreshPointer = target && now - lastMoveAt < 55;
+      const headStillMoving = target && speed > 0.65;
+      const hasFadingTrail = points.length > 0;
+      if (hasFreshPointer || headStillMoving || hasFadingTrail) {
+        frame = window.requestAnimationFrame(draw);
+      } else {
+        lastFrameTime = 0;
+      }
+    };
+
+    const schedule = () => {
+      if (!frame && !disabled) frame = window.requestAnimationFrame(draw);
+    };
+
+    const move = (event) => {
+      if (disabled || event.pointerType === "touch") return;
+      const now = performance.now();
+      const x = event.clientX;
+      const y = event.clientY;
+      lastPointer = { x, y };
+      target = { x, y };
+      lastMoveAt = now;
+      if (!head) {
+        head = { x, y, vx: 0, vy: 0 };
+        addTrailPoint(x, y, now, true);
+      }
+      schedule();
     };
 
     const leave = () => {
       lastPointer = null;
-      if (!frame) frame = window.requestAnimationFrame(draw);
+      target = null;
+      lastMoveAt = 0;
+      schedule();
     };
+
+    const onMotionChange = (event) => {
+      disabled = event.matches;
+      if (disabled) {
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+        points.length = 0;
+        target = null;
+        lastPointer = null;
+        ctx.clearRect(0, 0, width, height);
+      } else {
+        lastFrameTime = 0;
+      }
+    };
+
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("blur", leave);
     document.addEventListener("mouseleave", leave);
+    reducedMotion.addEventListener?.("change", onMotionChange);
 
     return () => {
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("blur", leave);
       document.removeEventListener("mouseleave", leave);
+      reducedMotion.removeEventListener?.("change", onMotionChange);
       if (frame) window.cancelAnimationFrame(frame);
       points.length = 0;
       ctx.clearRect(0, 0, width, height);
