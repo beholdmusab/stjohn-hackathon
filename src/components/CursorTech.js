@@ -78,14 +78,28 @@ export default function CursorTech() {
       const now = performance.now();
       while (points.length && now - points[0].time > LIFE) points.shift();
 
-      // Tint only the grid cell currently under the pointer. The coordinates
-      // use the same 44px spacing as the page background grid.
+      // Softly illuminate nearby grid cells within a 3cm radius (CSS pixels
+      // at the standard 96dpi conversion). The falloff keeps the outer edge faint.
       if (lastPointer) {
-        const cellX = Math.floor(lastPointer.x / GRID_SIZE);
-        const cellY = Math.floor(lastPointer.y / GRID_SIZE);
-        const color = cellColors[Math.abs((cellX * 7 + cellY * 13) % cellColors.length)];
-        ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, 0.13)`;
-        ctx.fillRect(cellX * GRID_SIZE + 1, cellY * GRID_SIZE + 1, GRID_SIZE - 1, GRID_SIZE - 1);
+        const HOVER_RADIUS = 3 * 96 / 2.54;
+        const minX = Math.floor((lastPointer.x - HOVER_RADIUS) / GRID_SIZE);
+        const maxX = Math.floor((lastPointer.x + HOVER_RADIUS) / GRID_SIZE);
+        const minY = Math.floor((lastPointer.y - HOVER_RADIUS) / GRID_SIZE);
+        const maxY = Math.floor((lastPointer.y + HOVER_RADIUS) / GRID_SIZE);
+
+        for (let cellY = minY; cellY <= maxY; cellY++) {
+          for (let cellX = minX; cellX <= maxX; cellX++) {
+            const centerX = (cellX + 0.5) * GRID_SIZE;
+            const centerY = (cellY + 0.5) * GRID_SIZE;
+            const distance = Math.hypot(centerX - lastPointer.x, centerY - lastPointer.y);
+            if (distance > HOVER_RADIUS) continue;
+            const falloff = Math.pow(1 - distance / HOVER_RADIUS, 1.7);
+            const alpha = 0.015 + falloff * 0.115;
+            const color = cellColors[Math.abs((cellX * 7 + cellY * 13) % cellColors.length)];
+            ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha})`;
+            ctx.fillRect(cellX * GRID_SIZE + 1, cellY * GRID_SIZE + 1, GRID_SIZE - 1, GRID_SIZE - 1);
+          }
+        }
       }
 
       if (points.length < 2) return;
