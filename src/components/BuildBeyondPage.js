@@ -96,8 +96,38 @@ export default function BuildBeyondPage() {
           </div>
         </section>
 
+        <section className="event-content-section" id="submission">
+          <div className="event-section-label"><span>04</span><b>WHAT TO SUBMIT</b></div>
+          <div className="event-section-content">
+            <p className="event-section-kicker">MAKE YOUR BUILD EASY TO REVIEW</p>
+            <h2>Show the work.<br /><em>Tell the story.</em></h2>
+            <p className="event-body-copy">Your submission should help judges understand the problem, see what you built, and evaluate how it works. Include the materials that apply to your project type.</p>
+            <ul className="event-checklist">
+              <li><b>Project name and description</b><span>Explain what you built, who it is for, and what it does.</span></li>
+              <li><b>Problem and solution</b><span>Describe the need you are addressing and how your project responds.</span></li>
+              <li><b>Working demonstration</b><span>Provide a live demo or walkthrough video for software, or clear photos/video of a hardware prototype.</span></li>
+              <li><b>Source code or technical documentation</b><span>Share a repository, circuit/design files, or equivalent documentation where applicable.</span></li>
+              <li><b>Tools and contribution note</b><span>List important tools, libraries, and AI tools used, and explain each team member's contribution.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="event-content-section" id="event-details">
+          <div className="event-section-label"><span>05</span><b>EVENT DETAILS</b></div>
+          <div className="event-section-content">
+            <p className="event-section-kicker">THE IMPORTANT INFORMATION</p>
+            <h2>Know the plan.<br /><em>Then build.</em></h2>
+            <div className="event-schedule-grid">
+              <article><span>01 / PROJECT TYPES</span><b>Hardware + software</b><p>Physical prototypes, digital products, and projects combining both are welcome.</p></article>
+              <article><span>02 / PARTICIPATION</span><b>Individual or team</b><p>You can enter on your own or register with a team.</p></article>
+              <article><span>03 / DATES</span><b>To be announced</b><p>The official opening date, build period, and submission deadline will be published here.</p></article>
+              <article><span>04 / FINAL SHOWCASE</span><b>To be announced</b><p>Final presentation and judging arrangements will be shared by the organizers.</p></article>
+            </div>
+          </div>
+        </section>
+
         <section className="event-content-section" id="judging">
-          <div className="event-section-label"><span>04</span><b>JUDGING CRITERIA</b></div>
+          <div className="event-section-label"><span>06</span><b>JUDGING CRITERIA</b></div>
           <div className="event-section-content">
             <p className="event-section-kicker">FAIR TO HARDWARE AND SOFTWARE</p>
             <h2>What matters<br /><em>most.</em></h2>
@@ -109,7 +139,7 @@ export default function BuildBeyondPage() {
 
         <section className="event-register-section event-register-form-section" id="register">
           <div className="event-register-intro">
-            <p className="event-section-kicker">05 / JOIN THE BUILD</p>
+            <p className="event-section-kicker">07 / JOIN THE BUILD</p>
             <h2>Have an idea?<br /><em>Bring it.</em></h2>
             <p>Register your interest in BUILD BEYOND. Individual and team participation are both supported. No student account or password is required.</p>
             <p className="build-beyond-registration-note">Registration is not open yet. No opening date or deadline has been announced. Visit the registration page for the form and current status.</p>
