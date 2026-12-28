@@ -67,7 +67,7 @@ export default function EventRegistrationForm() {
   return (
     <div className="event-form-wrap">
       <form className="event-registration-form" onSubmit={submit}>
-        {!REGISTRATION_OPEN && <p className="event-form-closed" role="status">Submissions are closed until the organizers reopen this event. The form will remain here, but it cannot be submitted yet.</p>}
+        {!REGISTRATION_OPEN && <p className="event-form-closed" role="status">This form is disabled while submissions are closed.</p>}
         <fieldset className="event-form-fieldset" disabled={!REGISTRATION_OPEN}>
         <div className="event-form-heading"><span>APPLICATION / 001</span><b>YOUR DETAILS</b></div>
         <div className="event-form-grid">

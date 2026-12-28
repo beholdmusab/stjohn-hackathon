@@ -71,6 +71,7 @@ export default function BuildBeyondRegistrationForm() {
     <div className="event-form-wrap">
       <form className="event-registration-form build-beyond-form" onSubmit={submit}>
         <div className="event-form-heading"><span>BUILD BEYOND / REGISTRATION</span><b>YOUR DETAILS</b></div>
+        <fieldset className="event-form-fieldset" disabled={!REGISTRATION_OPEN}>
         <div className="event-form-grid">
           <label>Full name<input name="full_name" autoComplete="name" minLength={2} maxLength={120} required placeholder="Your full name" /></label>
           <label>Grade / class<input name="grade_class" maxLength={40} required placeholder="e.g. Grade 10A" /></label>
@@ -98,6 +99,7 @@ export default function BuildBeyondRegistrationForm() {
           <label className="event-form-full">Additional comments <span className="event-form-optional">OPTIONAL</span><textarea name="additional_comments" rows={2} maxLength={1000} placeholder="Anything else organizers should know" /></label>
         </div>
         <div className="event-form-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+        </fieldset>
         {message && <p className="event-form-message" data-kind={message.type} role="status" aria-live="polite">{message.type === "success" ? "✓ " : "! "}{message.text}</p>}
         {REGISTRATION_OPEN ? (
           <button className="event-primary-button event-form-submit" type="submit" disabled={sending}>{sending ? "Submitting…" : "Submit registration"}</button>

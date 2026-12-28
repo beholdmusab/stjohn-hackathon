@@ -141,7 +141,7 @@ export default function MakeAnythingUsefulPage() {
           <div className="event-register-intro">
             <p className="event-section-kicker">08 / GET IN</p>
             <h2>Got an idea?<br /><em>Let&apos;s build it.</em></h2>
-            <p>Fill in the form to register for the challenge. You do not need an account. The organizers will review your application and follow up using your email.</p>
+            <p>The registration form is included below, but submissions are currently closed until Jan 1st. It will remain disabled until organizers reopen the event. You do not need an account.</p>
             <small>Open to St. John&apos;s students only. Team registration requires a team name.</small>
             <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>hackathon@stjohn.edu.et</b><a href="mailto:hackathon@stjohn.edu.et">Send a question ↗</a></aside>
           </div>
