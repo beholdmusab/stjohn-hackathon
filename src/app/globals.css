@@ -1705,7 +1705,7 @@ textarea:focus-visible {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
     border: 1px solid #c8c4ba;
     background: transparent;
     cursor: pointer;
@@ -1714,13 +1714,15 @@ textarea:focus-visible {
     width: 15px;
     height: 1px;
     background: var(--ink);
-    transition: transform 160ms ease;
+    transition: transform 160ms ease, opacity 160ms ease;
   }
+  .menu-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
   .menu-toggle[aria-expanded="true"] span:first-child {
-    transform: translateY(3px) rotate(45deg);
+    transform: translateY(5px) rotate(45deg);
   }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .menu-toggle[aria-expanded="true"] span:last-child {
-    transform: translateY(-3px) rotate(-45deg);
+    transform: translateY(-5px) rotate(-45deg);
   }
   .main-nav {
     position: absolute;
@@ -2534,12 +2536,12 @@ textarea:focus-visible {
   }
   .auth-nav {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 8px;
     padding-top: 13px;
   }
-  .public-register,
-  .public-login {
+  .public-register {
+    width: 100%;
     min-height: 42px;
   }
   .starter-resources {
@@ -6180,3 +6182,7 @@ body { background-attachment: fixed, fixed, fixed !important; }
 .admin-content-card .admin-project-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
 .admin-content-card .admin-project-actions .admin-project-actions { margin:0; }
 @media(max-width:760px) { .public-records-page { width:calc(100% - 32px); padding-top:86px; } .records-group-heading { align-items:flex-start; flex-direction:column; } .admin-content-layout { grid-template-columns:1fr; } .admin-content-date-grid { grid-template-columns:1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span { transition: none !important; }
+}

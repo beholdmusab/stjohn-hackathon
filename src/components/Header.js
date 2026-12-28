@@ -98,7 +98,7 @@ export default function Header() {
         aria-controls="main-navigation"
         onClick={() => setOpen((value) => !value)}
       >
-        <span /><span />
+        <span /><span /><span />
       </button>
 
       <nav className="main-nav" id="main-navigation" aria-label="Main navigation" data-open={open}>
