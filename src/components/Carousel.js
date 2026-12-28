@@ -285,12 +285,11 @@ export function HackathonCard({ item }) {
         </Link>
       </div>
       <aside className="hackathon-feature-side">
-        <span className="hackathon-feature-prize-label">{isBuildBeyond ? "BUILD BEYOND PRIZE POOL" : "AI CLUB COLLABORATION"}</span>
-        <strong>{isBuildBeyond ? (item.prizeTotal || "$30") : "AI × YOU"}</strong>
-        <div className="hackathon-feature-prize-tiers">
-          {prizes.map(([amount, label]) => <div key={label}><b>{amount}</b><span>{label}</span></div>)}
-        </div>
-        <span className="hackathon-feature-prize-detail">{isBuildBeyond ? (item.prizeDetail || "Any available subscriptions · not cash") : "A joint challenge by both student clubs"}</span>
+        <span className="hackathon-feature-prize-label">{isBuildBeyond ? "BUILD BEYOND PRIZE POOL" : isAiClubEvent ? "AI CLUB COLLABORATION" : "EVENT STATUS"}</span>
+        <strong>{isBuildBeyond ? (item.prizeTotal || "$30") : isAiClubEvent ? "AI × YOU" : (item.statusLabel || "DATES PENDING")}</strong>
+        {isBuildBeyond && <div className="hackathon-feature-prize-tiers">{prizes.map(([amount, label]) => <div key={label}><b>{amount}</b><span>{label}</span></div>)}</div>}
+        {(isBuildBeyond || isAiClubEvent) && <span className="hackathon-feature-prize-detail">{isBuildBeyond ? (item.prizeDetail || "Any available subscriptions · not cash") : "A joint challenge by both student clubs"}</span>}
+        {!isBuildBeyond && !isAiClubEvent && item.prizeSummary && <span className="hackathon-feature-prize-detail">{item.prizeSummary}</span>}
         {isBuildBeyond ? (
           <div className="hackathon-feature-actions">
             <Link className="hackathon-feature-open" href="/hackathons/build-beyond#guidelines">
@@ -303,20 +302,14 @@ export function HackathonCard({ item }) {
           </div>
         ) : (
           <div className="hackathon-feature-actions">
-            <Link className="hackathon-feature-open" href={item.href}>
-              VIEW EVENT BRIEF <b>↗</b>
-            </Link>
-            <Link className="hackathon-feature-open" href={item.href + "#guidelines"}>
-              READ GUIDELINES <b>↗</b>
-            </Link>
-            <Link className="hackathon-feature-open" href={item.href + "#register"}>
-              REGISTRATION DETAILS <b>↗</b>
-            </Link>
+            <Link className="hackathon-feature-open" href={item.href}>VIEW EVENT BRIEF <b>↗</b></Link>
+            {isAiClubEvent && <Link className="hackathon-feature-open" href={item.href + "#guidelines"}>READ GUIDELINES <b>↗</b></Link>}
+            <Link className="hackathon-feature-open" href={item.href + "#register"}>REGISTRATION DETAILS <b>↗</b></Link>
             <span className="hackathon-feature-registration-status">{item.actionLabel || "SUBMISSIONS CLOSED"}</span>
           </div>
         )}
       </aside>
-      <span className="hackathon-feature-index" aria-hidden="true">{isBuildBeyond ? "01 / FEATURED HACKATHON" : "02 / AI CLUB COLLABORATION"}</span>
+      <span className="hackathon-feature-index" aria-hidden="true">{isBuildBeyond ? "01 / FEATURED HACKATHON" : isAiClubEvent ? "02 / AI CLUB COLLABORATION" : "STJHC / MANAGED HACKATHON"}</span>
     </article>
   );
 }

@@ -6,9 +6,28 @@ import Carousel, { HackathonCard, ProjectCard } from "./Carousel";
 import Reveal from "./Reveal";
 import { getSupabase } from "@/lib/supabase";
 
+function managedEventStatus(event, now = Date.now()) {
+  const opens = event.registration_opens_at ? new Date(event.registration_opens_at).getTime() : null;
+  const closes = event.registration_closes_at ? new Date(event.registration_closes_at).getTime() : null;
+  const starts = event.starts_at ? new Date(event.starts_at).getTime() : null;
+  const ends = event.ends_at ? new Date(event.ends_at).getTime() : null;
+  const deadline = event.submission_deadline ? new Date(event.submission_deadline).getTime() : null;
+  const judging = event.judging_starts_at ? new Date(event.judging_starts_at).getTime() : null;
+  const results = event.results_at ? new Date(event.results_at).getTime() : null;
+  if (results && now >= results) return "Completed";
+  if (judging && now >= judging && (!results || now < results)) return "Judging";
+  if (deadline && starts && now >= starts && now <= deadline) return "Submissions Open";
+  if (opens && now < opens) return "Upcoming";
+  if (opens && now >= opens && (!closes || now <= closes)) return "Registration Open";
+  if (closes && now > closes) return "Registration Closed";
+  if (starts && now < starts) return "Upcoming";
+  if (starts && now >= starts && (!ends || now <= ends)) return "In Progress";
+  return "Dates pending";
+}
+
 export async function loadItems(source, kind) {
   if (kind === "hackathon") {
-    return [
+    const featuredEvents = [
       {
         id: "build-beyond",
         title: "BUILD BEYOND",
@@ -45,6 +64,34 @@ export async function loadItems(source, kind) {
         statusKind: "closed",
       },
     ];
+    const db = getSupabase();
+    if (!db) return featuredEvents;
+    const { data, error } = await db.from("hackathons")
+      .select("id,slug,title,theme,tagline,description,starts_at,ends_at,registration_opens_at,registration_closes_at,submission_deadline,judging_starts_at,results_at,prize_summary")
+      .eq("status", "published")
+      .order("starts_at", { ascending: true });
+    if (error || !Array.isArray(data)) return featuredEvents;
+    const featuredSlugs = new Set(["build-beyond", "make-anything-useful"]);
+    const managed = data.filter((record) => record.slug && !featuredSlugs.has(record.slug)).map((record) => {
+      const status = managedEventStatus(record);
+      const href = "/hackathons/" + record.slug;
+      return {
+        id: record.id,
+        title: record.title,
+        tagline: record.tagline || record.theme || "",
+        description: record.description,
+        category: record.theme ? "STJHC / " + record.theme.toUpperCase() : "STJHC / HACKATHON",
+        href,
+        registerHref: href + "#register",
+        meta: record.starts_at ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(record.starts_at)) : "DATES TO BE ANNOUNCED",
+        statusLabel: status.toUpperCase(),
+        statusKind: status === "Registration Open" || status === "Submissions Open" ? "open" : status === "Registration Closed" || status === "Completed" ? "closed" : "neutral",
+        actionLabel: status.toUpperCase(),
+        prizeSummary: record.prize_summary || "",
+        eventType: "managed",
+      };
+    });
+    return [...featuredEvents, ...managed];
   }
   const db = getSupabase();
   if (db) {
