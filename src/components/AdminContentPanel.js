@@ -21,7 +21,7 @@ const milestoneKinds = [
 
 const emptyAnnouncement = { title: "", body: "", image_url: "", external_url: "", status: "draft" };
 const emptyEvent = {
-  title: "", slug: "", theme: "", tagline: "", description: "", eligibility: "", rules: "", prize_summary: "",
+  title: "", slug: "", theme: "", tagline: "", description: "", eligibility: "", rules: "", submission_requirements: "", faq: "", prize_summary: "",
   starts_at: "", ends_at: "", registration_opens_at: "", registration_closes_at: "", submission_deadline: "",
   judging_starts_at: "", results_at: "", status: "draft",
 };
@@ -72,6 +72,7 @@ export default function AdminContentPanel({ db, user }) {
   const [events, setEvents] = useState([]);
   const [milestones, setMilestones] = useState([]);
   const [winners, setWinners] = useState([]);
+  const [eventRegistrations, setEventRegistrations] = useState([]);
   const [announcementForm, setAnnouncementForm] = useState(emptyAnnouncement);
   const [eventForm, setEventForm] = useState(emptyEvent);
   const [milestoneForm, setMilestoneForm] = useState(emptyMilestone);
@@ -92,8 +93,9 @@ export default function AdminContentPanel({ db, user }) {
       db.from("hackathons").select("*").order("created_at", { ascending: false }),
       db.from("hackathon_milestones").select("*").order("starts_at", { ascending: true }),
       db.from("hackathon_winners").select("*").order("competition_date", { ascending: false }),
+      db.from("hackathon_registrations").select("id,hackathon_slug,full_name,grade_class,contact_email,team_preference,participation_type,team_name,project_category,project_idea,status,created_at").neq("hackathon_slug", "build-beyond").order("created_at", { ascending: false }),
     ]);
-    const labels = ["announcements", "hackathons", "calendar milestones", "winners"];
+    const labels = ["announcements", "hackathons", "calendar milestones", "winners", "managed event registrations"];
     const failed = results.findIndex((result) => result.error);
     if (failed >= 0) {
       setNotice({ kind: "error", text: "Could not load " + labels[failed] + ". Check organizer permissions and refresh." });
@@ -102,6 +104,7 @@ export default function AdminContentPanel({ db, user }) {
       setEvents(results[1].data || []);
       setMilestones(results[2].data || []);
       setWinners(results[3].data || []);
+      setEventRegistrations(results[4].data || []);
       setNotice(null);
     }
     setLoading(false);
@@ -121,6 +124,7 @@ export default function AdminContentPanel({ db, user }) {
         external_url: validOptionalUrl(announcementForm.external_url),
         status: announcementForm.status,
         updated_at: new Date().toISOString(),
+        ...(announcementForm.status === "published" ? { published_at: new Date().toISOString() } : {}),
       };
       if (editingAnnouncement) {
         const { error } = await db.from("announcements").update(payload).eq("id", editingAnnouncement);
@@ -149,6 +153,7 @@ export default function AdminContentPanel({ db, user }) {
       const payload = {
         title: eventForm.title.trim(), slug, theme: eventForm.theme.trim(), tagline: eventForm.tagline.trim(),
         description: eventForm.description.trim(), eligibility: eventForm.eligibility.trim(), rules: eventForm.rules.trim(),
+        submission_requirements: eventForm.submission_requirements.trim(), faq: eventForm.faq.trim(),
         prize_summary: eventForm.prize_summary.trim(),
         starts_at: fromDateInput(eventForm.starts_at), ends_at: fromDateInput(eventForm.ends_at),
         registration_opens_at: fromDateInput(eventForm.registration_opens_at),
@@ -241,7 +246,7 @@ export default function AdminContentPanel({ db, user }) {
 
   const changeStatus = async (table, row, status) => {
     setSaving(true);
-    const payload = { status, updated_at: new Date().toISOString() };
+    const payload = table === "hackathon_registrations" ? { status } : { status, updated_at: new Date().toISOString() };
     if (table === "announcements" && status === "published") payload.published_at = new Date().toISOString();
     const { error } = await db.from(table).update(payload).eq("id", row.id);
     setSaving(false);
@@ -275,6 +280,7 @@ export default function AdminContentPanel({ db, user }) {
     setEventForm({
       title: row.title || "", slug: row.slug || "", theme: row.theme || "", tagline: row.tagline || "",
       description: row.description || "", eligibility: row.eligibility || "", rules: row.rules || "",
+      submission_requirements: row.submission_requirements || "", faq: row.faq || "",
       prize_summary: row.prize_summary || "", status: row.status || "draft",
       starts_at: toDateInput(row.starts_at), ends_at: toDateInput(row.ends_at),
       registration_opens_at: toDateInput(row.registration_opens_at), registration_closes_at: toDateInput(row.registration_closes_at),
@@ -350,6 +356,8 @@ export default function AdminContentPanel({ db, user }) {
           <label>Description<textarea rows={3} maxLength={2000} value={eventForm.description} onChange={(e) => setEventForm({ ...eventForm, description: e.target.value })} required /></label>
           <label>Eligibility<textarea rows={2} maxLength={800} value={eventForm.eligibility} onChange={(e) => setEventForm({ ...eventForm, eligibility: e.target.value })} /></label>
           <label>Guidelines / rules<textarea rows={4} maxLength={5000} value={eventForm.rules} onChange={(e) => setEventForm({ ...eventForm, rules: e.target.value })} /></label>
+          <label>Submission requirements<textarea rows={3} maxLength={3000} value={eventForm.submission_requirements} onChange={(e) => setEventForm({ ...eventForm, submission_requirements: e.target.value })} /></label>
+          <label>FAQ<textarea rows={3} maxLength={3000} value={eventForm.faq} onChange={(e) => setEventForm({ ...eventForm, faq: e.target.value })} /></label>
           <label>Prize information<input value={eventForm.prize_summary} maxLength={500} onChange={(e) => setEventForm({ ...eventForm, prize_summary: e.target.value })} placeholder="Leave blank if there is no confirmed prize." /></label>
           <div className="admin-content-date-grid">
             {[["starts_at","Event starts"],["ends_at","Event ends"],["registration_opens_at","Registration opens"],["registration_closes_at","Registration deadline"],["submission_deadline","Submission deadline"],["judging_starts_at","Judging starts"],["results_at","Results announcement"]].map(([name,label]) => <label key={name}>{label}<input type="datetime-local" value={eventForm[name]} onChange={(e) => setEventForm({ ...eventForm, [name]: e.target.value })} /></label>)}
@@ -362,6 +370,21 @@ export default function AdminContentPanel({ db, user }) {
             <div className="admin-application-card-top"><StatusPill status={row.status} /><time>{formatDate(row.starts_at)}</time></div><h4>{row.title}</h4><p>{row.tagline || row.description}</p><p className="admin-note">/{row.slug || "slug missing"} · {row.prize_summary || "No prize information set"}</p>
             <div className="admin-project-actions"><button className="admin-action" type="button" onClick={() => editEvent(row)}>Edit</button>{statusActions("hackathons", row)}<button className="admin-action admin-project-delete" type="button" disabled={saving} onClick={() => remove("hackathons", row, "this hackathon")}>Delete</button></div>
           </article>)}
+        </div>
+        <div className="admin-content-list admin-managed-registrations"><h3>Registrations for managed events ({eventRegistrations.length})</h3>
+          {eventRegistrations.length === 0 ? <p className="admin-empty">No registrations have been received for database-managed events.</p> : eventRegistrations.map((row) => <article className="admin-content-card" key={row.id}>
+            <div className="admin-application-card-top"><StatusPill status={row.status} /><time>{formatDate(row.created_at)}</time></div>
+            <p className="section-kicker">{row.hackathon_slug}</p><h4>{row.full_name}</h4><a href={"mailto:" + row.contact_email}>{row.contact_email}</a>
+            <p>{row.grade_class} · {row.project_category}</p>
+            <p>{row.team_preference === "looking_for_team" ? "Looking for teammates" : row.participation_type === "team" ? "Already has a team: " + (row.team_name || "Team name not provided") : "Individual participant"}</p>
+            <p>{row.project_idea}</p>
+            <label className="admin-application-status-control">APPLICATION STATUS
+              <select value={row.status} onChange={(e) => changeStatus("hackathon_registrations", row, e.target.value)} disabled={saving}>
+                <option value="new">New</option><option value="reviewing">Reviewing</option><option value="approved">Approved</option><option value="rejected">Rejected</option>
+              </select>
+            </label>
+          </article>)}
+          <p className="admin-note">These records belong to database-managed events only. BUILD BEYOND and the previous AI hackathon remain in their separate review tabs.</p>
         </div>
       </div>}
 
