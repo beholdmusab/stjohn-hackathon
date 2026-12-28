@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 
+const REGISTRATION_OPEN = false;
+
 export default function EventRegistrationForm() {
   const [participation, setParticipation] = useState("solo");
   const [sending, setSending] = useState(false);
@@ -10,6 +12,7 @@ export default function EventRegistrationForm() {
 
   async function submit(event) {
     event.preventDefault();
+    if (!REGISTRATION_OPEN) return;
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
     const values = Object.fromEntries(new FormData(form));
@@ -27,22 +30,29 @@ export default function EventRegistrationForm() {
     setSending(true);
     setMessage(null);
     try {
-      const { error } = await db.from("applications").insert({
-        full_name: String(values.full_name || "").trim(),
-        email: String(values.email || "").trim().toLowerCase(),
-        grade: values.grade,
-        class_section: String(values.class_section || "").trim(),
-        phone: String(values.phone || "").trim() || null,
-        participation: values.participation === "team" ? "team" : "solo",
-        team_preference: values.participation === "team" ? "have_team" : values.participation === "looking_for_team" ? "looking_for_team" : "individual",
-        team_name: values.participation === "team" ? String(values.team_name || "").trim() : null,
-        team_members: String(values.team_members || "").trim() || null,
-        project_name: String(values.project_name || "").trim() || null,
-        project_idea: String(values.project_idea || "").trim() || null,
-        ai_tools: String(values.ai_tools || "").trim() || null,
-        status: "new",
+      const { data, error } = await db.functions.invoke("submit-ai-hackathon-application", {
+        body: {
+          full_name: String(values.full_name || "").trim(),
+          email: String(values.email || "").trim().toLowerCase(),
+          grade: values.grade,
+          class_section: String(values.class_section || "").trim(),
+          phone: String(values.phone || "").trim() || null,
+          participation: values.participation === "team" ? "team" : "solo",
+          team_preference: values.participation === "team" ? "have_team" : values.participation === "looking_for_team" ? "looking_for_team" : "individual",
+          team_name: values.participation === "team" ? String(values.team_name || "").trim() : null,
+          team_members: String(values.team_members || "").trim() || null,
+          project_name: String(values.project_name || "").trim() || null,
+          project_idea: String(values.project_idea || "").trim() || null,
+          ai_tools: String(values.ai_tools || "").trim() || null,
+          website: values.website || "",
+        },
       });
-      if (error) throw error;
+      if (error) {
+        let detail = "We couldn’t submit your application. Check your details and try again.";
+        try { detail = (await error.context?.json())?.error || detail; } catch { /* keep safe fallback */ }
+        throw new Error(detail);
+      }
+      if (!data?.success) throw new Error(data?.error || "We couldn’t submit your application.");
       form.reset();
       setParticipation("solo");
       setMessage({ type: "success", text: "Registration received. The Hackathon Club organizers will review it and contact you by email." });
@@ -57,6 +67,8 @@ export default function EventRegistrationForm() {
   return (
     <div className="event-form-wrap">
       <form className="event-registration-form" onSubmit={submit}>
+        {!REGISTRATION_OPEN && <p className="event-form-closed" role="status">Submissions are closed until the organizers reopen this event. The form will remain here, but it cannot be submitted yet.</p>}
+        <fieldset className="event-form-fieldset" disabled={!REGISTRATION_OPEN}>
         <div className="event-form-heading"><span>APPLICATION / 001</span><b>YOUR DETAILS</b></div>
         <div className="event-form-grid">
           <label>Full name <input name="full_name" autoComplete="name" minLength={2} maxLength={120} required placeholder="Your full name" /></label>
@@ -79,8 +91,9 @@ export default function EventRegistrationForm() {
           <label className="event-form-full">AI tools you might use <span className="event-form-optional">OPTIONAL</span><input name="ai_tools" maxLength={300} placeholder="e.g. ChatGPT, Claude, Gemini, or not sure yet" /></label>
         </div>
         <div className="event-form-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+        </fieldset>
         {message && <p className="event-form-message" data-kind={message.type} role="status" aria-live="polite">{message.type === "success" ? "✓ " : "! "}{message.text}</p>}
-        <button className="event-primary-button event-form-submit event-form-locked" type="button" disabled aria-disabled="true">Submissions closed till Jan 1st</button>
+        <button className="event-primary-button event-form-submit event-form-locked" type="submit" disabled={!REGISTRATION_OPEN || sending} aria-disabled={!REGISTRATION_OPEN || sending}>{REGISTRATION_OPEN ? (sending ? "Submitting…" : "Submit application") : "Submissions closed till Jan 1st"}</button>
         <p className="event-form-privacy">Your team preference is visible only to authorized organizers. Contact details are never listed publicly. No account or password is required.</p>
       </form>
     </div>

@@ -6224,3 +6224,7 @@ body { background-attachment: fixed, fixed, fixed !important; }
 .admin-heading-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:10px; }
 .admin-heading-actions h3 { margin:0; }
 @media(max-width:640px) { .admin-heading-actions { justify-content:flex-start; } }
+
+.event-form-fieldset { min-width:0; width:100%; margin:0; padding:0; border:0; }
+.event-form-fieldset:disabled { opacity:.62; }
+.event-form-closed { padding:12px 14px; border:1px solid rgba(255,128,87,.28); color:#ffb08f; font-size:12px; line-height:1.6; }
