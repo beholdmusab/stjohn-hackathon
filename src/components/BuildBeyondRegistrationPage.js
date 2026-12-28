@@ -36,7 +36,7 @@ export default function BuildBeyondRegistrationPage() {
           </div>
           <BuildBeyondRegistrationForm />
         </section>
-        <div className="event-back-row"><Link href="/hackathons/build-beyond">← Event overview</Link><Link href="/hackathons/build-beyond/guidelines">Guidelines ↗</Link><Link href="/#hackathons">All hackathons</Link></div>
+        <div className="event-back-row"><Link href="/hackathons/build-beyond">← Event overview</Link><Link href="/hackathons/build-beyond/guidelines">Guidelines ↗</Link><Link href="/#take-part">All hackathons</Link></div>
       </div>
     </main>
   );

@@ -33,7 +33,7 @@ export async function loadItems(source, kind) {
         description: "A collaborative hackathon from the St. John Hackathon Club and the AI Club. Build something genuinely useful with AI.",
         category: "IN COLLABORATION WITH THE AI CLUB",
         href: "/hackathons/make-anything-useful",
-        registerHref: "/hackathons/make-anything-useful",
+        registerHref: "/hackathons/make-anything-useful#register",
         meta: "AI-FOCUSED · ST. JOHN HACKATHON CLUB × AI CLUB",
         featured: false,
         eventType: "ai-club",

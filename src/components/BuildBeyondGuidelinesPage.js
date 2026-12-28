@@ -113,7 +113,7 @@ export default function BuildBeyondGuidelinesPage() {
             <div className="build-beyond-score-total"><span>TOTAL</span><span>100%</span></div>
           </div>
         </section>
-        <div className="event-back-row"><Link href="/hackathons/build-beyond">← Event overview</Link><Link href="/hackathons/build-beyond/register">Register ↗</Link><Link href="/#hackathons">All hackathons</Link></div>
+        <div className="event-back-row"><Link href="/hackathons/build-beyond">← Event overview</Link><Link href="/hackathons/build-beyond/register">Register ↗</Link><Link href="/#take-part">All hackathons</Link></div>
       </div>
     </main>
   );

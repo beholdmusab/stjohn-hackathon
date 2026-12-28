@@ -280,9 +280,18 @@ export function HackathonCard({ item }) {
             <span className="hackathon-feature-registration-status">REGISTRATION OPENING SOON</span>
           </div>
         ) : (
-          <Link className="hackathon-feature-open" href={item.href}>
-            VIEW HACKATHON DETAILS <b>↗</b>
-          </Link>
+          <div className="hackathon-feature-actions">
+            <Link className="hackathon-feature-open" href={item.href}>
+              VIEW EVENT BRIEF <b>↗</b>
+            </Link>
+            <Link className="hackathon-feature-open" href={item.href + "#guidelines"}>
+              READ GUIDELINES <b>↗</b>
+            </Link>
+            <Link className="hackathon-feature-open" href={item.href + "#register"}>
+              REGISTRATION DETAILS <b>↗</b>
+            </Link>
+            <span className="hackathon-feature-registration-status">SUBMISSIONS CLOSED UNTIL JAN 1</span>
+          </div>
         )}
       </aside>
       <span className="hackathon-feature-index" aria-hidden="true">{isBuildBeyond ? "01 / FEATURED HACKATHON" : "02 / AI CLUB COLLABORATION"}</span>

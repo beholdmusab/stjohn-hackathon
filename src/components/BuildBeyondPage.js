@@ -149,7 +149,7 @@ export default function BuildBeyondPage() {
           <BuildBeyondRegistrationForm />
         </section>
 
-        <div className="event-back-row"><Link href="/hackathons/build-beyond/guidelines">Guidelines ↗</Link><Link href="/hackathons/build-beyond/register">Registration ↗</Link><Link href="/#hackathons">← Back to hackathons</Link><span>ST. JOHN&apos;S HACKATHON CLUB / BUILD BEYOND.</span></div>
+        <div className="event-back-row"><Link href="/hackathons/build-beyond/guidelines">Full guidelines ↗</Link><Link href="/hackathons/build-beyond/register">Registration details ↗</Link><Link href="/hackathons/make-anything-useful">Explore the AI Club hackathon ↗</Link><Link href="/#take-part">← All hackathons</Link><span>ST. JOHN&apos;S HACKATHON CLUB / BUILD BEYOND.</span></div>
       </div>
     </main>
   );

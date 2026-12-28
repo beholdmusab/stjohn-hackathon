@@ -19,28 +19,28 @@ export default function MakeAnythingUsefulPage() {
     <main className="event-page" id="main-content">
       <section className="event-hero">
         <div className="event-container">
-          <div className="event-eyebrow"><span>STJHC / CHALLENGE 001</span><i /> <span>STUDENT HACKATHON</span></div>
+          <div className="event-eyebrow"><span>STJHC × AI CLUB</span><i /> <span>JOINT STUDENT HACKATHON</span></div>
           <div className="event-hero-grid">
             <div className="event-hero-copy">
-              <p className="event-kicker">THE BRIEF IS LIVE</p>
+              <p className="event-kicker">A JOINT CHALLENGE / THE BRIEF</p>
               <h1>Make anything <em>useful</em> with AI.</h1>
               <p className="event-lede">Pick a problem worth solving. Use AI as part of your process. Build a prototype that makes something better, easier, or possible.</p>
               <div className="event-hero-actions">
-                <a className="event-primary-button" href="#register">How to register <span>↘</span></a>
+                <a className="event-primary-button" href="#register">Registration details <span>↘</span></a>
                 <a className="event-text-link" href="#guidelines">Read the guidelines <span>↓</span></a>
               </div>
             </div>
-            <aside className="event-prize-panel" aria-label="Historical event information">
-              <p>EVENT ARCHIVE</p>
-              <div className="event-prize-total">PAST<span>Previous hackathon</span></div>
-              <small>This historical event is separate from BUILD BEYOND. No BUILD BEYOND prize pool applies to it.</small>
+            <aside className="event-prize-panel" aria-label="AI Club collaboration">
+              <p>IN COLLABORATION WITH</p>
+              <div className="event-prize-total">AI × YOU<span>STJHC + AI CLUB</span></div>
+              <small>A separate student hackathon focused on making something genuinely useful with AI. It has its own brief and registration; BUILD BEYOND’s subscription prizes are not part of this event.</small>
             </aside>
           </div>
           <div className="event-facts">
             <div><span>FORMAT</span><b>Hybrid</b></div>
             <div><span>DURATION</span><b>2–3 days</b></div>
             <div><span>WHO</span><b>St. John&apos;s students</b></div>
-            <div><span>AI TOOLS</span><b>Allowed</b></div>
+            <div><span>CO-HOSTS</span><b>STJHC × AI Club</b></div>
           </div>
         </div>
       </section>
@@ -124,7 +124,7 @@ export default function MakeAnythingUsefulPage() {
           <EventRegistrationForm />
         </section>
 
-        <div className="event-back-row"><Link href="/#hackathons">← Back to hackathons</Link><span>ST. JOHN&apos;S HACKATHON CLUB / MAKE SOMETHING USEFUL.</span></div>
+        <div className="event-back-row"><Link href="/#take-part">← All hackathons</Link><Link href="/hackathons/build-beyond">Explore BUILD BEYOND ↗</Link><span>ST. JOHN&apos;S HACKATHON CLUB × AI CLUB / MAKE SOMETHING USEFUL.</span></div>
       </div>
     </main>
   );
