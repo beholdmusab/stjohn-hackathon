@@ -107,7 +107,7 @@ export default function BuildBeyondPage() {
               <li><b>Problem and solution</b><span>Describe the need you are addressing and how your project responds.</span></li>
               <li><b>Working demonstration</b><span>Provide a live demo or walkthrough video for software, or clear photos/video of a hardware prototype.</span></li>
               <li><b>Source code or technical documentation</b><span>Share a repository, circuit/design files, or equivalent documentation where applicable.</span></li>
-              <li><b>Tools and contribution note</b><span>List important tools, libraries, and AI tools used, and explain each team member's contribution.</span></li>
+              <li><b>Tools and contribution note</b><span>List important tools, libraries, and AI tools used, and explain each team member&apos;s contribution.</span></li>
             </ul>
           </div>
         </section>
