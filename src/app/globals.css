@@ -6043,3 +6043,80 @@ body { background-attachment: fixed, fixed, fixed !important; }
   .hackathons-carousel .carousel-controls:not([hidden]) { right:-17px !important; left:-17px !important; }
   .hackathons-carousel .carousel-controls button { width:36px !important; height:36px !important; }
 }
+
+
+/* Header navigation: a distinct outlined action for sharing student work. */
+.main-nav > a.nav-share {
+  min-height: 38px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--orange-dark);
+  color: var(--orange-dark);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 160ms ease, background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.main-nav > a.nav-share::after { display: none; }
+.main-nav > a.nav-share:hover {
+  color: var(--ink);
+  background: rgba(243,111,67,.12);
+  box-shadow: 0 4px 14px rgba(212,79,45,.12);
+  transform: translateY(-2px);
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .site-header { padding-inline: 3%; grid-template-columns: 145px auto 1fr; gap: 16px; }
+  .main-nav { gap: clamp(8px, 1.15vw, 14px); }
+  .main-nav > a:not(.nav-join), .main-nav > a.nav-share { font-size: 10px; }
+  .main-nav > a.nav-share { padding-inline: 9px; }
+}
+@media (max-width: 760px) {
+  .main-nav > a.nav-share {
+    min-height: 43px;
+    margin-top: 10px;
+    padding: 0 12px;
+    border: 1.5px solid var(--orange-dark);
+    color: var(--orange-dark);
+    font-size: 12px;
+  }
+  .main-nav > a.nav-share:hover { background: rgba(243,111,67,.10); }
+}
+
+/* News and past-events archive sections. */
+.news-section { padding: 96px 0 100px; background: rgba(255,254,250,.78); }
+.past-events-section { padding: 96px 0 105px; background: #efede6; }
+.news-heading, .past-events-heading { margin-bottom: 42px; }
+.news-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.news-card, .news-empty, .past-event-card, .past-events-empty {
+  position: relative; min-height: 190px; padding: 24px; border: 1px solid #d2cec3; background: rgba(255,254,250,.82);
+}
+.news-card time, .news-empty > span, .past-event-date, .past-event-theme, .past-events-empty > span {
+  color: var(--orange-dark); font: 9px var(--mono); letter-spacing: .04em; text-transform: uppercase;
+}
+.news-card h3, .news-empty h3, .past-event-card h3, .past-events-empty h3 {
+  margin: 14px 0 0; font: 600 22px/1.12 var(--display); color: var(--ink);
+}
+.news-card p, .news-empty p, .past-event-card p, .past-events-empty p {
+  max-width: 680px; margin: 10px 0 0; color: #66635b; font-size: 12px; line-height: 1.75;
+}
+.news-card-mark { position: absolute; right: 22px; bottom: 18px; color: var(--orange-dark); font-size: 17px; }
+.news-empty, .past-events-empty { grid-column: 1 / -1; min-height: 150px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.news-empty h3, .past-events-empty h3 { margin-top: 8px; }
+.past-events-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.past-event-card { min-height: 230px; display: flex; flex-direction: column; align-items: flex-start; transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+.past-event-card:hover { transform: translateY(-4px); border-color: var(--orange-dark); box-shadow: 0 12px 28px rgba(23,23,22,.08); }
+.past-event-theme { margin-top: 13px; color: #6e6a61; font-size: 8px; }
+.past-event-card h3 { margin-top: 10px; }
+.past-event-card p { margin-bottom: 18px; }
+.past-event-link { margin-top: auto; color: var(--orange-dark); font: 9px var(--mono); }
+.past-event-link b { margin-left: 8px; }
+@media (max-width: 760px) {
+  .news-section, .past-events-section { padding: 68px 0 72px; }
+  .news-grid, .past-events-grid { grid-template-columns: 1fr; }
+  .news-card, .news-empty, .past-event-card, .past-events-empty { min-height: 0; padding: 20px; }
+  .news-empty, .past-events-empty { min-height: 145px; }
+  .past-event-card { min-height: 195px; }
+}

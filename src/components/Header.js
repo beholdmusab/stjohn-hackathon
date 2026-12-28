@@ -6,11 +6,12 @@ import { useEffect, useState } from "react";
 import BrandMark from "./BrandMark";
 
 const sections = [
-  { id: "the-club", title: "What happens", path: "/" },
-  { id: "hackathons", title: "Hackathons", path: "/hackathons" },
+  { id: "take-part", title: "Take Part", path: "/#take-part" },
   { id: "projects", title: "Projects", path: "/projects" },
-  { id: "community", title: "How it works", path: "/community" },
+  { id: "news", title: "News", path: "/#news" },
+  { id: "past-events", title: "Past Events", path: "/#past-events" },
   { id: "contact", title: "Contact", path: "/contact" },
+  { id: "share-work", title: "Share Your Work", path: "/share" },
 ];
 
 const positionLabels = [
@@ -20,7 +21,10 @@ const positionLabels = [
   ["04", "PROJECTS"],
   ["05", "COMMUNITY"],
   ["06", "GET INVOLVED"],
-  ["07", "CONTACT"],
+  ["07", "NEWS"],
+  ["08", "PAST EVENTS"],
+  ["09", "GET INVOLVED"],
+  ["10", "CONTACT"],
 ];
 
 export default function Header() {
@@ -84,7 +88,7 @@ export default function Header() {
 
       <div className="header-location" aria-label="Current section">
         <span id="section-current-number">{active[0]}</span>
-        <span className="header-location-total">/ 07</span>
+        <span className="header-location-total">/ 10</span>
         <span className="header-location-name" id="section-current-title">{active[1]}</span>
       </div>
 
@@ -104,6 +108,7 @@ export default function Header() {
           <Link
             key={item.id}
             href={item.path}
+            className={item.id === "share-work" ? "nav-share" : undefined}
             onClick={() => setOpen(false)}
           >
             {item.title}

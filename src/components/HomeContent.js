@@ -182,6 +182,20 @@ export function Announcements() {
       });
   }, []);
 
+  useEffect(() => {
+    const db = getSupabase();
+    if (!db) return;
+    db.from("hackathons")
+      .select("id,title,theme,description,starts_at")
+      .eq("status", "published")
+      .lt("starts_at", new Date().toISOString())
+      .order("starts_at", { ascending: false })
+      .limit(6)
+      .then(({ data, error }) => {
+        if (!error && Array.isArray(data)) setPastEvents(data);
+      });
+  }, []);
+
   return (
     <aside className="club-notes" id="announcements" aria-labelledby="club-notes-title">
       <div className="club-notes-heading">
@@ -230,6 +244,7 @@ export default function HomeContent() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [announcements, setAnnouncements] = useState([]);
+  const [pastEvents, setPastEvents] = useState([]);
   const [year, setYear] = useState(2026);
 
   useEffect(() => {
@@ -272,6 +287,20 @@ export default function HomeContent() {
       .limit(4)
       .then(({ data, error }) => {
         if (!error && data?.length) setAnnouncements(data);
+      });
+  }, []);
+
+  useEffect(() => {
+    const db = getSupabase();
+    if (!db) return;
+    db.from("hackathons")
+      .select("id,title,theme,description,starts_at")
+      .eq("status", "published")
+      .lt("starts_at", new Date().toISOString())
+      .order("starts_at", { ascending: false })
+      .limit(6)
+      .then(({ data, error }) => {
+        if (!error && Array.isArray(data)) setPastEvents(data);
       });
   }, []);
 
@@ -392,7 +421,52 @@ export default function HomeContent() {
         </div>
       </section>
 
-      <section className="community-section page-section" id="community" data-section-number="05" data-section-title="COMMUNITY" aria-labelledby="community-title">
+      <section className="news-section page-section" id="news" data-section-number="05" data-section-title="NEWS" aria-labelledby="news-title">
+        <div className="section-wrap">
+          <Reveal className="section-heading news-heading">
+            <div className="section-marker"><span>05</span><i /><b>THE LATEST</b></div>
+            <h2 id="news-title">News &amp; <em>updates.</em></h2>
+            <p>Announcements and updates from the St. John Hackathon Club. New information appears here when it is published.</p>
+          </Reveal>
+          <div className="news-grid" aria-live="polite">
+            {announcements.length ? announcements.map((announcement) => (
+              <article className="news-card" key={announcement.id}>
+                <time dateTime={announcement.published_at}>{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(announcement.published_at))}</time>
+                <h3>{announcement.title}</h3>
+                <p>{announcement.body}</p>
+                <span className="news-card-mark" aria-hidden="true">↗</span>
+              </article>
+            )) : (
+              <div className="news-empty"><span>STJHC / NEWSROOM</span><h3>No news published yet.</h3><p>When the club posts an update, it will appear here.</p></div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="past-events-section page-section" id="past-events" data-section-number="06" data-section-title="PAST EVENTS" aria-labelledby="past-events-title">
+        <div className="section-wrap">
+          <Reveal className="section-heading past-events-heading">
+            <div className="section-marker"><span>06</span><i /><b>THE ARCHIVE</b></div>
+            <h2 id="past-events-title">Past <em>events.</em></h2>
+            <p>A record of completed club challenges. Only published events with a recorded start date in the past are shown.</p>
+          </Reveal>
+          <div className="past-events-grid">
+            {pastEvents.length ? pastEvents.map((event) => (
+              <Link className="past-event-card" key={event.id} href={'/item?kind=hackathon&id=' + encodeURIComponent(event.id)}>
+                <span className="past-event-date">{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(event.starts_at))}</span>
+                <span className="past-event-theme">{event.theme || "ST. JOHN HACKATHON CLUB"}</span>
+                <h3>{event.title}</h3>
+                <p>{event.description}</p>
+                <span className="past-event-link">VIEW EVENT <b>↗</b></span>
+              </Link>
+            )) : (
+              <div className="past-events-empty"><span>ARCHIVE / 001</span><h3>The archive is waiting.</h3><p>There are no past events published yet. Completed events will appear here once their dates and details are published.</p></div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="community-section page-section" id="community" data-section-number="07" data-section-title="COMMUNITY" aria-labelledby="community-title">
         <div className="section-wrap">
           <Reveal className="community-top">
             <div className="section-marker"><span>05</span><i /><b>HOW WE WORK</b></div>
@@ -427,7 +501,7 @@ export default function HomeContent() {
         </div>
       </section>
 
-      <section className="join-section page-section" id="get-involved" data-section-number="06" data-section-title="GET INVOLVED" aria-labelledby="join-title">
+      <section className="join-section page-section" id="get-involved" data-section-number="08" data-section-title="GET INVOLVED" aria-labelledby="join-title">
         <div className="join-panel">
           <div className="section-marker join-marker"><span>06</span><i /><b>GET INVOLVED</b></div>
           <Reveal className="join-content">
@@ -440,7 +514,7 @@ export default function HomeContent() {
         </div>
       </section>
 
-      <section className="contact-section page-section" id="contact" data-section-number="07" data-section-title="CONTACT" aria-labelledby="contact-title">
+      <section className="contact-section page-section" id="contact" data-section-number="09" data-section-title="CONTACT" aria-labelledby="contact-title">
         <div className="contact-panel">
           <div className="section-marker contact-marker"><span>07</span><i /><b>CONTACT</b></div>
           <div className="contact-copy">
