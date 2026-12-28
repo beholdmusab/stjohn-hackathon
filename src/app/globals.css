@@ -6170,7 +6170,7 @@ body { background-attachment: fixed, fixed, fixed !important; }
 .admin-content-form { display:grid; gap:14px; }
 .admin-content-form h3,.admin-content-list h3 { margin:0 0 8px; font-size:20px; }
 .admin-content-form label { display:grid; gap:7px; color:#c6d0c6; font-size:12px; }
-.admin-content-form input,.admin-content-form textarea,.admin-content-form select { width:100%; min-width:0; padding:11px 12px; border:1px solid rgba(220,235,220,.2); border-radius:3px; background:#101713; color:#edf1ec; font:13px inherit; }
+.admin-content-form input,.admin-content-form textarea,.admin-content-form select { width:100%; min-width:0; padding:11px 12px; border:1px solid rgba(220,235,220,.2); border-radius:3px; background:#101713; color:#edf1ec; font:13px/1.4 sans-serif; }
 .admin-content-form textarea { resize:vertical; }
 .admin-form-optional { color:#89968b; font-size:9px; letter-spacing:.08em; }
 .admin-content-date-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
