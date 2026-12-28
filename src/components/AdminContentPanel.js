@@ -230,6 +230,7 @@ export default function AdminContentPanel({ db, user }) {
         status: winnerForm.status, updated_at: new Date().toISOString(),
       };
       if (!payload.hackathon_slug) throw new Error("Enter the event slug.");
+      if (!payload.competition_date) throw new Error("Enter the competition date before saving a winner.");
       if (editingWinner) {
         const { error } = await db.from("hackathon_winners").update(payload).eq("id", editingWinner);
         if (error) throw error;
@@ -418,7 +419,7 @@ export default function AdminContentPanel({ db, user }) {
           <h3>{editingWinner ? "Edit winner" : "Add winner"}</h3>
           <label>Hackathon name<input value={winnerForm.hackathon_title} maxLength={120} onChange={(e) => setWinnerForm({ ...winnerForm, hackathon_title: e.target.value })} required /></label>
           <label>Hackathon slug<input value={winnerForm.hackathon_slug} maxLength={100} onChange={(e) => setWinnerForm({ ...winnerForm, hackathon_slug: slugify(e.target.value) })} required /></label>
-          <label>Competition date<input type="date" value={winnerForm.competition_date} onChange={(e) => setWinnerForm({ ...winnerForm, competition_date: e.target.value })} /></label>
+          <label>Competition date<input type="date" required value={winnerForm.competition_date} onChange={(e) => setWinnerForm({ ...winnerForm, competition_date: e.target.value })} /></label>
           <label>Place<select value={winnerForm.place} onChange={(e) => setWinnerForm({ ...winnerForm, place: e.target.value })}><option value="1">1st place</option><option value="2">2nd place</option><option value="3">3rd place</option></select></label>
           <label>Winner name<input value={winnerForm.winner_name} minLength={2} maxLength={120} onChange={(e) => setWinnerForm({ ...winnerForm, winner_name: e.target.value })} required /></label>
           <label>Winning project<input value={winnerForm.project_name} minLength={2} maxLength={120} onChange={(e) => setWinnerForm({ ...winnerForm, project_name: e.target.value })} required /></label>

@@ -15,7 +15,7 @@ export default async function WinnersContent() {
     .order("place", { ascending: true });
   const rows = data || [];
   const groups = rows.reduce((result, row) => {
-    const key = row.hackathon_slug;
+    const key = row.hackathon_slug + "-" + (row.competition_date || "undated");
     if (!result[key]) result[key] = { title: row.hackathon_title, date: row.competition_date, winners: [] };
     result[key].winners.push(row);
     return result;
