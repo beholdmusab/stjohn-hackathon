@@ -102,7 +102,7 @@ export function AccountHeader() {
     <header className="account-header">
       <Link className="brand" href="/">
         <BrandMark className="brand-mark-svg" size={36} />
-        <span className="brand-name">HACK<br />CLUB</span>
+        <span className="brand-name">HACKATHON<br />CLUB</span>
       </Link>
       <Link href="/" className="account-return">← Public website</Link>
     </header>
