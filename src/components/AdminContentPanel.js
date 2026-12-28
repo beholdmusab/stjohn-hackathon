@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { downloadCsv } from "@/lib/downloadCsv";
 
 const sections = [
@@ -87,7 +87,7 @@ export default function AdminContentPanel({ db, user }) {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     if (!db) return;
     setLoading(true);
     const results = await Promise.all([
@@ -110,9 +110,9 @@ export default function AdminContentPanel({ db, user }) {
       setNotice(null);
     }
     setLoading(false);
-  };
+  }, [db]);
 
-  useEffect(() => { load(); }, [db]);
+  useEffect(() => { load(); }, [load]);
 
   const saveAnnouncement = async (event) => {
     event.preventDefault();
