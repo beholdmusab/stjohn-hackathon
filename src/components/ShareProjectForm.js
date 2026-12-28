@@ -17,7 +17,7 @@ function isWebUrl(value) {
 }
 
 function isAllowedDocument(file) {
-  return /\\.(pdf|md|markdown|txt)$/i.test(file.name);
+  return /\.(pdf|md|markdown|txt)$/i.test(file.name);
 }
 
 export default function ShareProjectForm() {
