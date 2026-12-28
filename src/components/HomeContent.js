@@ -431,7 +431,7 @@ export default function HomeContent() {
             <a href="https://github.com/skills/introduction-to-github" target="_blank" rel="noreferrer"><span>TOOLS / COLLABORATION</span><strong>GitHub Skills</strong><b>↗</b></a>
           </div>
           <div className="work-steps" aria-label="A way to work together">
-            [["START WITH CURIOSITY", "Notice a question.", "Look for something worth understanding or making easier."], ["FIND ANOTHER VIEW", "Bring people in.", "Pair different interests and skills around the same problem."], ["MAKE IT VISIBLE", "Try a first version.", "Build enough to get feedback, then decide what to change."], ["LEAVE THE DOOR OPEN", "Share what you learn.", "Show the work, keep the useful parts, and help someone else start."]].map(([label, title, text], index) => (
+            {[["START WITH CURIOSITY", "Notice a question.", "Look for something worth understanding or making easier."], ["FIND ANOTHER VIEW", "Bring people in.", "Pair different interests and skills around the same problem."], ["MAKE IT VISIBLE", "Try a first version.", "Build enough to get feedback, then decide what to change."], ["LEAVE THE DOOR OPEN", "Share what you learn.", "Show the work, keep the useful parts, and help someone else start."]].map(([label, title, text], index) => (
               <Reveal className="work-step" key={title} delay={index * 70}><span>{label}</span><h3>{title}</h3><p>{text}</p></Reveal>
             ))}
           </div>
