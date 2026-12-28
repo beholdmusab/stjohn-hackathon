@@ -6004,3 +6004,42 @@ body { background-attachment: fixed, fixed, fixed !important; }
   .hackathon-feature-wrap { margin-inline:14px !important; }
   .hackathons-carousel .hackathon-slide { flex-basis:calc(100vw - 60px) !important; width:calc(100vw - 60px) !important; min-width:calc(100vw - 60px) !important; max-width:calc(100vw - 60px) !important; }
 }
+
+
+/* Final Take Part proportions and floating carousel controls. */
+.hackathons-carousel .hackathon-feature-card {
+  min-height: 0 !important;
+  height: 100% !important;
+}
+.hackathons-carousel .hackathon-feature-main,
+.hackathons-carousel .hackathon-feature-side {
+  min-height: 0 !important;
+}
+.hackathons-carousel .carousel-controls:not([hidden]) {
+  top: 50% !important;
+  right: -25px !important;
+  left: -25px !important;
+  width: auto !important;
+  z-index: 30 !important;
+  pointer-events: none !important;
+}
+.hackathons-carousel .carousel-controls button {
+  position: relative !important;
+  z-index: 31 !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255,128,87,.8) !important;
+  background: #171d18 !important;
+  box-shadow: 0 7px 22px rgba(0,0,0,.55), 0 2px 7px rgba(0,0,0,.35) !important;
+  pointer-events: auto !important;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease !important;
+}
+.hackathons-carousel .carousel-controls button:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 10px 26px rgba(0,0,0,.62), 0 0 0 3px rgba(255,128,87,.12) !important;
+}
+@media (max-width:760px) {
+  .hackathons-carousel .carousel-controls:not([hidden]) { right:-17px !important; left:-17px !important; }
+  .hackathons-carousel .carousel-controls button { width:36px !important; height:36px !important; }
+}
