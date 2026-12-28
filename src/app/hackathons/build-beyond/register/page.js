@@ -1,10 +1,5 @@
-import BuildBeyondRegistrationPage from "@/components/BuildBeyondRegistrationPage";
+import { redirect } from "next/navigation";
 
-export const metadata = {
-  title: "Register for BUILD BEYOND | St. John's Hackathon Club",
-  description: "BUILD BEYOND registration form, prize details, and participation information.",
-};
-
-export default function RegisterBuildBeyondPage() {
-  return <BuildBeyondRegistrationPage />;
+export default function RegistrationRedirect() {
+  redirect("/hackathons/build-beyond#register");
 }

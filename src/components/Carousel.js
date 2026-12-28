@@ -292,10 +292,10 @@ export function HackathonCard({ item }) {
         <span className="hackathon-feature-prize-detail">{isBuildBeyond ? (item.prizeDetail || "Any available subscriptions · not cash") : "A joint challenge by both student clubs"}</span>
         {isBuildBeyond ? (
           <div className="hackathon-feature-actions">
-            <Link className="hackathon-feature-open" href="/hackathons/build-beyond/guidelines">
+            <Link className="hackathon-feature-open" href="/hackathons/build-beyond#guidelines">
               READ GUIDELINES <b>↗</b>
             </Link>
-            <Link className="hackathon-feature-open" href="/hackathons/build-beyond/register">
+            <Link className="hackathon-feature-open" href="/hackathons/build-beyond#register">
               REGISTRATION DETAILS <b>↗</b>
             </Link>
             <span className="hackathon-feature-registration-status">REGISTRATION OPENING SOON</span>

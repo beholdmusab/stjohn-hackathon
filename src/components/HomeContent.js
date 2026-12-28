@@ -16,7 +16,7 @@ export async function loadItems(source, kind) {
         description: "An anything-goes hackathon. Build hardware, software, or a combination of both. AI tools are permitted. Follow an idea wherever it leads.",
         category: "STJHC / OPEN-ENDED HACKATHON",
         href: "/hackathons/build-beyond",
-        registerHref: "/hackathons/build-beyond/register",
+        registerHref: "/hackathons/build-beyond#register",
         meta: "HARDWARE + SOFTWARE · AI TOOLS PERMITTED",
         featured: true,
         eventType: "build-beyond",
