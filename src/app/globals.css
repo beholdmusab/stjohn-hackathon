@@ -6131,3 +6131,52 @@ body { background-attachment: fixed, fixed, fixed !important; }
 /* Compact event state label: status is distinct from the featured marker. */
 .hackathon-status-badge { display:inline-flex; align-items:center; width:max-content; max-width:100%; margin:10px 8px 0 0; padding:6px 9px; border:1px solid rgba(255,152,118,.42); border-radius:999px; color:#ffb08f; font:500 9px/1.2 var(--font-ibm-plex-mono),monospace; letter-spacing:.08em; }
 .hackathon-status-badge.status-neutral { border-color:rgba(190,205,192,.28); color:#bdc8be; }
+
+
+/* Public records: calendar and verified winners archive. */
+.public-records-page { width:min(1120px,calc(100% - 48px)); margin:0 auto; padding:clamp(72px,10vw,132px) 0 90px; color:#e9eee9; }
+.public-records-hero { max-width:760px; margin:0 0 56px; }
+.public-records-hero h1 { margin:14px 0 18px; font-size:clamp(42px,7vw,82px); line-height:.98; letter-spacing:-.055em; }
+.public-records-hero h1 em { color:var(--orange,#ff8057); font-style:normal; }
+.public-records-hero > p:last-child { max-width:620px; color:#aab5ac; line-height:1.75; }
+.records-state,.records-empty { padding:30px; border:1px solid rgba(220,235,220,.13); background:rgba(255,255,255,.018); color:#aab5ac; }
+.records-empty span { color:#ff9a72; font:11px var(--font-ibm-plex-mono),monospace; letter-spacing:.12em; }
+.records-empty h2 { color:#edf1ec; margin:14px 0 8px; font-size:clamp(24px,4vw,36px); }
+.records-empty p { max-width:560px; line-height:1.7; }
+.records-groups { display:grid; gap:54px; }
+.records-group { border-top:1px solid rgba(220,235,220,.16); padding-top:22px; }
+.records-group-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:28px; }
+.records-group-heading h2 { margin:8px 0 0; font-size:clamp(24px,4vw,38px); }
+.records-group-heading > a,.records-group-heading > span,.records-back-links a,.records-quick-links a { color:#ff9a72; font:11px var(--font-ibm-plex-mono),monospace; letter-spacing:.06em; text-decoration:none; }
+.calendar-timeline { display:grid; gap:0; border-left:1px solid rgba(255,128,87,.45); margin-left:7px; }
+.calendar-item { position:relative; display:grid; grid-template-columns:1fr; padding:0 0 30px 24px; }
+.calendar-dot { position:absolute; left:-5px; top:4px; width:9px; height:9px; border-radius:50%; background:#ff8057; box-shadow:0 0 0 5px rgba(255,128,87,.1); }
+.calendar-kind,.winner-place { color:#ff9a72; font:10px var(--font-ibm-plex-mono),monospace; letter-spacing:.1em; text-transform:uppercase; }
+.calendar-item h3 { margin:6px 0; font-size:20px; }
+.calendar-item time,.calendar-end { color:#b0bbb1; font-size:13px; }
+.calendar-item > div > p:last-child { color:#aab5ac; line-height:1.6; }
+.winners-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+.winner-card { min-width:0; padding:16px; border:1px solid rgba(220,235,220,.14); background:rgba(255,255,255,.02); }
+.winner-card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; margin-bottom:16px; }
+.winner-card h3 { margin:8px 0; font-size:22px; }
+.winner-author { color:#aab5ac; }
+.winner-card a { color:#ff9a72; font:11px var(--font-ibm-plex-mono),monospace; text-decoration:none; }
+.records-back-links,.records-quick-links { display:flex; flex-wrap:wrap; gap:22px; margin-top:34px; }
+.records-quick-links { padding-top:22px; border-top:1px solid rgba(220,235,220,.12); }
+.news-card-image { width:100%; max-height:180px; object-fit:cover; display:block; margin:0 0 14px; }
+.admin-content-tabs { margin:20px 0; }
+.admin-content-layout { display:grid; grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr); gap:22px; align-items:start; }
+.admin-content-form,.admin-content-card { min-width:0; padding:20px; border:1px solid rgba(220,235,220,.14); background:rgba(255,255,255,.018); }
+.admin-content-form { display:grid; gap:14px; }
+.admin-content-form h3,.admin-content-list h3 { margin:0 0 8px; font-size:20px; }
+.admin-content-form label { display:grid; gap:7px; color:#c6d0c6; font-size:12px; }
+.admin-content-form input,.admin-content-form textarea,.admin-content-form select { width:100%; min-width:0; padding:11px 12px; border:1px solid rgba(220,235,220,.2); border-radius:3px; background:#101713; color:#edf1ec; font:13px inherit; }
+.admin-content-form textarea { resize:vertical; }
+.admin-form-optional { color:#89968b; font-size:9px; letter-spacing:.08em; }
+.admin-content-date-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.admin-content-list { display:grid; gap:14px; min-width:0; }
+.admin-content-card h4 { margin:10px 0 6px; font-size:18px; }
+.admin-content-card p { color:#aab5ac; line-height:1.55; overflow-wrap:anywhere; }
+.admin-content-card .admin-project-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+.admin-content-card .admin-project-actions .admin-project-actions { margin:0; }
+@media(max-width:760px) { .public-records-page { width:calc(100% - 32px); padding-top:86px; } .records-group-heading { align-items:flex-start; flex-direction:column; } .admin-content-layout { grid-template-columns:1fr; } .admin-content-date-grid { grid-template-columns:1fr; } }

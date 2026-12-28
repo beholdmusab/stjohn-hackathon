@@ -177,7 +177,7 @@ export function Announcements() {
     const db = getSupabase();
     if (!db) return;
     db.from("announcements")
-      .select("id,title,body,published_at")
+      .select("id,title,body,published_at,image_url,external_url")
       .eq("status", "published")
       .order("published_at", { ascending: false })
       .limit(4)
@@ -285,7 +285,7 @@ export default function HomeContent() {
     const db = getSupabase();
     if (!db) return;
     db.from("announcements")
-      .select("id,title,body,published_at")
+      .select("id,title,body,published_at,image_url,external_url")
       .eq("status", "published")
       .order("published_at", { ascending: false })
       .limit(4)
@@ -381,6 +381,7 @@ export default function HomeContent() {
             {announcements.length ? announcements.map((announcement) => (
               <article className="news-card" key={announcement.id}>
                 <time dateTime={announcement.published_at}>{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(announcement.published_at))}</time>
+                {announcement.image_url && <img className="news-card-image" src={announcement.image_url} alt="" loading="lazy" />}
                 <h3>{announcement.title}</h3><p>{announcement.body}</p>
                 {announcement.external_url && <a href={announcement.external_url} target="_blank" rel="noopener noreferrer">Read more ↗</a>}
                 <span className="news-card-mark" aria-hidden="true">↗</span>
@@ -403,6 +404,7 @@ export default function HomeContent() {
                   </Link>
                 )) : <div className="past-events-empty"><span>ARCHIVE / 001</span><h3>The archive is waiting.</h3><p>There are no past events published yet. Completed events will appear here once their dates and details are published.</p></div>}
               </div>
+              <div className="records-quick-links"><Link href="/calendar">View hackathon calendar ↗</Link><Link href="/winners">Browse winners archive ↗</Link></div>
             </div>
           </div>
         </div>

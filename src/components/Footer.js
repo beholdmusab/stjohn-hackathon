@@ -21,6 +21,8 @@ export default function Footer() {
           <Link href="/#take-part">Take part</Link>
           <Link href="/#projects">Projects</Link>
           <Link href="/#news">News</Link>
+          <Link href="/calendar">Calendar</Link>
+          <Link href="/winners">Winners</Link>
           <Link href="/#past-events">Past events</Link>
           <Link href="/#how-we-work">How we work</Link>
           <Link href="/register">Join</Link>

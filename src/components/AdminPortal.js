@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import BrandMark from "./BrandMark";
+import AdminContentPanel from "./AdminContentPanel";
 
 const registrationStatuses = ["new", "reviewed", "accepted", "declined"];
 const applicationStatuses = ["new", "reviewing", "accepted", "rejected"];
@@ -395,7 +396,7 @@ export default function AdminPortal() {
             <div>
               <p className="section-kicker">STJHC / PRIVATE PORTAL</p>
               <h1 className="admin-title">Community dashboard.</h1>
-              <p>Review public project submissions and manage club registrations.</p>
+              <p>Review projects, manage registrations, and publish club updates.</p>
             </div>
             <button className="admin-action" id="admin-signout" type="button" onClick={signOut}>Sign out</button>
           </div>
@@ -420,6 +421,9 @@ export default function AdminPortal() {
             </button>
             <button type="button" role="tab" aria-selected={activeTab === "registrations"} className={activeTab === "registrations" ? "is-active" : ""} onClick={() => setActiveTab("registrations")}>
               Club registrations
+            </button>
+            <button type="button" role="tab" aria-selected={activeTab === "publishing"} className={activeTab === "publishing" ? "is-active" : ""} onClick={() => setActiveTab("publishing")}>
+              Publishing
             </button>
           </div>
 
@@ -579,6 +583,8 @@ export default function AdminPortal() {
               </div>
               <p className="admin-note">BUILD BEYOND entries are stored separately from the previous AI hackathon and permanent student project submissions. Only authorized organizers can review or change status.</p>
             </section>
+          ) : activeTab === "publishing" ? (
+            <AdminContentPanel db={db} user={user} />
           ) : (
             <section className="admin-panel admin-applications-panel" role="tabpanel">
               <div className="admin-applications-heading">
@@ -616,7 +622,7 @@ export function AdminHeader() {
     <header className="account-header">
       <Link className="brand" href="/">
         <BrandMark className="brand-mark-svg" size={36} />
-        <span className="brand-name">HACK<br />CLUB</span>
+        <span className="brand-name">HACKATHON<br />CLUB</span>
       </Link>
       <span className="account-return">ORGANIZER ACCESS / PRIVATE</span>
     </header>
