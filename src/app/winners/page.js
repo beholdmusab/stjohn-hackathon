@@ -1,0 +1,1 @@
+import WinnersContent from "@/components/WinnersContent";\n\nexport const metadata = { title: "Winners Archive | St. John Hackathon Club", description: "Published winners and winning projects from club competitions." };\n\nexport default function WinnersPage() { return <WinnersContent />; }\n

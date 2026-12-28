@@ -1,0 +1,1 @@
+import CalendarContent from "@/components/CalendarContent";\n\nexport const metadata = { title: "Hackathon Calendar | St. John Hackathon Club", description: "Upcoming competition dates and important deadlines." };\n\nexport default function CalendarPage() { return <CalendarContent />; }\n
