@@ -18,12 +18,12 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <nav className="footer-nav" aria-label="Footer navigation">
-          <Link href="/#the-club">What happens</Link>
-          <Link href="/#hackathons">Hackathons</Link>
+          <Link href="/#take-part">Take part</Link>
           <Link href="/#projects">Projects</Link>
-          <Link href="/#community">How it works</Link>
-          <Link href="/#get-involved">Join</Link>
-          <Link href="/#announcements">Announcements</Link>
+          <Link href="/#news">News</Link>
+          <Link href="/#past-events">Past events</Link>
+          <Link href="/#how-we-work">How we work</Link>
+          <Link href="/register">Join</Link>
           <Link href="/#contact">Contact</Link>
         </nav>
         <span>© <span id="copyright-year">2026</span> ST. JOHN&apos;S HACKATHON CLUB</span>
