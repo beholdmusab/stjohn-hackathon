@@ -48,13 +48,12 @@ export default function ItemDetail() {
       <header className="account-header">
         <Link className="brand" href="/">
           <BrandMark className="brand-mark-svg" size={36} />
-          <span className="brand-name">HACK<br />CLUB</span>
+          <span className="brand-name">HACKATHON<br />CLUB</span>
         </Link>
         <nav className="detail-nav">
-          <Link href="/#hackathons">Hackathons</Link>
+          <Link href="/#take-part">Hackathons</Link>
           <Link href="/#projects">Projects</Link>
           <Link className="public-register" href="/register">Register</Link>
-          <Link className="public-login" href="/admin">Organizer portal</Link>
         </nav>
       </header>
       <main className="detail-main" id="detail-main">

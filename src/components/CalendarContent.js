@@ -9,8 +9,7 @@ function formatDate(value) {
 }
 
 function eventHref(slug) {
-  if (slug === "build-beyond" || slug === "make-anything-useful") return "/hackathons/" + slug;
-  return "/hackathons";
+  return "/hackathons/" + slug;
 }
 
 export default function CalendarContent() {

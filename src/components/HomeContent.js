@@ -237,7 +237,7 @@ export function Announcements() {
     const db = getSupabase();
     if (!db) return;
     db.from("hackathons")
-      .select("id,title,theme,description,starts_at")
+      .select("id,slug,title,theme,description,starts_at")
       .eq("status", "published")
       .lt("starts_at", new Date().toISOString())
       .order("starts_at", { ascending: false })
@@ -345,7 +345,7 @@ export default function HomeContent() {
     const db = getSupabase();
     if (!db) return;
     db.from("hackathons")
-      .select("id,title,theme,description,starts_at")
+      .select("id,slug,title,theme,description,starts_at")
       .eq("status", "published")
       .lt("starts_at", new Date().toISOString())
       .order("starts_at", { ascending: false })
@@ -444,7 +444,7 @@ export default function HomeContent() {
               </Reveal>
               <div className="past-events-grid">
                 {pastEvents.length ? pastEvents.map((event) => (
-                  <Link className="past-event-card" key={event.id} href={'/item?kind=hackathon&id=' + encodeURIComponent(event.id)}>
+                  <Link className="past-event-card" key={event.id} href={event.slug ? '/hackathons/' + event.slug : '/item?kind=hackathon&id=' + encodeURIComponent(event.id)}>
                     <span className="past-event-date">{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(event.starts_at))}</span>
                     <span className="past-event-theme">{event.theme || "ST. JOHN HACKATHON CLUB"}</span>
                     <h3>{event.title}</h3><p>{event.description}</p><span className="past-event-link">VIEW EVENT <b>↗</b></span>
