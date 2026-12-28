@@ -333,7 +333,7 @@ export default function AdminContentPanel({ db, user }) {
       {activeSection === "announcements" && <div className="admin-content-layout">
         <form className="admin-content-form" onSubmit={saveAnnouncement}>
           <h3>{editingAnnouncement ? "Edit announcement" : "New announcement"}</h3>
-          <label>Title<input value={announcementForm.title} maxLength={140} onChange={(e) => setAnnouncementForm({ ...announcementForm, title: e.target.value })} required /></label>
+          <label>Title<input value={announcementForm.title} minLength={2} maxLength={120} onChange={(e) => setAnnouncementForm({ ...announcementForm, title: e.target.value })} required /></label>
           <label>Short description<textarea value={announcementForm.body} rows={4} maxLength={1200} onChange={(e) => setAnnouncementForm({ ...announcementForm, body: e.target.value })} required /></label>
           <label>Image URL <span className="admin-form-optional">OPTIONAL</span><input type="url" value={announcementForm.image_url} onChange={(e) => setAnnouncementForm({ ...announcementForm, image_url: e.target.value })} placeholder="https://…" /></label>
           <label>External link <span className="admin-form-optional">OPTIONAL</span><input type="url" value={announcementForm.external_url} onChange={(e) => setAnnouncementForm({ ...announcementForm, external_url: e.target.value })} placeholder="https://…" /></label>
@@ -352,7 +352,7 @@ export default function AdminContentPanel({ db, user }) {
       {activeSection === "events" && <div className="admin-content-layout">
         <form className="admin-content-form" onSubmit={saveEvent}>
           <h3>{editingEvent ? "Edit hackathon" : "Create hackathon"}</h3>
-          <label>Event name<input value={eventForm.title} maxLength={140} onChange={(e) => setEventForm({ ...eventForm, title: e.target.value })} required /></label>
+          <label>Event name<input value={eventForm.title} minLength={2} maxLength={120} onChange={(e) => setEventForm({ ...eventForm, title: e.target.value })} required /></label>
           <label>URL slug<input value={eventForm.slug} maxLength={100} onChange={(e) => setEventForm({ ...eventForm, slug: slugify(e.target.value) })} placeholder="event-name" /></label>
           <label>Tagline<input value={eventForm.tagline} maxLength={180} onChange={(e) => setEventForm({ ...eventForm, tagline: e.target.value })} /></label>
           <label>Theme / category<input value={eventForm.theme} maxLength={100} onChange={(e) => setEventForm({ ...eventForm, theme: e.target.value })} /></label>
@@ -395,9 +395,9 @@ export default function AdminContentPanel({ db, user }) {
       {activeSection === "calendar" && <div className="admin-content-layout">
         <form className="admin-content-form" onSubmit={saveMilestone}>
           <h3>{editingMilestone ? "Edit calendar item" : "Add calendar item"}</h3>
-          <label>Hackathon name<input value={milestoneForm.hackathon_title} maxLength={120} onChange={(e) => setMilestoneForm({ ...milestoneForm, hackathon_title: e.target.value })} required /></label>
+          <label>Hackathon name<input value={milestoneForm.hackathon_title} minLength={2} maxLength={120} onChange={(e) => setMilestoneForm({ ...milestoneForm, hackathon_title: e.target.value })} required /></label>
           <label>Hackathon slug<input value={milestoneForm.hackathon_slug} maxLength={100} onChange={(e) => setMilestoneForm({ ...milestoneForm, hackathon_slug: slugify(e.target.value) })} required /></label>
-          <label>Milestone title<input value={milestoneForm.title} maxLength={120} onChange={(e) => setMilestoneForm({ ...milestoneForm, title: e.target.value })} required /></label>
+          <label>Milestone title<input value={milestoneForm.title} minLength={2} maxLength={120} onChange={(e) => setMilestoneForm({ ...milestoneForm, title: e.target.value })} required /></label>
           <label>Milestone type<select value={milestoneForm.kind} onChange={(e) => setMilestoneForm({ ...milestoneForm, kind: e.target.value })}>{milestoneKinds.map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
           <label>Starts at<input type="datetime-local" value={milestoneForm.starts_at} onChange={(e) => setMilestoneForm({ ...milestoneForm, starts_at: e.target.value })} required /></label>
           <label>Ends at <span className="admin-form-optional">OPTIONAL</span><input type="datetime-local" value={milestoneForm.ends_at} onChange={(e) => setMilestoneForm({ ...milestoneForm, ends_at: e.target.value })} /></label>
@@ -420,8 +420,8 @@ export default function AdminContentPanel({ db, user }) {
           <label>Hackathon slug<input value={winnerForm.hackathon_slug} maxLength={100} onChange={(e) => setWinnerForm({ ...winnerForm, hackathon_slug: slugify(e.target.value) })} required /></label>
           <label>Competition date<input type="date" value={winnerForm.competition_date} onChange={(e) => setWinnerForm({ ...winnerForm, competition_date: e.target.value })} /></label>
           <label>Place<select value={winnerForm.place} onChange={(e) => setWinnerForm({ ...winnerForm, place: e.target.value })}><option value="1">1st place</option><option value="2">2nd place</option><option value="3">3rd place</option></select></label>
-          <label>Winner name<input value={winnerForm.winner_name} maxLength={120} onChange={(e) => setWinnerForm({ ...winnerForm, winner_name: e.target.value })} required /></label>
-          <label>Winning project<input value={winnerForm.project_name} maxLength={120} onChange={(e) => setWinnerForm({ ...winnerForm, project_name: e.target.value })} required /></label>
+          <label>Winner name<input value={winnerForm.winner_name} minLength={2} maxLength={120} onChange={(e) => setWinnerForm({ ...winnerForm, winner_name: e.target.value })} required /></label>
+          <label>Winning project<input value={winnerForm.project_name} minLength={2} maxLength={120} onChange={(e) => setWinnerForm({ ...winnerForm, project_name: e.target.value })} required /></label>
           <label>Project image URL <span className="admin-form-optional">OPTIONAL</span><input type="url" value={winnerForm.project_image_url} onChange={(e) => setWinnerForm({ ...winnerForm, project_image_url: e.target.value })} placeholder="https://…" /></label>
           <label>Project URL <span className="admin-form-optional">OPTIONAL</span><input type="url" value={winnerForm.project_url} onChange={(e) => setWinnerForm({ ...winnerForm, project_url: e.target.value })} placeholder="https://…" /></label>
           <label>Publication state<select value={winnerForm.status} onChange={(e) => setWinnerForm({ ...winnerForm, status: e.target.value })}><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
