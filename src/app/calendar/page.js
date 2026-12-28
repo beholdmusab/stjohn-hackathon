@@ -1,5 +1,1 @@
-import CalendarContent from "@/components/CalendarContent";
-
-export const metadata = { title: "Hackathon Calendar | St. John Hackathon Club", description: "Upcoming competition dates and important deadlines." };
-
-export default function CalendarPage() { return <CalendarContent />; }
+import CalendarContent from "@/components/CalendarContent";\n\nexport const dynamic = "force-dynamic";\nexport const metadata = { title: "Hackathon Calendar | St. John Hackathon Club", description: "Upcoming competition dates and important deadlines." };\n\nexport default function CalendarPage() { return <CalendarContent />; }\n

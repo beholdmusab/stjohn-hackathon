@@ -1,38 +1,21 @@
-"use client";
+"use server";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { getSupabase } from "@/lib/supabase";
+import { createClient } from "@supabase/supabase-js";
+import { supabaseConfig } from "@/utils/supabase/config";
 
 const places = { 1: "1ST PLACE", 2: "2ND PLACE", 3: "3RD PLACE" };
 
-export default function WinnersContent() {
-  const [rows, setRows] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    const db = getSupabase();
-    let alive = true;
-    if (!db) {
-      setLoading(false);
-      setError(true);
-      return () => { alive = false; };
-    }
-    db.from("hackathon_winners")
-      .select("id,hackathon_slug,hackathon_title,competition_date,place,winner_name,project_name,project_image_url,project_url")
-      .eq("status", "published")
-      .order("competition_date", { ascending: false })
-      .order("place", { ascending: true })
-      .then(({ data, error: queryError }) => {
-        if (!alive) return;
-        if (queryError) setError(true);
-        else setRows(data || []);
-        setLoading(false);
-      });
-    return () => { alive = false; };
-  }, []);
-
+export default async function WinnersContent() {
+  const db = createClient(supabaseConfig.url, supabaseConfig.publishableKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data, error } = await db.from("hackathon_winners")
+    .select("id,hackathon_slug,hackathon_title,competition_date,place,winner_name,project_name,project_image_url,project_url")
+    .eq("status", "published")
+    .order("competition_date", { ascending: false })
+    .order("place", { ascending: true });
+  const rows = data || [];
   const groups = rows.reduce((result, row) => {
     const key = row.hackathon_slug;
     if (!result[key]) result[key] = { title: row.hackathon_title, date: row.competition_date, winners: [] };
@@ -47,7 +30,7 @@ export default function WinnersContent() {
         <h1>Built. Shown. <em>Recognized.</em></h1>
         <p>A permanent record of published competition results and the student projects behind them.</p>
       </div>
-      {loading ? <p className="records-state" role="status">Loading published results…</p> : error ? (
+      {error ? (
         <p className="records-state" role="alert">The winners archive could not be loaded right now. Please try again later.</p>
       ) : Object.keys(groups).length === 0 ? (
         <div className="records-empty"><span>ARCHIVE / 001</span><h2>No winners published yet.</h2><p>When a competition is completed and results are confirmed, the winners will appear here. No results are invented or pre-filled.</p></div>
