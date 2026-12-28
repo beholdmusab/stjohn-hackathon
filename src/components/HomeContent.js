@@ -491,7 +491,7 @@ export default function HomeContent() {
           </div>
           <div className="join-section" id="get-involved">
             <div className="join-panel">
-              <div className="section-marker join-marker"><span>05</span><i /><b>GET INVOLVED</b></div>
+              <div className="section-marker join-marker"><span>↗</span><i /><b>GET INVOLVED</b></div>
               <Reveal className="join-content"><h2>Start where<br /><em>you are.</em></h2><p>Curious about building with other students? Tell us what you’d like to explore and take the first step.</p><Link className="button button-dark" href="/register">Join / Participate <span>↗</span></Link></Reveal>
               <div className="join-side-note"><span>NO EXPERIENCE REQUIRED</span><i /><span>JUST BRING CURIOSITY</span></div><span className="join-mark" aria-hidden="true">STJ<br />HC<span>+</span></span>
             </div>
