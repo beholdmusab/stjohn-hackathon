@@ -1,7 +1,16 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import BrandMark from "./BrandMark";
 
 export default function Footer() {
+  const [year, setYear] = useState(null);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer className="site-footer">
       <div className="footer-main">
@@ -28,7 +37,7 @@ export default function Footer() {
           <Link href="/register">Join</Link>
           <Link href="/#contact">Contact</Link>
         </nav>
-        <span>© <span id="copyright-year">2026</span> ST. JOHN&apos;S HACKATHON CLUB</span>
+        <span>© <span id="copyright-year">{year ?? ""}</span> ST. JOHN&apos;S HACKATHON CLUB</span>
         <a href="https://stjohn.edu.et" target="_blank" rel="noreferrer">
           ST. JOHN SCHOOL ↗
         </a>

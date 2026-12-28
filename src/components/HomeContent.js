@@ -60,7 +60,7 @@ export async function loadItems(source, kind) {
         eventType: "ai-club",
         prizes: [],
         actionLabel: "SUBMISSIONS CLOSED UNTIL JAN 1",
-        statusLabel: "SUBMISSIONS CLOSED",
+        statusLabel: "SUBMISSIONS CLOSED · UNTIL JAN 1",
         statusKind: "closed",
       },
     ];

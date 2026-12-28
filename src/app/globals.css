@@ -6236,3 +6236,55 @@ body { background-attachment: fixed, fixed, fixed !important; }
 .build-beyond-faq summary::after { content:"+"; float:right; color:#ff9c78; font:18px var(--font-ibm-plex-mono),monospace; }
 .build-beyond-faq details[open] summary::after { content:"−"; }
 .build-beyond-faq details p { max-width:700px; margin:12px 0 0; color:#aeb9af; line-height:1.7; }
+
+
+/* Final layout polish: content-driven cards and status text that can wrap. */
+.hackathons-carousel .hackathon-feature-card {
+  height: auto !important;
+  min-height: 320px !important;
+  align-self: stretch;
+}
+.hackathons-carousel .hackathon-feature-main,
+.hackathons-carousel .hackathon-feature-side {
+  min-width: 0;
+}
+.hackathons-carousel .hackathon-status-badge,
+.hackathons-carousel .hackathon-feature-registration-status {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.hackathons-carousel .hackathon-feature-registration-status {
+  display: block;
+  width: 100%;
+}
+.carousel-shell .project-card {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  align-self: stretch;
+}
+.project-card-main,
+.project-card-copy { min-width: 0; }
+.project-card-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 20px;
+}
+.project-card h3,
+.project-card .card-description {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.project-card .project-details { margin-top: auto; padding-top: 14px; }
+.site-footer .footer-main { min-height: 80px; gap: clamp(14px, 2vw, 22px); }
+.site-footer .footer-bottom { min-height: 52px; gap: 12px 18px; padding: 10px 0 4px; }
+.site-footer .footer-nav { gap: 12px 15px; }
+@media (max-width: 760px) {
+  .hackathons-carousel .hackathon-feature-card { height: auto !important; min-height: 0 !important; }
+  .site-footer .footer-main, .site-footer .footer-bottom { gap: 11px; }
+  .site-footer .footer-main { padding: 18px 0; }
+  .site-footer .footer-bottom { padding: 14px 0 4px; }
+}
