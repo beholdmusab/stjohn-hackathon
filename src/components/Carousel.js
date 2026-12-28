@@ -107,9 +107,10 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
 
   const goToSlide = (index) => {
     const viewport = viewportRef.current;
-    if (!viewport || !items.length) return;
-    const nextIndex = Math.max(0, Math.min(items.length - 1, index));
-    viewport.scrollTo({ left: nextIndex * viewport.clientWidth, behavior: "smooth" });
+    const slides = viewport?.querySelectorAll(".hackathon-slide");
+    if (!viewport || !slides?.length) return;
+    const nextIndex = Math.max(0, Math.min(slides.length - 1, index));
+    viewport.scrollTo({ left: slides[nextIndex].offsetLeft, behavior: "smooth" });
     setActiveIndex(nextIndex);
   };
 
@@ -126,7 +127,9 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
   const handleHackathonScroll = () => {
     const viewport = viewportRef.current;
     if (!viewport || !isHackathonCarousel) return;
-    const nextIndex = Math.max(0, Math.min(items.length - 1, Math.round(viewport.scrollLeft / Math.max(1, viewport.clientWidth))));
+    const slides = [...viewport.querySelectorAll(".hackathon-slide")];
+    const nextIndex = slides.reduce((best, slide, index) =>
+      Math.abs(slide.offsetLeft - viewport.scrollLeft) < Math.abs(slides[best].offsetLeft - viewport.scrollLeft) ? index : best, 0);
     setActiveIndex((current) => current === nextIndex ? current : nextIndex);
     updateControls();
   };
@@ -242,6 +245,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
 
 export function HackathonCard({ item }) {
   const isBuildBeyond = item.id === "build-beyond";
+  const isAiClubEvent = item.id === "make-anything-useful-with-ai";
   const prizes = isBuildBeyond ? (item.prizes || []) : [];
   return (
     <article className={`hackathon-feature-card${item.featured ? " is-featured" : ""}`}>
@@ -259,12 +263,12 @@ export function HackathonCard({ item }) {
         </Link>
       </div>
       <aside className="hackathon-feature-side">
-        <span className="hackathon-feature-prize-label">{isBuildBeyond ? "BUILD BEYOND PRIZE POOL" : "PREVIOUS HACKATHON"}</span>
-        <strong>{isBuildBeyond ? (item.prizeTotal || "$30") : "PAST"}</strong>
+        <span className="hackathon-feature-prize-label">{isBuildBeyond ? "BUILD BEYOND PRIZE POOL" : "AI CLUB COLLABORATION"}</span>
+        <strong>{isBuildBeyond ? (item.prizeTotal || "$30") : "AI × YOU"}</strong>
         <div className="hackathon-feature-prize-tiers">
           {prizes.map(([amount, label]) => <div key={label}><b>{amount}</b><span>{label}</span></div>)}
         </div>
-        <span className="hackathon-feature-prize-detail">{isBuildBeyond ? (item.prizeDetail || "Subscription-value rewards · not cash") : "Historical event · no BUILD BEYOND prizes"}</span>
+        <span className="hackathon-feature-prize-detail">{isBuildBeyond ? (item.prizeDetail || "Any available subscriptions · not cash") : "A joint challenge by both student clubs"}</span>
         {isBuildBeyond ? (
           <div className="hackathon-feature-actions">
             <Link className="hackathon-feature-open" href="/hackathons/build-beyond/guidelines">
@@ -277,11 +281,11 @@ export function HackathonCard({ item }) {
           </div>
         ) : (
           <Link className="hackathon-feature-open" href={item.href}>
-            READ THE ARCHIVED BRIEF <b>↗</b>
+            VIEW HACKATHON DETAILS <b>↗</b>
           </Link>
         )}
       </aside>
-      <span className="hackathon-feature-index" aria-hidden="true">{isBuildBeyond ? "01 / FEATURED HACKATHON" : "02 / PREVIOUS HACKATHON"}</span>
+      <span className="hackathon-feature-index" aria-hidden="true">{isBuildBeyond ? "01 / FEATURED HACKATHON" : "02 / AI CLUB COLLABORATION"}</span>
     </article>
   );
 }

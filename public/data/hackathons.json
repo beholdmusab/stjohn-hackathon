@@ -3,30 +3,44 @@
     "id": "build-beyond",
     "title": "BUILD BEYOND",
     "tagline": "Turn ideas into reality.",
-    "description": "An open-ended hardware and software hackathon where students turn ideas into real projects. AI tools are welcome, but never required.",
-    "category": "STJHC / FLAGSHIP HACKATHON",
+    "description": "An anything-goes hackathon. Build hardware, software, or a combination of both. AI tools are permitted. Follow an idea wherever it leads.",
+    "category": "STJHC / OPEN-ENDED HACKATHON",
     "href": "/hackathons/build-beyond",
     "registerHref": "/hackathons/build-beyond/register",
-    "meta": "HARDWARE + SOFTWARE · OPEN-ENDED",
+    "meta": "HARDWARE + SOFTWARE · AI TOOLS PERMITTED",
     "featured": true,
     "prizeTotal": "$30",
-    "prizeDetail": "SUBSCRIPTION-VALUE REWARDS · NOT CASH",
-    "prizes": [["$15", "1st place"], ["$10", "2nd place"], ["$5", "3rd place"]],
+    "prizeDetail": "ANY AVAILABLE SUBSCRIPTIONS · NOT CASH",
+    "prizes": [
+      [
+        "$15",
+        "1st place"
+      ],
+      [
+        "$10",
+        "2nd place"
+      ],
+      [
+        "$5",
+        "3rd place"
+      ]
+    ],
     "actionLabel": "REGISTRATION OPENING SOON",
     "registrationOpen": false
   },
   {
     "id": "make-anything-useful-with-ai",
     "title": "Make Anything Useful with AI",
-    "description": "A student-led challenge to turn an idea into something genuinely useful with AI.",
-    "category": "STJHC / PREVIOUS HACKATHON",
+    "description": "A collaborative hackathon from the St. John Hackathon Club and the AI Club. Build something genuinely useful with AI.",
+    "category": "IN COLLABORATION WITH THE AI CLUB",
     "href": "/hackathons/make-anything-useful",
     "registerHref": "/hackathons/make-anything-useful",
-    "meta": "2–3 DAYS · ST. JOHN'S STUDENTS",
+    "meta": "AI-FOCUSED · ST. JOHN HACKATHON CLUB × AI CLUB",
     "featured": false,
-    "prizeTotal": "ARCHIVE",
-    "prizeDetail": "PREVIOUS EVENT · NO BUILD BEYOND PRIZES",
+    "prizeTotal": "AI × YOU",
+    "prizeDetail": "A JOINT CHALLENGE BY BOTH STUDENT CLUBS",
     "prizes": [],
-    "actionLabel": "READ THE BRIEF"
+    "actionLabel": "READ THE BRIEF",
+    "tagline": "Turn AI into something useful."
   }
 ]

@@ -5936,3 +5936,71 @@ body { background-attachment: fixed, fixed, fixed !important; }
 .hackathons-carousel .hackathon-slides-track { display: flex !important; width: max-content !important; min-width: 100% !important; gap: 0 !important; padding: 0 !important; transform: none !important; }
 .hackathons-carousel .hackathon-slide { position: relative !important; flex: 0 0 100% !important; width: 100% !important; min-width: 100% !important; max-width: 100% !important; padding-inline: clamp(12px, 2.5vw, 34px) !important; box-sizing: border-box !important; scroll-snap-align: start !important; }
 .hackathons-carousel .hackathon-feature-card { width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+
+
+/* TAKE PART: two independent event cards in a horizontal, peek-next rail. */
+.hackathon-section .section-wrap { min-width: 0; }
+.hackathon-feature-wrap { width: auto; max-width: none; margin: 42px clamp(18px, 4vw, 64px) 0 !important; }
+.hackathons-carousel { position: relative; width: 100%; min-width: 0; overflow: visible !important; }
+.hackathons-carousel .carousel-heading { margin-bottom: 12px; }
+.hackathons-carousel .hackathon-carousel-viewport {
+  position: relative !important; inset: auto !important; transform: none !important;
+  width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+  margin: 0 !important; padding: 12px 0 22px !important;
+  overflow-x: auto !important; overflow-y: hidden !important;
+  scroll-snap-type: x mandatory !important; scroll-behavior: smooth !important;
+  scrollbar-width: none !important; scrollbar-gutter: auto !important;
+  touch-action: pan-x pan-y; cursor: grab;
+}
+.hackathons-carousel .hackathon-carousel-viewport::-webkit-scrollbar { display:none !important; }
+.hackathons-carousel .hackathon-slides-track {
+  display:flex !important; width:max-content !important; min-width:100% !important;
+  gap:20px !important; padding:0 2px !important; transform:none !important;
+}
+.hackathons-carousel .hackathon-slide {
+  position:relative !important; flex:0 0 min(66.666vw, 900px) !important;
+  width:min(66.666vw, 900px) !important; min-width:min(66.666vw, 900px) !important;
+  max-width:min(66.666vw, 900px) !important; padding:0 !important;
+  box-sizing:border-box !important; scroll-snap-align:start !important;
+}
+.hackathons-carousel .hackathon-feature-card {
+  width:100% !important; min-width:0 !important; max-width:100% !important;
+  min-height:320px !important; height:auto !important; box-sizing:border-box !important;
+}
+.hackathons-carousel .carousel-controls { display:none !important; }
+.hackathons-carousel .carousel-controls:not([hidden]) {
+  display:flex !important; position:absolute !important; z-index:12 !important;
+  top:calc(50% + 8px) !important; right:-22px !important; left:-22px !important;
+  justify-content:space-between !important; align-items:center !important;
+  transform:translateY(-50%) !important; pointer-events:none !important;
+}
+.hackathons-carousel .carousel-controls button {
+  display:grid !important; place-items:center; width:42px !important; height:42px !important;
+  border:1px solid #ff8057 !important; border-radius:50% !important;
+  color:#fff !important; background:#172019 !important;
+  box-shadow:0 4px 18px rgba(0,0,0,.35) !important; pointer-events:auto !important;
+}
+.hackathons-carousel .carousel-controls button:hover:not(:disabled) { background:#ff8057 !important; color:#171716 !important; }
+.hackathons-carousel .hackathon-pagination { display:flex; justify-content:center; gap:10px; margin:8px auto 0; }
+.hackathons-carousel .hackathon-pagination button { width:8px; height:8px; border:1px solid #879187; border-radius:50%; background:#39443b; padding:0; }
+.hackathons-carousel .hackathon-pagination button.is-active { width:24px; border-radius:8px; border-color:#ff8057; background:#ff8057; }
+.hackathons-carousel .hackathon-feature-actions { display:flex; flex-direction:column; align-items:flex-start; gap:2px; margin-top:8px; }
+.hackathons-carousel .hackathon-feature-actions .hackathon-feature-open { margin-top:8px; }
+.hackathons-carousel .hackathon-feature-registration-status { margin-top:7px; color:#8a5948; font:8px var(--mono); letter-spacing:.08em; }
+@media (max-width:760px) {
+  .hackathon-feature-wrap { margin:32px 18px 0 !important; }
+  .hackathons-carousel .hackathon-slides-track { gap:14px !important; }
+  .hackathons-carousel .hackathon-slide {
+    flex-basis:calc(100vw - 76px) !important; width:calc(100vw - 76px) !important;
+    min-width:calc(100vw - 76px) !important; max-width:calc(100vw - 76px) !important;
+  }
+  .hackathons-carousel .hackathon-feature-card { min-height:0 !important; }
+  .hackathons-carousel .hackathon-feature-main { padding:25px 22px 22px !important; }
+  .hackathons-carousel .hackathon-feature-side { padding:20px 22px 30px !important; }
+  .hackathons-carousel .carousel-controls:not([hidden]) { right:-13px !important; left:-13px !important; }
+  .hackathons-carousel .carousel-controls button { width:34px !important; height:34px !important; }
+}
+@media (max-width:380px) {
+  .hackathon-feature-wrap { margin-inline:14px !important; }
+  .hackathons-carousel .hackathon-slide { flex-basis:calc(100vw - 60px) !important; width:calc(100vw - 60px) !important; min-width:calc(100vw - 60px) !important; max-width:calc(100vw - 60px) !important; }
+}

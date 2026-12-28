@@ -13,14 +13,15 @@ export async function loadItems(source, kind) {
         id: "build-beyond",
         title: "BUILD BEYOND",
         tagline: "Turn ideas into reality.",
-        description: "An open-ended hardware and software hackathon where students turn ideas into real projects. AI tools are welcome, but never required.",
-        category: "STJHC / FLAGSHIP HACKATHON",
+        description: "An anything-goes hackathon. Build hardware, software, or a combination of both. AI tools are permitted. Follow an idea wherever it leads.",
+        category: "STJHC / OPEN-ENDED HACKATHON",
         href: "/hackathons/build-beyond",
-        registerHref: "/hackathons/build-beyond#register",
-        meta: "HARDWARE + SOFTWARE · OPEN-ENDED",
+        registerHref: "/hackathons/build-beyond/register",
+        meta: "HARDWARE + SOFTWARE · AI TOOLS PERMITTED",
         featured: true,
+        eventType: "build-beyond",
         prizeTotal: "$30",
-        prizeDetail: "SUBSCRIPTION-VALUE REWARDS · NOT CASH",
+        prizeDetail: "ANY AVAILABLE SUBSCRIPTIONS · NOT CASH",
         prizes: [["$15", "1st place"], ["$10", "2nd place"], ["$5", "3rd place"]],
         actionLabel: "REGISTRATION OPENING SOON",
         registrationOpen: false,
@@ -28,16 +29,16 @@ export async function loadItems(source, kind) {
       {
         id: "make-anything-useful-with-ai",
         title: "Make Anything Useful with AI",
-        description: "A student-led challenge to turn an idea into something genuinely useful with AI.",
-        category: "STJHC / PREVIOUS HACKATHON",
+        tagline: "Turn AI into something useful.",
+        description: "A collaborative hackathon from the St. John Hackathon Club and the AI Club. Build something genuinely useful with AI.",
+        category: "IN COLLABORATION WITH THE AI CLUB",
         href: "/hackathons/make-anything-useful",
         registerHref: "/hackathons/make-anything-useful",
-        meta: "2–3 DAYS · ST. JOHN'S STUDENTS",
+        meta: "AI-FOCUSED · ST. JOHN HACKATHON CLUB × AI CLUB",
         featured: false,
-        prizeTotal: "ARCHIVE",
-        prizeDetail: "PREVIOUS EVENT · NO BUILD BEYOND PRIZES",
+        eventType: "ai-club",
         prizes: [],
-        actionLabel: "READ THE BRIEF",
+        actionLabel: "VIEW HACKATHON",
       },
     ];
   }
@@ -340,12 +341,12 @@ export default function HomeContent() {
         </div>
       </section>
 
-      <section className="hackathon-section page-section" id="hackathons" data-section-number="03" data-section-title="HACKATHONS" aria-labelledby="hackathons-title">
+      <section className="hackathon-section page-section" id="take-part" data-section-number="03" data-section-title="TAKE PART" aria-labelledby="hackathons-title">
         <div className="section-wrap">
           <Reveal className="section-heading dark-heading">
-            <div className="section-marker"><span>03</span><i /><b>HACKATHONS</b></div>
-            <h2 id="hackathons-title">A question.<br /><em>Many ways in.</em></h2>
-            <p>BUILD BEYOND is our featured open-ended challenge. The previous AI hackathon remains available in the second slide.</p>
+            <div className="section-marker"><span>03</span><i /><b>TAKE PART</b></div>
+            <h2 id="hackathons-title">Take <em>part.</em></h2>
+            <p>Two ways to build, experiment, and share your work. Explore the featured challenges and open the brief that fits your idea.</p>
           </Reveal>
           <div className="hackathon-feature-wrap">
             {loading ? (
