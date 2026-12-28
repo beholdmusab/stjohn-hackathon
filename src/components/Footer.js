@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <Link className="footer-brand" href="/#intro">
-          <BrandMark className="footer-brand-mark" size={26} /> HACK CLUB
+          <BrandMark className="footer-brand-mark" size={26} /> ST. JOHN'S HACKATHON CLUB
         </Link>
         <p>
           A student community at St. John for building, experimenting, and

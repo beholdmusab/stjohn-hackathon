@@ -145,7 +145,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     const viewport = viewportRef.current;
     // Never capture pointer input that began on a link or control: doing so
     // retargets the click to the carousel and makes nested links feel dead.
-    if (event.target.closest("a, button, input, select, textarea, [role=\"button\"]")) return;
+    if (event.target.closest("a, button, input, select, textarea, [role=button]")) return;
     if (!viewport || viewport.scrollWidth <= viewport.clientWidth || event.button !== 0) return;
     pointer.current = { x: event.clientX, scrollLeft: viewport.scrollLeft };
     suppressClick.current = false;
