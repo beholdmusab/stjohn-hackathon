@@ -37,6 +37,19 @@ export default function DynamicHackathonPage({ event, milestones = [] }) {
   const [refreshStatus] = useState(() => Date.now());
   const status = useMemo(() => eventStatus(event, refreshStatus), [event, refreshStatus]);
   const registrationOpen = status === "Registration Open";
+  const configuredDates = [
+    ["registration_opens_at", "Registration opens", "registration_open"],
+    ["registration_closes_at", "Registration deadline", "registration_deadline"],
+    ["starts_at", "Event starts", "event_start"],
+    ["ends_at", "Event ends", "event_end"],
+    ["submission_deadline", "Submission deadline", "submission_deadline"],
+    ["judging_starts_at", "Judging begins", "judging"],
+    ["results_at", "Results announced", "results"],
+  ].filter(([field]) => event[field]).map(([field, title, kind]) => ({
+    id: event.slug + "-" + field, title, kind, starts_at: event[field],
+    description: "Published event date.",
+  }));
+  const timelineItems = [...configuredDates, ...milestones].sort((a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime());
 
   async function submit(eventObject) {
     eventObject.preventDefault();
@@ -117,7 +130,7 @@ export default function DynamicHackathonPage({ event, milestones = [] }) {
 
       <section className="dynamic-event-section">
         <p className="section-kicker">06 / TIMELINE</p><h2>Important <em>dates.</em></h2>
-        {milestones.length ? <div className="dynamic-event-timeline">{milestones.map((item) => <article key={item.id}><span>{item.kind.replaceAll("_", " ")}</span><h3>{item.title}</h3><time>{formatDate(item.starts_at)}</time>{item.description && <p>{item.description}</p>}</article>)}</div> : <p>Confirmed dates will appear here when organizers publish them.</p>}
+        {timelineItems.length ? <div className="dynamic-event-timeline">{timelineItems.map((item) => <article key={item.id}><span>{item.kind.replaceAll("_", " ")}</span><h3>{item.title}</h3><time>{formatDate(item.starts_at)}</time>{item.description && <p>{item.description}</p>}</article>)}</div> : <p>Confirmed dates will appear here when organizers publish them.</p>}
       </section>
 
       {event.faq && <section className="dynamic-event-section"><p className="section-kicker">07 / FAQ</p><h2>Good to <em>know.</em></h2><div className="dynamic-event-prose">{event.faq}</div></section>}

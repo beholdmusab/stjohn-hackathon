@@ -25,20 +25,61 @@ export default function CalendarContent() {
       setError(true);
       return () => { alive = false; };
     }
-    db.from("hackathon_milestones")
-      .select("id,hackathon_slug,hackathon_title,title,kind,starts_at,ends_at,description")
-      .eq("status", "published")
-      .order("starts_at", { ascending: true })
-      .then(({ data, error: queryError }) => {
-        if (!alive) return;
-        if (queryError) setError(true);
-        else {
-          const now = Date.now();
-          setItems((data || []).filter((item) => new Date(item.ends_at || item.starts_at).getTime() >= now));
-        }
-        setLoading(false);
-      });
-    return () => { alive = false; };
+    const load = async () => {
+      const [milestoneResult, eventResult] = await Promise.all([
+        db.from("hackathon_milestones")
+          .select("id,hackathon_slug,hackathon_title,title,kind,starts_at,ends_at,description")
+          .eq("status", "published"),
+        db.from("hackathons")
+          .select("id,slug,title,starts_at,ends_at,registration_opens_at,registration_closes_at,submission_deadline,judging_starts_at,results_at")
+          .eq("status", "published"),
+      ]);
+      if (!alive) return;
+      if (milestoneResult.error || eventResult.error) {
+        setError(true);
+      } else {
+        const generated = [];
+        const dateFields = [
+          ["registration_opens_at", "Registration opens", "registration_open"],
+          ["registration_closes_at", "Registration deadline", "registration_deadline"],
+          ["starts_at", "Event starts", "event_start"],
+          ["ends_at", "Event ends", "event_end"],
+          ["submission_deadline", "Submission deadline", "submission_deadline"],
+          ["judging_starts_at", "Judging begins", "judging"],
+          ["results_at", "Results announced", "results"],
+        ];
+        (eventResult.data || []).forEach((event) => {
+          if (!event.slug) return;
+          dateFields.forEach(([field, title, kind]) => {
+            if (!event[field]) return;
+            generated.push({
+              id: event.slug + "-" + field,
+              hackathon_slug: event.slug,
+              hackathon_title: event.title,
+              title,
+              kind,
+              starts_at: event[field],
+              ends_at: field === "starts_at" ? event.ends_at : null,
+              description: "Published event date.",
+            });
+          });
+        });
+        const combined = [...(milestoneResult.data || []), ...generated];
+        const now = Date.now();
+        const upcoming = combined
+          .filter((item) => new Date(item.ends_at || item.starts_at).getTime() >= now)
+          .sort((a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime());
+        setItems(upcoming);
+        setError(false);
+      }
+      setLoading(false);
+    };
+    load();
+    const channel = db.channel("public-hackathon-calendar")
+      .on("postgres_changes", { event: "*", schema: "public", table: "hackathon_milestones" }, load)
+      .on("postgres_changes", { event: "*", schema: "public", table: "hackathons" }, load)
+      .subscribe();
+    return () => { alive = false; db.removeChannel(channel); };
   }, []);
 
   const groups = items.reduce((result, item) => {

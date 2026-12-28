@@ -353,8 +353,8 @@ export default function AdminContentPanel({ db, user }) {
           <label>URL slug<input value={eventForm.slug} maxLength={100} onChange={(e) => setEventForm({ ...eventForm, slug: slugify(e.target.value) })} placeholder="event-name" /></label>
           <label>Tagline<input value={eventForm.tagline} maxLength={180} onChange={(e) => setEventForm({ ...eventForm, tagline: e.target.value })} /></label>
           <label>Theme / category<input value={eventForm.theme} maxLength={100} onChange={(e) => setEventForm({ ...eventForm, theme: e.target.value })} /></label>
-          <label>Description<textarea rows={3} maxLength={2000} value={eventForm.description} onChange={(e) => setEventForm({ ...eventForm, description: e.target.value })} required /></label>
-          <label>Eligibility<textarea rows={2} maxLength={800} value={eventForm.eligibility} onChange={(e) => setEventForm({ ...eventForm, eligibility: e.target.value })} /></label>
+          <label>Description<textarea rows={3} maxLength={1200} value={eventForm.description} onChange={(e) => setEventForm({ ...eventForm, description: e.target.value })} required /></label>
+          <label>Eligibility<textarea rows={2} maxLength={500} value={eventForm.eligibility} onChange={(e) => setEventForm({ ...eventForm, eligibility: e.target.value })} /></label>
           <label>Guidelines / rules<textarea rows={4} maxLength={5000} value={eventForm.rules} onChange={(e) => setEventForm({ ...eventForm, rules: e.target.value })} /></label>
           <label>Submission requirements<textarea rows={3} maxLength={3000} value={eventForm.submission_requirements} onChange={(e) => setEventForm({ ...eventForm, submission_requirements: e.target.value })} /></label>
           <label>FAQ<textarea rows={3} maxLength={3000} value={eventForm.faq} onChange={(e) => setEventForm({ ...eventForm, faq: e.target.value })} /></label>
