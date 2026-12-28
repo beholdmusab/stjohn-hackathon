@@ -71,8 +71,17 @@ export default function BuildBeyondPage() {
           </div>
         </section>
 
+        <section className="event-content-section" id="eligibility">
+          <div className="event-section-label"><span>02</span><b>ELIGIBILITY</b></div>
+          <div className="event-section-content">
+            <p className="event-section-kicker">WHO CAN TAKE PART?</p>
+            <h2>Start with<br /><em>curiosity.</em></h2>
+            <p className="event-body-copy">Individual and team entries are supported. Final eligibility details and any participation requirements will be confirmed before registration opens.</p>
+          </div>
+        </section>
+
         <section className="event-content-section" id="guidelines">
-          <div className="event-section-label"><span>02</span><b>QUICK GUIDELINES</b></div>
+          <div className="event-section-label"><span>03</span><b>QUICK GUIDELINES</b></div>
           <div className="event-section-content">
             <p className="event-section-kicker">MAKE IT YOURS. SHOW YOUR WORK.</p>
             <h2>Build honestly.<br /><em>Explain clearly.</em></h2>
@@ -81,7 +90,7 @@ export default function BuildBeyondPage() {
         </section>
 
         <section className="event-content-section" id="submission">
-          <div className="event-section-label"><span>03</span><b>WHAT TO SUBMIT</b></div>
+          <div className="event-section-label"><span>04</span><b>WHAT TO SUBMIT</b></div>
           <div className="event-section-content">
             <p className="event-section-kicker">MAKE YOUR PROJECT EASY TO REVIEW</p>
             <h2>Show the build.<br /><em>Tell the story.</em></h2>
@@ -95,7 +104,7 @@ export default function BuildBeyondPage() {
         </section>
 
         <section className="event-content-section" id="judging">
-          <div className="event-section-label"><span>04</span><b>JUDGING</b></div>
+          <div className="event-section-label"><span>05</span><b>JUDGING</b></div>
           <div className="event-section-content">
             <p className="event-section-kicker">THE SAME STANDARDS FOR EVERY BUILD</p>
             <h2>What matters<br /><em>most.</em></h2>
@@ -104,9 +113,35 @@ export default function BuildBeyondPage() {
           </div>
         </section>
 
+        <section className="event-content-section" id="timeline">
+          <div className="event-section-label"><span>06</span><b>TIMELINE</b></div>
+          <div className="event-section-content">
+            <p className="event-section-kicker">NO UNCONFIRMED DATES</p>
+            <h2>Dates will be<br /><em>announced.</em></h2>
+            <div className="build-beyond-scoring">
+              {["Registration opening", "Registration deadline", "Building period", "Submission deadline", "Judging", "Results announcement"].map((label) => <div className="build-beyond-score-row" key={label}><span>{label}</span><b>To be announced</b></div>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="event-content-section" id="faq">
+          <div className="event-section-label"><span>07</span><b>FAQ</b></div>
+          <div className="event-section-content">
+            <p className="event-section-kicker">QUICK ANSWERS</p>
+            <h2>Before you<br /><em>start building.</em></h2>
+            <div className="build-beyond-faq">
+              <details><summary>Can I participate individually?</summary><p>Yes. Individual and team entries are both supported.</p></details>
+              <details><summary>Can I use AI tools?</summary><p>Yes. AI tools are allowed but not required. Be transparent about the tools you used and what you made yourself.</p></details>
+              <details><summary>What kinds of projects are accepted?</summary><p>Software, hardware, electronics, embedded systems, AI, robotics, and creative or hybrid projects are welcome.</p></details>
+              <details><summary>Are the prizes cash?</summary><p>No. The $15, $10, and $5 awards are subscription-value prizes. Each winner chooses an available subscription within their allocated value.</p></details>
+              <details><summary>When does the hackathon happen?</summary><p>Exact dates have not been announced. Confirmed dates will be published here.</p></details>
+            </div>
+          </div>
+        </section>
+
         <section className="event-register-section event-register-form-section" id="register">
           <div className="event-register-intro">
-            <p className="event-section-kicker">05 / JOIN THE BUILD</p>
+            <p className="event-section-kicker">08 / JOIN THE BUILD</p>
             <h2>Have an idea?<br /><em>Bring it.</em></h2>
             <p>Register individually or with a team. Tell us what you want to build. No student account or password is required.</p>
             <p className="build-beyond-registration-note">Registration is not open yet. The form is shown here so everything stays on this one page; submissions will activate when registration officially opens.</p>

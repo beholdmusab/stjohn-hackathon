@@ -83,7 +83,7 @@ export default function EventRegistrationForm() {
           <label><input type="radio" name="participation" value="looking_for_team" checked={participation === "looking_for_team"} onChange={() => setParticipation("looking_for_team")} /> <span><b>Looking for teammates</b><small>Organizers can help coordinate privately</small></span></label>
           <label><input type="radio" name="participation" value="team" checked={participation === "team"} onChange={() => setParticipation("team")} /> <span><b>With a team</b><small>I already have a team</small></span></label>
         </div>
-        {participation === "team" && <div className="event-form-grid event-team-fields"><label>Team name <input name="team_name" required minLength={2} maxLength={100} placeholder="Your team name" /></label><label>Team members <span className="event-form-optional">NAMES / GRADES</span><textarea name="team_members" rows={2} maxLength={500} placeholder="List your teammates" /></label></div>}
+        {participation === "team" && <div className="event-form-grid event-team-fields"><label>Team name <input name="team_name" required minLength={2} maxLength={100} placeholder="Your team name" /></label><label>Team members <span className="event-form-optional">NAMES / GRADES</span><textarea name="team_members" rows={2} required maxLength={500} placeholder="List your teammates" /></label></div>}
         <div className="event-form-divider"><span>WHAT MIGHT YOU BUILD?</span><small>YOU CAN CHANGE YOUR IDEA LATER.</small></div>
         <div className="event-form-grid">
           <label className="event-form-full">Project name <span className="event-form-optional">OPTIONAL</span><input name="project_name" maxLength={120} placeholder="A working title, if you have one" /></label>

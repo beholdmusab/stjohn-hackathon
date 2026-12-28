@@ -99,8 +99,17 @@ export default function MakeAnythingUsefulPage() {
           </div>
         </section>
 
+        <section className="event-content-section" id="prizes">
+          <div className="event-section-label"><span>05</span><b>PRIZES</b></div>
+          <div className="event-section-content">
+            <p className="event-section-kicker">A SEPARATE COMPETITION</p>
+            <h2>Its own challenge.<br /><em>Its own terms.</em></h2>
+            <p className="event-body-copy">No prize is listed for this event. BUILD BEYOND&apos;s $15 / $10 / $5 subscription-value awards belong only to BUILD BEYOND and do not apply here.</p>
+          </div>
+        </section>
+
         <section className="event-content-section" id="schedule">
-          <div className="event-section-label"><span>05</span><b>EVENT DETAILS</b></div>
+          <div className="event-section-label"><span>06</span><b>EVENT DETAILS</b></div>
           <div className="event-section-content">
             <p className="event-section-kicker">PLAN AHEAD</p>
             <h2>Short sprint.<br /><em>Big ideas.</em></h2>
@@ -113,9 +122,24 @@ export default function MakeAnythingUsefulPage() {
           </div>
         </section>
 
+        <section className="event-content-section" id="faq">
+          <div className="event-section-label"><span>07</span><b>FAQ</b></div>
+          <div className="event-section-content">
+            <p className="event-section-kicker">GOOD TO KNOW</p>
+            <h2>Before you<br /><em>apply.</em></h2>
+            <div className="build-beyond-faq">
+              <details><summary>Do I need to train an AI model?</summary><p>No. You can use existing AI tools, APIs, models, and coding assistants. You do not need to train a model from scratch.</p></details>
+              <details><summary>Who can participate?</summary><p>This event is for St. John&apos;s students.</p></details>
+              <details><summary>Can I enter with a team?</summary><p>Yes. If you already have a team, provide its name and member details in the form. You can also indicate that you are looking for teammates; organizers handle that privately.</p></details>
+              <details><summary>Does this event share BUILD BEYOND&apos;s prizes?</summary><p>No. The two hackathons are separate. BUILD BEYOND&apos;s subscription-value prizes do not apply to this event.</p></details>
+              <details><summary>When are the exact dates?</summary><p>The confirmed dates and submission deadline will be announced here. The current format is hybrid, with a 2–3 day duration and finals in the school hall.</p></details>
+            </div>
+          </div>
+        </section>
+
         <section className="event-register-section event-register-form-section" id="register">
           <div className="event-register-intro">
-            <p className="event-section-kicker">06 / GET IN</p>
+            <p className="event-section-kicker">08 / GET IN</p>
             <h2>Got an idea?<br /><em>Let&apos;s build it.</em></h2>
             <p>Fill in the form to register for the challenge. You do not need an account. The organizers will review your application and follow up using your email.</p>
             <small>Open to St. John&apos;s students only. Team registration requires a team name.</small>

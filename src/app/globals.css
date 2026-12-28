@@ -6228,3 +6228,11 @@ body { background-attachment: fixed, fixed, fixed !important; }
 .event-form-fieldset { min-width:0; width:100%; margin:0; padding:0; border:0; }
 .event-form-fieldset:disabled { opacity:.62; }
 .event-form-closed { padding:12px 14px; border:1px solid rgba(255,128,87,.28); color:#ffb08f; font-size:12px; line-height:1.6; }
+
+.build-beyond-faq { display:grid; border-top:1px solid rgba(225,238,225,.14); }
+.build-beyond-faq details { border-bottom:1px solid rgba(225,238,225,.14); padding:16px 0; }
+.build-beyond-faq summary { cursor:pointer; color:#e8eee8; font-size:15px; font-weight:600; list-style:none; }
+.build-beyond-faq summary::-webkit-details-marker { display:none; }
+.build-beyond-faq summary::after { content:"+"; float:right; color:#ff9c78; font:18px var(--font-ibm-plex-mono),monospace; }
+.build-beyond-faq details[open] summary::after { content:"−"; }
+.build-beyond-faq details p { max-width:700px; margin:12px 0 0; color:#aeb9af; line-height:1.7; }
