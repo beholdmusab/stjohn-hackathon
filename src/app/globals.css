@@ -6186,3 +6186,37 @@ body { background-attachment: fixed, fixed, fixed !important; }
 @media (prefers-reduced-motion: reduce) {
   .menu-toggle span { transition: none !important; }
 }
+
+
+/* Database-managed event pages use the same dark, technical club identity. */
+.dynamic-event-page { width:min(980px,calc(100% - 44px)); margin:0 auto; padding:42px 0 90px; color:#e8eee8; }
+.dynamic-event-hero { position:relative; padding:clamp(36px,7vw,76px) 0 48px; border-bottom:1px solid rgba(225,238,225,.16); }
+.dynamic-event-hero .detail-back { display:inline-block; margin-bottom:38px; color:#aab6aa; font:11px var(--font-ibm-plex-mono),monospace; text-decoration:none; }
+.dynamic-event-status { display:inline-flex; margin:0 0 18px; padding:7px 10px; border:1px solid rgba(255,128,87,.55); color:#ff9c78; font:10px var(--font-ibm-plex-mono),monospace; letter-spacing:.08em; text-transform:uppercase; }
+.dynamic-event-hero h1 { max-width:850px; margin:0 0 16px; font-size:clamp(42px,8vw,88px); line-height:.98; letter-spacing:-.055em; overflow-wrap:anywhere; }
+.dynamic-event-tagline { margin:0 0 16px; color:#ff9c78; font-size:clamp(18px,3vw,25px); }
+.dynamic-event-description { max-width:720px; color:#b3beb4; font-size:16px; line-height:1.8; }
+.dynamic-event-facts { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+.dynamic-event-facts > div { min-width:170px; max-width:280px; padding:13px 15px; border:1px solid rgba(225,238,225,.13); }
+.dynamic-event-facts span { display:block; margin-bottom:8px; color:#ff9c78; font:9px var(--font-ibm-plex-mono),monospace; letter-spacing:.1em; }
+.dynamic-event-facts b { color:#e8eee8; font-size:12px; font-weight:500; line-height:1.5; }
+.dynamic-event-section { width:min(760px,100%); margin:0 auto; padding:48px 0; border-bottom:1px solid rgba(225,238,225,.13); }
+.dynamic-event-section h2 { margin:10px 0 18px; font-size:clamp(27px,4.5vw,43px); line-height:1.08; letter-spacing:-.04em; }
+.dynamic-event-section h2 em { color:#ff9c78; font-style:normal; }
+.dynamic-event-section > p:not(.section-kicker) { color:#b3beb4; line-height:1.8; }
+.dynamic-event-prose { color:#b3beb4; line-height:1.85; white-space:pre-line; overflow-wrap:anywhere; }
+.dynamic-event-timeline { display:grid; gap:0; margin:24px 0 0 5px; padding-left:22px; border-left:1px solid rgba(255,128,87,.48); }
+.dynamic-event-timeline article { position:relative; padding:0 0 24px; }
+.dynamic-event-timeline article::before { content:""; position:absolute; top:4px; left:-27px; width:9px; height:9px; border-radius:50%; background:#ff8057; }
+.dynamic-event-timeline article > span { color:#ff9c78; font:10px var(--font-ibm-plex-mono),monospace; text-transform:uppercase; }
+.dynamic-event-timeline h3 { margin:6px 0; font-size:18px; }
+.dynamic-event-timeline time { color:#c0c9c0; font-size:12px; }
+.dynamic-event-timeline p { color:#9eaa9f; line-height:1.6; }
+.dynamic-event-register { width:100%; max-width:none; margin-top:22px; padding:36px; border:1px solid rgba(255,128,87,.3); background:rgba(255,128,87,.035); }
+.dynamic-event-register > p,.dynamic-event-register > h2,.dynamic-event-register > p:not(.section-kicker) { max-width:760px; }
+.dynamic-event-register a { color:#ff9c78; }
+.dynamic-event-idea { display:grid; gap:8px; margin-top:18px; color:#d3dcd3; font-size:12px; }
+.dynamic-event-idea textarea { width:100%; padding:12px; border:1px solid rgba(225,238,225,.2); border-radius:3px; background:#101713; color:#edf1ec; font:13px/1.5 sans-serif; }
+.event-form-honeypot { position:absolute !important; width:1px !important; height:1px !important; overflow:hidden !important; clip-path:inset(50%) !important; white-space:nowrap !important; }
+.dynamic-event-register .event-form-privacy { color:#9eaa9f; font-size:11px; line-height:1.6; }
+@media(max-width:640px) { .dynamic-event-page { width:calc(100% - 32px); padding-top:28px; } .dynamic-event-hero .detail-back { margin-bottom:26px; } .dynamic-event-facts { display:grid; grid-template-columns:1fr; } .dynamic-event-facts > div { max-width:none; } .dynamic-event-register { padding:22px 16px; } }

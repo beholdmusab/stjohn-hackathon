@@ -556,7 +556,7 @@ export default function AdminPortal() {
                 {filteredBuildBeyondRegistrations.length === 0 ? <p className="admin-empty">{loading ? "Loading BUILD BEYOND registrations…" : "No BUILD BEYOND registrations found."}</p> : filteredBuildBeyondRegistrations.map((row) => (
                   <article className="admin-application-card admin-build-beyond-card" key={row.id}>
                     <div className="admin-application-card-top"><span className={"admin-application-status status-" + (row.status || "new")}>{row.status || "new"}</span><time>{formatDate(row.created_at)}</time></div>
-                    <div className="admin-hackathon-kind">{row.participation_type === "team" ? "TEAM ENTRY" : "INDIVIDUAL ENTRY"} · {row.project_category}</div>
+                    <div className="admin-hackathon-kind">{row.team_preference === "looking_for_team" ? "LOOKING FOR TEAMMATES" : row.participation_type === "team" ? "TEAM ENTRY" : "INDIVIDUAL ENTRY"} · {row.project_category}</div>
                     <h3>{row.full_name}</h3>
                     <a className="admin-application-email" href={"mailto:" + row.contact_email}>{row.contact_email}</a>
                     <div className="admin-application-details admin-hackathon-details">
