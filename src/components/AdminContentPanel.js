@@ -73,6 +73,7 @@ export default function AdminContentPanel({ db, user }) {
   const [milestones, setMilestones] = useState([]);
   const [winners, setWinners] = useState([]);
   const [eventRegistrations, setEventRegistrations] = useState([]);
+  const [eventRegistrationSearch, setEventRegistrationSearch] = useState("");
   const [announcementForm, setAnnouncementForm] = useState(emptyAnnouncement);
   const [eventForm, setEventForm] = useState(emptyEvent);
   const [milestoneForm, setMilestoneForm] = useState(emptyMilestone);
@@ -150,6 +151,7 @@ export default function AdminContentPanel({ db, user }) {
     try {
       const slug = slugify(eventForm.slug || eventForm.title);
       if (!slug) throw new Error("Enter a valid event name or slug.");
+      if (["build-beyond", "make-anything-useful"].includes(slug)) throw new Error("That URL is reserved for an existing featured hackathon.");
       const payload = {
         title: eventForm.title.trim(), slug, theme: eventForm.theme.trim(), tagline: eventForm.tagline.trim(),
         description: eventForm.description.trim(), eligibility: eventForm.eligibility.trim(), rules: eventForm.rules.trim(),
@@ -372,7 +374,8 @@ export default function AdminContentPanel({ db, user }) {
           </article>)}
         </div>
         <div className="admin-content-list admin-managed-registrations"><h3>Registrations for managed events ({eventRegistrations.length})</h3>
-          {eventRegistrations.length === 0 ? <p className="admin-empty">No registrations have been received for database-managed events.</p> : eventRegistrations.map((row) => <article className="admin-content-card" key={row.id}>
+          <input className="admin-search" type="search" placeholder="Search event, student, team, or email…" aria-label="Search managed event registrations" value={eventRegistrationSearch} onChange={(e) => setEventRegistrationSearch(e.target.value)} />
+          {eventRegistrations.filter((row) => !eventRegistrationSearch.trim() || [row.hackathon_slug,row.full_name,row.contact_email,row.grade_class,row.team_name,row.project_idea].join(" ").toLowerCase().includes(eventRegistrationSearch.trim().toLowerCase())).length === 0 ? <p className="admin-empty">No registrations have been received for database-managed events.</p> : eventRegistrations.filter((row) => !eventRegistrationSearch.trim() || [row.hackathon_slug,row.full_name,row.contact_email,row.grade_class,row.team_name,row.project_idea].join(" ").toLowerCase().includes(eventRegistrationSearch.trim().toLowerCase())).map((row) => <article className="admin-content-card" key={row.id}>
             <div className="admin-application-card-top"><StatusPill status={row.status} /><time>{formatDate(row.created_at)}</time></div>
             <p className="section-kicker">{row.hackathon_slug}</p><h4>{row.full_name}</h4><a href={"mailto:" + row.contact_email}>{row.contact_email}</a>
             <p>{row.grade_class} · {row.project_category}</p>
