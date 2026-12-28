@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import BrandMark from "./BrandMark";
 import AdminContentPanel from "./AdminContentPanel";
+import { downloadCsv } from "@/lib/downloadCsv";
 
 const registrationStatuses = ["new", "reviewed", "accepted", "declined"];
 const applicationStatuses = ["new", "reviewing", "accepted", "rejected"];
@@ -507,7 +508,7 @@ export default function AdminPortal() {
             <section className="admin-panel admin-applications-panel" role="tabpanel">
               <div className="admin-applications-heading">
                 <div><p className="section-kicker">EVENT INTAKE / HACKATHON</p><h2>Make Anything Useful with AI.</h2><p>Previous hackathon applications remain in this separate historical queue.</p></div>
-                <div className="admin-count">{loading ? "Loading…" : filteredApplications.length + " application" + (filteredApplications.length === 1 ? "" : "s")}</div>
+                <div className="admin-heading-actions"><div className="admin-count">{loading ? "Loading…" : filteredApplications.length + " application" + (filteredApplications.length === 1 ? "" : "s")}</div><button type="button" className="admin-action" disabled={!filteredApplications.length} onClick={() => downloadCsv(filteredApplications, [{key:"created_at",label:"Submitted"},{key:"full_name",label:"Name"},{key:"email",label:"Email"},{key:"grade",label:"Grade"},{key:"class_section",label:"Class"},{key:"participation",label:"Participation"},{key:"team_preference",label:"Team preference"},{key:"team_name",label:"Team"},{key:"team_members",label:"Team members"},{key:"project_name",label:"Project"},{key:"project_idea",label:"Project idea"},{key:"ai_tools",label:"AI tools"},{key:"status",label:"Status"}], "ai-hackathon-applications.csv")}>Export CSV</button></div>
               </div>
               <div className="admin-toolbar"><input className="admin-search" type="search" placeholder="Search applicant, team, project, or email…" aria-label="Search hackathon applications" value={applicationSearch} onChange={(event) => setApplicationSearch(event.target.value)} /></div>
               {projectMessage && <p className={"admin-project-message " + projectMessage.kind} role="status">{projectMessage.text}</p>}
@@ -540,7 +541,7 @@ export default function AdminPortal() {
             <section className="admin-panel admin-applications-panel" role="tabpanel">
               <div className="admin-applications-heading">
                 <div><p className="section-kicker">EVENT INTAKE / BUILD BEYOND</p><h2>BUILD BEYOND registrations.</h2><p>Review individual and team registrations for the new flagship hardware and software hackathon.</p></div>
-                <div className="admin-count">{loading ? "Loading…" : filteredBuildBeyondRegistrations.length + " registration" + (filteredBuildBeyondRegistrations.length === 1 ? "" : "s")}</div>
+                <div className="admin-heading-actions"><div className="admin-count">{loading ? "Loading…" : filteredBuildBeyondRegistrations.length + " registration" + (filteredBuildBeyondRegistrations.length === 1 ? "" : "s")}</div><button type="button" className="admin-action" disabled={!filteredBuildBeyondRegistrations.length} onClick={() => downloadCsv(filteredBuildBeyondRegistrations, [{key:"created_at",label:"Submitted"},{key:"full_name",label:"Name"},{key:"contact_email",label:"Email"},{key:"grade_class",label:"Grade / class"},{key:"participation_type",label:"Participation"},{key:"team_preference",label:"Team preference"},{key:"team_name",label:"Team"},{key:"team_members",label:"Team members"},{key:"team_leader_contact",label:"Team leader contact"},{key:"project_category",label:"Category"},{key:"project_idea",label:"Project idea"},{key:"previous_experience",label:"Experience"},{key:"planned_tools",label:"Tools"},{key:"additional_comments",label:"Comments"},{key:"status",label:"Status"}], "build-beyond-registrations.csv")}>Export CSV</button></div>
               </div>
               <div className="admin-project-filters admin-build-beyond-filters" aria-label="Filter BUILD BEYOND registrations">
                 {["all", "new", "reviewing", "approved", "rejected"].map((status) => (
@@ -589,7 +590,7 @@ export default function AdminPortal() {
             <section className="admin-panel admin-applications-panel" role="tabpanel">
               <div className="admin-applications-heading">
                 <div><p className="section-kicker">STUDENT INTAKE / CLUB</p><h2>Club registrations.</h2><p>Each student request is kept in its own card. Update its status as you review it.</p></div>
-                <div className="admin-count">{loading ? "Loading…" : filteredRegistrations.length + " registration" + (filteredRegistrations.length === 1 ? "" : "s")}</div>
+                <div className="admin-heading-actions"><div className="admin-count">{loading ? "Loading…" : filteredRegistrations.length + " registration" + (filteredRegistrations.length === 1 ? "" : "s")}</div><button type="button" className="admin-action" disabled={!filteredRegistrations.length} onClick={() => downloadCsv(filteredRegistrations, [{key:"created_at",label:"Submitted"},{key:"full_name",label:"Name"},{key:"email",label:"Email"},{key:"grade",label:"Grade"},{key:"interests",label:"Interests"},{key:"status",label:"Status"}], "club-registrations.csv")}>Export CSV</button></div>
               </div>
               <div className="admin-toolbar"><input className="admin-search" type="search" placeholder="Search name, email, or grade…" aria-label="Search registrations" value={search} onChange={(event) => setSearch(event.target.value)} /></div>
               {projectMessage && <p className={"admin-project-message " + projectMessage.kind} role="status">{projectMessage.text}</p>}

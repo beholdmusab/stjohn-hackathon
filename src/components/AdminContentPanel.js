@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { downloadCsv } from "@/lib/downloadCsv";
 
 const sections = [
   ["announcements", "Announcements"],
@@ -373,7 +374,7 @@ export default function AdminContentPanel({ db, user }) {
             <div className="admin-project-actions"><button className="admin-action" type="button" onClick={() => editEvent(row)}>Edit</button>{statusActions("hackathons", row)}<button className="admin-action admin-project-delete" type="button" disabled={saving} onClick={() => remove("hackathons", row, "this hackathon")}>Delete</button></div>
           </article>)}
         </div>
-        <div className="admin-content-list admin-managed-registrations"><h3>Registrations for managed events ({eventRegistrations.length})</h3>
+        <div className="admin-content-list admin-managed-registrations"><div className="admin-heading-actions"><h3>Registrations for managed events ({eventRegistrations.length})</h3><button type="button" className="admin-action" disabled={!eventRegistrations.length} onClick={() => downloadCsv(eventRegistrations, [{key:"created_at",label:"Submitted"},{key:"hackathon_slug",label:"Event"},{key:"full_name",label:"Name"},{key:"contact_email",label:"Email"},{key:"grade_class",label:"Grade / class"},{key:"participation_type",label:"Participation"},{key:"team_preference",label:"Team preference"},{key:"team_name",label:"Team"},{key:"project_category",label:"Category"},{key:"project_idea",label:"Project idea"},{key:"status",label:"Status"}], "managed-event-registrations.csv")}>Export CSV</button></div>
           <input className="admin-search" type="search" placeholder="Search event, student, team, or email…" aria-label="Search managed event registrations" value={eventRegistrationSearch} onChange={(e) => setEventRegistrationSearch(e.target.value)} />
           {eventRegistrations.filter((row) => !eventRegistrationSearch.trim() || [row.hackathon_slug,row.full_name,row.contact_email,row.grade_class,row.team_name,row.project_idea].join(" ").toLowerCase().includes(eventRegistrationSearch.trim().toLowerCase())).length === 0 ? <p className="admin-empty">No registrations have been received for database-managed events.</p> : eventRegistrations.filter((row) => !eventRegistrationSearch.trim() || [row.hackathon_slug,row.full_name,row.contact_email,row.grade_class,row.team_name,row.project_idea].join(" ").toLowerCase().includes(eventRegistrationSearch.trim().toLowerCase())).map((row) => <article className="admin-content-card" key={row.id}>
             <div className="admin-application-card-top"><StatusPill status={row.status} /><time>{formatDate(row.created_at)}</time></div>
