@@ -6126,3 +6126,8 @@ body { background-attachment: fixed, fixed, fixed !important; }
 .hackathon-feature-card[role="link"] { cursor: pointer; }
 .hackathon-feature-card[role="link"]:focus-visible { outline: 3px solid #ff8057; outline-offset: 4px; }
 .hackathon-feature-card a { position: relative; z-index: 1; }
+
+
+/* Compact event state label: status is distinct from the featured marker. */
+.hackathon-status-badge { display:inline-flex; align-items:center; width:max-content; max-width:100%; margin:10px 8px 0 0; padding:6px 9px; border:1px solid rgba(255,152,118,.42); border-radius:999px; color:#ffb08f; font:500 9px/1.2 var(--font-ibm-plex-mono),monospace; letter-spacing:.08em; }
+.hackathon-status-badge.status-neutral { border-color:rgba(190,205,192,.28); color:#bdc8be; }

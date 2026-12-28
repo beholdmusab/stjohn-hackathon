@@ -16,15 +16,11 @@ const sections = [
 
 const positionLabels = [
   ["01", "INTRO"],
-  ["02", "THE CLUB"],
-  ["03", "HACKATHONS"],
-  ["04", "PROJECTS"],
-  ["05", "COMMUNITY"],
-  ["06", "GET INVOLVED"],
-  ["07", "NEWS"],
-  ["08", "PAST EVENTS"],
-  ["09", "GET INVOLVED"],
-  ["10", "CONTACT"],
+  ["02", "HACKATHONS"],
+  ["03", "PROJECTS"],
+  ["04", "NEWS"],
+  ["05", "HOW WE WORK"],
+  ["06", "CONTACT"],
 ];
 
 export default function Header() {
@@ -88,7 +84,7 @@ export default function Header() {
 
       <div className="header-location" aria-label="Current section">
         <span id="section-current-number">{active[0]}</span>
-        <span className="header-location-total">/ 10</span>
+        <span className="header-location-total">/ 6</span>
         <span className="header-location-name" id="section-current-title">{active[1]}</span>
       </div>
 

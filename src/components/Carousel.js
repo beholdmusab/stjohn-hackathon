@@ -273,6 +273,7 @@ export function HackathonCard({ item }) {
       <div className="hackathon-feature-main">
         <p className="hackathon-feature-kicker"><span /> {item.category || "STJHC HACKATHON"}</p>
         {item.featured && <span className="hackathon-feature-badge">FEATURED</span>}
+        {item.statusLabel && <span className={`hackathon-status-badge status-${item.statusKind || "neutral"}`}>{item.statusLabel}</span>}
         <Link className="hackathon-feature-title-link" href={item.href} draggable={false}>
           <h3>{item.title}</h3>
         </Link>
@@ -298,7 +299,7 @@ export function HackathonCard({ item }) {
             <Link className="hackathon-feature-open" href="/hackathons/build-beyond#register">
               REGISTRATION DETAILS <b>↗</b>
             </Link>
-            <span className="hackathon-feature-registration-status">REGISTRATION OPENING SOON</span>
+            <span className="hackathon-feature-registration-status">{item.actionLabel || "REGISTRATION CLOSED"}</span>
           </div>
         ) : (
           <div className="hackathon-feature-actions">
@@ -311,7 +312,7 @@ export function HackathonCard({ item }) {
             <Link className="hackathon-feature-open" href={item.href + "#register"}>
               REGISTRATION DETAILS <b>↗</b>
             </Link>
-            <span className="hackathon-feature-registration-status">SUBMISSIONS CLOSED UNTIL JAN 1</span>
+            <span className="hackathon-feature-registration-status">{item.actionLabel || "SUBMISSIONS CLOSED"}</span>
           </div>
         )}
       </aside>

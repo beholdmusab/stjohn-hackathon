@@ -23,7 +23,9 @@ export async function loadItems(source, kind) {
         prizeTotal: "$30",
         prizeDetail: "ANY AVAILABLE SUBSCRIPTIONS · NOT CASH",
         prizes: [["$15", "1st place"], ["$10", "2nd place"], ["$5", "3rd place"]],
-        actionLabel: "REGISTRATION OPENING SOON",
+        actionLabel: "REGISTRATION CLOSED",
+        statusLabel: "REGISTRATION CLOSED",
+        statusKind: "closed",
         registrationOpen: false,
       },
       {
@@ -38,7 +40,9 @@ export async function loadItems(source, kind) {
         featured: false,
         eventType: "ai-club",
         prizes: [],
-        actionLabel: "VIEW HACKATHON",
+        actionLabel: "SUBMISSIONS CLOSED UNTIL JAN 1",
+        statusLabel: "SUBMISSIONS CLOSED",
+        statusKind: "closed",
       },
     ];
   }
@@ -178,7 +182,7 @@ export function Announcements() {
       .order("published_at", { ascending: false })
       .limit(4)
       .then(({ data, error }) => {
-        if (!error && data?.length) setAnnouncements(data);
+        if (!error) setAnnouncements(data || []);
       });
   }, []);
 
@@ -286,7 +290,7 @@ export default function HomeContent() {
       .order("published_at", { ascending: false })
       .limit(4)
       .then(({ data, error }) => {
-        if (!error && data?.length) setAnnouncements(data);
+        if (!error) setAnnouncements(data || []);
       });
   }, []);
 
@@ -311,17 +315,15 @@ export default function HomeContent() {
           <Reveal className="hero-copy">
             <p className="eyebrow"><span>01</span> INTRODUCTION <i /> STUDENT-LED / ST. JOHN&apos;S</p>
             <h1 id="hero-title">Where <em>YOU</em><br />make cool<br />stuff.</h1>
-            <p className="hero-description">
-              By students, for students. A place to experiment, build cool stuff, and learn by making — together.
-            </p>
+            <p className="hero-description">By students, for students. A place to experiment, build cool stuff, and learn by making — together.</p>
             <div className="hero-actions">
               <Link className="button button-orange" href="/register">Join / Participate <span>↗</span></Link>
-              <Link className="text-link" href="#the-club">See what we make <span>↓</span></Link>
+              <Link className="text-link" href="#take-part">Find a challenge <span>↓</span></Link>
             </div>
             <div className="hero-footnote"><span>NO PERFECT IDEA REQUIRED</span><span>ADDIS ABABA, ETHIOPIA</span></div>
           </Reveal>
           <Reveal className="hero-visual" delay={120}>
-            <div className="visual-overline"><span>FIELD NOTES / STJHC</span><span>01—07</span></div>
+            <div className="visual-overline"><span>FIELD NOTES / STJHC</span><span>01—06</span></div>
             <figure className="hero-photo">
               <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=82" alt="Close-up of a printed circuit board and electronic components" />
               <figcaption><span>CURIOUS MINDS</span><span>SHARED WORK <b>↗</b></span></figcaption>
@@ -331,33 +333,94 @@ export default function HomeContent() {
             <span className="visual-cross" aria-hidden="true">+</span>
           </Reveal>
         </div>
-        <div className="hero-baseline">
-          <span>ST. JOHN&apos;S HACKATHON CLUB</span>
-          <Link href="#the-club">SCROLL TO EXPLORE <span>↓</span></Link>
-        </div>
-        <div className="maker-wordstrip" aria-label="Make, experiment, share, repeat">
-          <span>MAKE</span><i>✳</i><span>EXPERIMENT</span><i>✳</i><span>SHARE</span><i>✳</i><span>REPEAT</span><i>✳</i><span>MAKE</span>
+        <div className="hero-baseline"><span>ST. JOHN&apos;S HACKATHON CLUB</span><Link href="#take-part">SCROLL TO EXPLORE <span>↓</span></Link></div>
+        <div className="maker-wordstrip" aria-label="Make, experiment, share, repeat"><span>MAKE</span><i>✳</i><span>EXPERIMENT</span><i>✳</i><span>SHARE</span><i>✳</i><span>REPEAT</span><i>✳</i><span>MAKE</span></div>
+      </section>
+
+      <section className="hackathon-section page-section" id="take-part" data-section-number="02" data-section-title="HACKATHONS" aria-labelledby="hackathons-title">
+        <div className="section-wrap">
+          <Reveal className="section-heading dark-heading">
+            <div className="section-marker"><span>02</span><i /><b>ACTIVE HACKATHONS</b></div>
+            <h2 id="hackathons-title">Find your next <em>challenge.</em></h2>
+            <p>Explore current and upcoming challenges. Each event has its own brief, guidelines, and registration details.</p>
+          </Reveal>
+          <div className="hackathon-feature-wrap">
+            {loading ? <div className="hackathon-feature-loading" aria-label="Loading current challenge" /> : hackathons.length > 0 ? (
+              <Carousel name="hackathons" items={hackathons} loading={loading} emptyState={emptyHackathons} renderCard={(item) => <HackathonCard key={item.id || item.href} item={item} />} />
+            ) : emptyHackathons}
+          </div>
         </div>
       </section>
 
-      <section className="club-section page-section" id="the-club" data-section-number="02" data-section-title="THE CLUB" aria-labelledby="club-title">
+      <section className="project-section page-section" id="projects" data-section-number="03" data-section-title="PROJECTS" aria-labelledby="projects-title">
         <div className="section-wrap">
-          <Reveal className="section-heading club-heading">
-            <div className="section-marker"><span>02</span><i /><b>THE CLUB</b></div>
-            <h2 id="club-title">What happens<br /><em>here?</em></h2>
-            <p>Students take part in hackathons, build software and hardware, experiment with tools, collaborate across interests, and share what they learn along the way.</p>
+          <Reveal className="section-heading project-heading">
+            <div className="section-marker"><span>03</span><i /><b>PROJECT SHOWCASE</b></div>
+            <h2 id="projects-title">Made here.<br /><em>Shared here.</em></h2>
+            <p>See what students are building. A home for real student projects, the people behind them, and the tools they used.</p>
+            <span className="maker-sticker maker-sticker-projects">WIP IS WELCOME <b>↗</b></span>
+          </Reveal>
+          <div className="cards-only-marquee">
+            <Carousel name="projects" items={projects} loading={loading} emptyState={emptyProjects} renderCard={(item) => <ProjectCard key={item.href} item={item} />} />
+          </div>
+          <div className="projects-cta home-projects-cta">
+            <div><p className="section-kicker">BUILT SOMETHING?</p><h3>Share it with the club.</h3></div>
+            <Link className="button button-orange" href="/share">Share your work <span>↗</span></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="news-section page-section" id="news" data-section-number="04" data-section-title="NEWS" aria-labelledby="news-title">
+        <div className="section-wrap">
+          <Reveal className="section-heading news-heading">
+            <div className="section-marker"><span>04</span><i /><b>NEWS &amp; ARCHIVE</b></div>
+            <h2 id="news-title">What&apos;s <em>happening?</em></h2>
+            <p>Announcements, event updates, and completed challenges from the St. John Hackathon Club.</p>
+          </Reveal>
+          <div className="news-grid" aria-live="polite">
+            {announcements.length ? announcements.map((announcement) => (
+              <article className="news-card" key={announcement.id}>
+                <time dateTime={announcement.published_at}>{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(announcement.published_at))}</time>
+                <h3>{announcement.title}</h3><p>{announcement.body}</p>
+                {announcement.external_url && <a href={announcement.external_url} target="_blank" rel="noopener noreferrer">Read more ↗</a>}
+                <span className="news-card-mark" aria-hidden="true">↗</span>
+              </article>
+            )) : <div className="news-empty"><span>STJHC / NEWSROOM</span><h3>No news published yet.</h3><p>When the club posts an update, it will appear here.</p></div>}
+          </div>
+          <div className="past-events-section" id="past-events">
+            <div className="section-wrap">
+              <Reveal className="section-heading past-events-heading">
+                <div className="section-marker"><span>—</span><i /><b>COMPLETED CHALLENGES</b></div>
+                <h3 id="past-events-title">Past <em>events.</em></h3>
+                <p>Only published events with a recorded start date in the past appear here.</p>
+              </Reveal>
+              <div className="past-events-grid">
+                {pastEvents.length ? pastEvents.map((event) => (
+                  <Link className="past-event-card" key={event.id} href={'/item?kind=hackathon&id=' + encodeURIComponent(event.id)}>
+                    <span className="past-event-date">{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(event.starts_at))}</span>
+                    <span className="past-event-theme">{event.theme || "ST. JOHN HACKATHON CLUB"}</span>
+                    <h3>{event.title}</h3><p>{event.description}</p><span className="past-event-link">VIEW EVENT <b>↗</b></span>
+                  </Link>
+                )) : <div className="past-events-empty"><span>ARCHIVE / 001</span><h3>The archive is waiting.</h3><p>There are no past events published yet. Completed events will appear here once their dates and details are published.</p></div>}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="community-section page-section" id="how-we-work" data-section-number="05" data-section-title="HOW WE WORK" aria-labelledby="community-title">
+        <div className="section-wrap">
+          <Reveal className="community-top">
+            <div className="section-marker"><span>05</span><i /><b>HOW WE WORK</b></div>
+            <h2 id="community-title">Learn by <em>making.</em></h2>
+            <p>We run student-led challenges, help students turn ideas into prototypes, and make space to share projects. You do not need a finished idea or a full skill set to start.</p>
+            <span className="maker-sticker maker-sticker-community">NO GATEKEEPING. JUST MAKING.</span>
           </Reveal>
           <div className="capability-list" aria-label="What members do">
-            {[
-              ["//", "Join a challenge", "Turn a shared prompt into a prototype with a team."],
-              ["⌘", "Build software and hardware", "Try apps, websites, circuits, robots, and physical prototypes."],
-              ["↗", "Experiment with technology", "Explore tools, test assumptions, and learn by making."],
-              ["↗", "Collaborate and share", "Work across different skills, then show how the idea took shape."],
-            ].map(([symbol, title, text], index) => (
+            {[["//", "Join a challenge", "Turn a shared prompt into a prototype with a team."], ["⌘", "Build software and hardware", "Try apps, websites, circuits, robots, and physical prototypes."], ["↗", "Experiment with technology", "Explore tools, test assumptions, and learn by making."], ["↗", "Collaborate and share", "Work across different skills, then show how the idea took shape."]].map(([symbol, title, text], index) => (
               <Reveal key={title} className="capability-row" delay={index * 70}>
                 <span className={`capability-symbol${index === 1 || index === 3 ? " capability-symbol-orange" : ""}${index === 2 ? " capability-symbol-green" : ""}`} aria-hidden="true">{symbol}</span>
-                <div><h3>{title}</h3><p>{text}</p></div>
-                <span className="capability-arrow" aria-hidden="true">↗</span>
+                <div><h3>{title}</h3><p>{text}</p></div><span className="capability-arrow" aria-hidden="true">↗</span>
               </Reveal>
             ))}
           </div>
@@ -367,160 +430,30 @@ export default function HomeContent() {
             <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noreferrer"><span>WEB / DEVELOPMENT</span><strong>MDN Learn</strong><b>↗</b></a>
             <a href="https://github.com/skills/introduction-to-github" target="_blank" rel="noreferrer"><span>TOOLS / COLLABORATION</span><strong>GitHub Skills</strong><b>↗</b></a>
           </div>
-        </div>
-      </section>
-
-      <section className="hackathon-section page-section" id="take-part" data-section-number="03" data-section-title="TAKE PART" aria-labelledby="hackathons-title">
-        <div className="section-wrap">
-          <Reveal className="section-heading dark-heading">
-            <div className="section-marker"><span>03</span><i /><b>TAKE PART</b></div>
-            <h2 id="hackathons-title">Take <em>part.</em></h2>
-            <p>Two ways to build, experiment, and share your work. Explore the featured challenges and open the brief that fits your idea.</p>
-          </Reveal>
-          <div className="hackathon-feature-wrap">
-            {loading ? (
-              <div className="hackathon-feature-loading" aria-label="Loading current challenge" />
-            ) : hackathons.length > 0 ? (
-              <Carousel
-                name="hackathons"
-                items={hackathons}
-                loading={loading}
-                emptyState={emptyHackathons}
-                renderCard={(item) => <HackathonCard key={item.id || item.href} item={item} />}
-              />
-            ) : emptyHackathons}
-          </div>
-
-        </div>
-      </section>
-
-      <section className="project-section page-section" id="projects" data-section-number="04" data-section-title="PROJECTS" aria-labelledby="projects-title">
-        <div className="section-wrap">
-          <Reveal className="section-heading project-heading">
-            <div className="section-marker"><span>04</span><i /><b>PROJECTS</b></div>
-            <h2 id="projects-title">Made here.<br /><em>Shared here.</em></h2>
-            <p>A home for work made by club members: what it does, how it came together, and the people behind it.</p>
-            <span className="maker-sticker maker-sticker-projects">WIP IS WELCOME <b>↗</b></span>
-          </Reveal>
-          <div className="cards-only-marquee">
-            <Carousel
-              name="projects"
-              items={projects}
-              loading={loading}
-              emptyState={emptyProjects}
-              renderCard={(item) => <ProjectCard key={item.href} item={item} />}
-            />
-          </div>
-          <div className="projects-cta home-projects-cta">
-            <div>
-              <p className="section-kicker">BUILT SOMETHING?</p>
-              <h3>Share it with the club.</h3>
-            </div>
-            <Link className="button button-orange" href="/share">Share your work <span>↗</span></Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="news-section page-section" id="news" data-section-number="05" data-section-title="NEWS" aria-labelledby="news-title">
-        <div className="section-wrap">
-          <Reveal className="section-heading news-heading">
-            <div className="section-marker"><span>05</span><i /><b>THE LATEST</b></div>
-            <h2 id="news-title">News &amp; <em>updates.</em></h2>
-            <p>Announcements and updates from the St. John Hackathon Club. New information appears here when it is published.</p>
-          </Reveal>
-          <div className="news-grid" aria-live="polite">
-            {announcements.length ? announcements.map((announcement) => (
-              <article className="news-card" key={announcement.id}>
-                <time dateTime={announcement.published_at}>{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(announcement.published_at))}</time>
-                <h3>{announcement.title}</h3>
-                <p>{announcement.body}</p>
-                <span className="news-card-mark" aria-hidden="true">↗</span>
-              </article>
-            )) : (
-              <div className="news-empty"><span>STJHC / NEWSROOM</span><h3>No news published yet.</h3><p>When the club posts an update, it will appear here.</p></div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="past-events-section page-section" id="past-events" data-section-number="06" data-section-title="PAST EVENTS" aria-labelledby="past-events-title">
-        <div className="section-wrap">
-          <Reveal className="section-heading past-events-heading">
-            <div className="section-marker"><span>06</span><i /><b>THE ARCHIVE</b></div>
-            <h2 id="past-events-title">Past <em>events.</em></h2>
-            <p>A record of completed club challenges. Only published events with a recorded start date in the past are shown.</p>
-          </Reveal>
-          <div className="past-events-grid">
-            {pastEvents.length ? pastEvents.map((event) => (
-              <Link className="past-event-card" key={event.id} href={'/item?kind=hackathon&id=' + encodeURIComponent(event.id)}>
-                <span className="past-event-date">{new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(event.starts_at))}</span>
-                <span className="past-event-theme">{event.theme || "ST. JOHN HACKATHON CLUB"}</span>
-                <h3>{event.title}</h3>
-                <p>{event.description}</p>
-                <span className="past-event-link">VIEW EVENT <b>↗</b></span>
-              </Link>
-            )) : (
-              <div className="past-events-empty"><span>ARCHIVE / 001</span><h3>The archive is waiting.</h3><p>There are no past events published yet. Completed events will appear here once their dates and details are published.</p></div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="community-section page-section" id="community" data-section-number="07" data-section-title="COMMUNITY" aria-labelledby="community-title">
-        <div className="section-wrap">
-          <Reveal className="community-top">
-            <div className="section-marker"><span>05</span><i /><b>HOW WE WORK</b></div>
-            <h2 id="community-title">You don’t need a full idea<br />or a full skill set.</h2>
-            <p>Bring what you know. Find people who know something different. Make a small version, see what happens, and learn from it.</p>
-            <span className="maker-sticker maker-sticker-community">NO GATEKEEPING. JUST MAKING.</span>
-          </Reveal>
           <div className="work-steps" aria-label="A way to work together">
-            {[
-              ["START WITH CURIOSITY", "Notice a question.", "Look for something worth understanding or making easier."],
-              ["FIND ANOTHER VIEW", "Bring people in.", "Pair different interests and skills around the same problem."],
-              ["MAKE IT VISIBLE", "Try a first version.", "Build enough to get feedback, then decide what to change."],
-              ["LEAVE THE DOOR OPEN", "Share what you learn.", "Show the work, keep the useful parts, and help someone else start."],
-            ].map(([label, title, text], index) => (
-              <Reveal className="work-step" key={title} delay={index * 70}>
-                <span>{label}</span><h3>{title}</h3><p>{text}</p>
-              </Reveal>
+            [["START WITH CURIOSITY", "Notice a question.", "Look for something worth understanding or making easier."], ["FIND ANOTHER VIEW", "Bring people in.", "Pair different interests and skills around the same problem."], ["MAKE IT VISIBLE", "Try a first version.", "Build enough to get feedback, then decide what to change."], ["LEAVE THE DOOR OPEN", "Share what you learn.", "Show the work, keep the useful parts, and help someone else start."]].map(([label, title, text], index) => (
+              <Reveal className="work-step" key={title} delay={index * 70}><span>{label}</span><h3>{title}</h3><p>{text}</p></Reveal>
             ))}
           </div>
           <div className="skill-band"><span>CODE</span><i>+</i><span>DESIGN</span><i>+</i><span>RESEARCH</span><i>+</i><span>STORY</span><i>+</i><span>QUESTIONS</span></div>
           <div className="faq-block" aria-labelledby="faq-title">
             <div className="faq-heading"><p className="section-kicker">GOOD TO KNOW</p><h3 id="faq-title">A few first questions.</h3></div>
-            {[
-              ["Do I need coding experience?", "No. Beginners are welcome. Any activity-specific prerequisites should be shared with that activity."],
-              ["Can I build with a team?", "Collaboration is part of the club. Team arrangements can differ by project or challenge, so check the details when an activity is announced."],
-              ["Can I work on hardware?", "Yes. Electronics and physical prototypes fit the club’s project focus. Confirm equipment and workspace availability with the organizers before planning around specific tools."],
-              ["Who can participate in a hackathon?", "Eligibility can depend on the specific event. It will be stated in the confirmed event brief."],
-            ].map(([question, answer]) => (
-              <details key={question}><summary>{question}</summary><p>{answer}</p></details>
-            ))}
+            {[["Do I need coding experience?", "No. Beginners are welcome. Any activity-specific prerequisites should be shared with that activity."], ["Can I build with a team?", "Collaboration is part of the club. Team arrangements can differ by project or challenge, so check the details when an activity is announced."], ["Can I work on hardware?", "Yes. Electronics and physical prototypes fit the club’s project focus. Confirm equipment and workspace availability with the organizers before planning around specific tools."], ["Who can participate in a hackathon?", "Eligibility can depend on the specific event. It will be stated in the confirmed event brief."]].map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+          </div>
+          <div className="join-section" id="get-involved">
+            <div className="join-panel">
+              <div className="section-marker join-marker"><span>05</span><i /><b>GET INVOLVED</b></div>
+              <Reveal className="join-content"><h2>Start where<br /><em>you are.</em></h2><p>Curious about building with other students? Tell us what you’d like to explore and take the first step.</p><Link className="button button-dark" href="/register">Join / Participate <span>↗</span></Link></Reveal>
+              <div className="join-side-note"><span>NO EXPERIENCE REQUIRED</span><i /><span>JUST BRING CURIOSITY</span></div><span className="join-mark" aria-hidden="true">STJ<br />HC<span>+</span></span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="join-section page-section" id="get-involved" data-section-number="08" data-section-title="GET INVOLVED" aria-labelledby="join-title">
-        <div className="join-panel">
-          <div className="section-marker join-marker"><span>06</span><i /><b>GET INVOLVED</b></div>
-          <Reveal className="join-content">
-            <h2 id="join-title">Start where<br /><em>you are.</em></h2>
-            <p>Curious about building with other students? Tell us what you’d like to explore and take the first step.</p>
-            <Link className="button button-dark" href="/register">Join / Participate <span>↗</span></Link>
-          </Reveal>
-          <div className="join-side-note"><span>NO EXPERIENCE REQUIRED</span><i /><span>JUST BRING CURIOSITY</span></div>
-          <span className="join-mark" aria-hidden="true">STJ<br />HC<span>+</span></span>
-        </div>
-      </section>
-
-      <section className="contact-section page-section" id="contact" data-section-number="09" data-section-title="CONTACT" aria-labelledby="contact-title">
+      <section className="contact-section page-section" id="contact" data-section-number="06" data-section-title="CONTACT" aria-labelledby="contact-title">
         <div className="contact-panel">
-          <div className="section-marker contact-marker"><span>07</span><i /><b>CONTACT</b></div>
-          <div className="contact-copy">
-            <h2 id="contact-title">Have a question<br /><em>or an idea?</em></h2>
-            <p>Write to the club and tell us what you’re curious about.</p>
-          </div>
+          <div className="section-marker contact-marker"><span>06</span><i /><b>CONTACT</b></div>
+          <div className="contact-copy"><h2 id="contact-title">Have an <em>idea?</em></h2><p>Write to the club and tell us what you’re curious about.</p></div>
           <a className="contact-email" href="mailto:hackathon@stjohn.edu.et">hackathon@stjohn.edu.et <span>↗</span></a>
           <CopyEmail />
         </div>
