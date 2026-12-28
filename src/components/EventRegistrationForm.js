@@ -33,7 +33,8 @@ export default function EventRegistrationForm() {
         grade: values.grade,
         class_section: String(values.class_section || "").trim(),
         phone: String(values.phone || "").trim() || null,
-        participation: values.participation,
+        participation: values.participation === "team" ? "team" : "solo",
+        team_preference: values.participation === "team" ? "have_team" : values.participation === "looking_for_team" ? "looking_for_team" : "individual",
         team_name: values.participation === "team" ? String(values.team_name || "").trim() : null,
         team_members: String(values.team_members || "").trim() || null,
         project_name: String(values.project_name || "").trim() || null,
@@ -67,6 +68,7 @@ export default function EventRegistrationForm() {
         <div className="event-form-divider"><span>HOW ARE YOU PARTICIPATING?</span></div>
         <div className="event-participation-options">
           <label><input type="radio" name="participation" value="solo" checked={participation === "solo"} onChange={() => setParticipation("solo")} /> <span><b>Solo</b><small>I’m entering on my own</small></span></label>
+          <label><input type="radio" name="participation" value="looking_for_team" checked={participation === "looking_for_team"} onChange={() => setParticipation("looking_for_team")} /> <span><b>Looking for teammates</b><small>Organizers can help coordinate privately</small></span></label>
           <label><input type="radio" name="participation" value="team" checked={participation === "team"} onChange={() => setParticipation("team")} /> <span><b>With a team</b><small>I already have a team</small></span></label>
         </div>
         {participation === "team" && <div className="event-form-grid event-team-fields"><label>Team name <input name="team_name" required minLength={2} maxLength={100} placeholder="Your team name" /></label><label>Team members <span className="event-form-optional">NAMES / GRADES</span><textarea name="team_members" rows={2} maxLength={500} placeholder="List your teammates" /></label></div>}
@@ -79,7 +81,7 @@ export default function EventRegistrationForm() {
         <div className="event-form-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         {message && <p className="event-form-message" data-kind={message.type} role="status" aria-live="polite">{message.type === "success" ? "✓ " : "! "}{message.text}</p>}
         <button className="event-primary-button event-form-submit event-form-locked" type="button" disabled aria-disabled="true">Submissions closed till Jan 1st</button>
-        <p className="event-form-privacy">Your details are used by the Hackathon Club organizers to manage this event. No account or password is required.</p>
+        <p className="event-form-privacy">Your team preference is visible only to authorized organizers. Contact details are never listed publicly. No account or password is required.</p>
       </form>
     </div>
   );

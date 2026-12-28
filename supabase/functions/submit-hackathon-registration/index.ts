@@ -51,7 +51,9 @@ Deno.serve(async (req) => {
     const fullName = clean(body.full_name, 120);
     const gradeClass = clean(body.grade_class, 40);
     const email = clean(body.contact_email, 254).toLowerCase();
-    const participation = body.participation_type;
+    const teamPreference = body.team_preference || (body.participation_type === "team" ? "have_team" : "individual");
+    if (!["individual", "have_team", "looking_for_team"].includes(teamPreference)) throw new Error("Choose a valid team preference.");
+    const participation = teamPreference === "have_team" ? "team" : "individual";
     const idea = clean(body.project_idea, 2000);
     const category = body.project_category;
     if (fullName.length < 2) throw new Error("Enter your full name.");
@@ -92,6 +94,7 @@ Deno.serve(async (req) => {
       grade_class: gradeClass,
       contact_email: email,
       participation_type: participation,
+      team_preference: teamPreference,
       project_idea: idea,
       project_category: category,
       team_name: teamName,

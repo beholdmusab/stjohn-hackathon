@@ -38,7 +38,8 @@ export default function BuildBeyondRegistrationForm() {
           full_name: values.full_name,
           grade_class: values.grade_class,
           contact_email: values.contact_email,
-          participation_type: participation,
+          participation_type: participation === "team" ? "team" : "individual",
+          team_preference: participation === "team" ? "have_team" : participation === "looking_for_team" ? "looking_for_team" : "individual",
           project_idea: values.project_idea,
           project_category: values.project_category,
           team_name: values.team_name || null,
@@ -79,7 +80,8 @@ export default function BuildBeyondRegistrationForm() {
         <div className="event-form-divider"><span>HOW ARE YOU PARTICIPATING?</span></div>
         <div className="event-participation-options">
           <label><input type="radio" name="participation" value="individual" checked={participation === "individual"} onChange={() => setParticipation("individual")} /><span><b>Individual</b><small>I’m entering on my own</small></span></label>
-          <label><input type="radio" name="participation" value="team" checked={participation === "team"} onChange={() => setParticipation("team")} /><span><b>Team</b><small>I’m entering with a team</small></span></label>
+          <label><input type="radio" name="participation" value="looking_for_team" checked={participation === "looking_for_team"} onChange={() => setParticipation("looking_for_team")} /><span><b>Looking for teammates</b><small>Organizers can help coordinate privately</small></span></label>
+          <label><input type="radio" name="participation" value="team" checked={participation === "team"} onChange={() => setParticipation("team")} /><span><b>I have a team</b><small>I’m entering with my team</small></span></label>
         </div>
         {participation === "team" && (
           <div className="event-form-grid build-beyond-team-fields">
@@ -100,9 +102,9 @@ export default function BuildBeyondRegistrationForm() {
         {REGISTRATION_OPEN ? (
           <button className="event-primary-button event-form-submit" type="submit" disabled={sending}>{sending ? "Submitting…" : "Submit registration"}</button>
         ) : (
-          <button className="event-primary-button event-form-submit event-form-locked" type="button" disabled aria-disabled="true">Registration opening soon</button>
+          <button className="event-primary-button event-form-submit event-form-locked" type="button" disabled aria-disabled="true">Registration closed</button>
         )}
-        <p className="event-form-privacy">No account or password is required. Registration details are visible only to authorized organizers.</p>
+        <p className="event-form-privacy">No account or password is required. Team preferences and contact details are visible only to authorized organizers; no public teammate directory is created.</p>
       </form>
     </div>
   );

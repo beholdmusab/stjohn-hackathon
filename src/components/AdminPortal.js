@@ -121,7 +121,7 @@ export default function AdminPortal() {
         .select("id,full_name,email,grade,interests,created_at,status")
         .order("created_at", { ascending: false }),
       db.from("applications")
-        .select("id,full_name,email,grade,class_section,phone,participation,team_name,team_members,project_name,project_idea,ai_tools,status,created_at")
+        .select("id,full_name,email,grade,class_section,phone,participation,team_name,team_members,team_preference,project_name,project_idea,ai_tools,status,created_at")
         .order("created_at", { ascending: false }),
       db.from("student_projects")
         .select("*")
@@ -331,7 +331,7 @@ export default function AdminPortal() {
   const filteredApplications = applications.filter((row) => {
     const query = applicationSearch.trim().toLowerCase();
     if (!query) return true;
-    return [row.full_name, row.email, row.grade, row.class_section, row.team_name, row.project_name, row.project_idea, row.ai_tools]
+    return [row.full_name, row.email, row.grade, row.class_section, row.team_name, row.team_preference, row.project_name, row.project_idea, row.ai_tools]
       .some((value) => String(value || "").toLowerCase().includes(query));
   });
 
@@ -340,7 +340,7 @@ export default function AdminPortal() {
     if (!matchesStatus) return false;
     const query = buildBeyondSearch.trim().toLowerCase();
     if (!query) return true;
-    return [row.full_name, row.grade_class, row.contact_email, row.participation_type, row.team_name, row.project_idea, row.project_category, row.team_leader_contact]
+    return [row.full_name, row.grade_class, row.contact_email, row.participation_type, row.team_preference, row.team_name, row.project_idea, row.project_category, row.team_leader_contact]
       .some((value) => String(value || "").toLowerCase().includes(query));
   });
 
@@ -515,7 +515,7 @@ export default function AdminPortal() {
                 {filteredApplications.length === 0 ? <p className="admin-empty">{loading ? "Loading applications…" : "No hackathon applications found."}</p> : filteredApplications.map((row) => (
                   <article className="admin-application-card admin-hackathon-card" key={row.id}>
                     <div className="admin-application-card-top"><span className={"admin-application-status status-" + (row.status || "new")}>{row.status || "new"}</span><time>{formatDate(row.created_at)}</time></div>
-                    <div className="admin-hackathon-kind">{row.participation === "team" ? "TEAM ENTRY" : "SOLO ENTRY"}</div>
+                    <div className="admin-hackathon-kind">{row.team_preference === "looking_for_team" ? "LOOKING FOR TEAMMATES" : row.participation === "team" ? "TEAM ENTRY" : "SOLO ENTRY"}</div>
                     <h3>{row.project_name || row.team_name || row.full_name}</h3>
                     <p className="admin-hackathon-applicant">{row.full_name} · {row.email}</p>
                     <div className="admin-application-details admin-hackathon-details">
