@@ -6,14 +6,14 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <Link className="footer-brand" href="/#intro">
-          <BrandMark className="footer-brand-mark" size={26} /> ST. JOHN'S HACKATHON CLUB
+          <BrandMark className="footer-brand-mark" size={26} /> ST. JOHN&apos;S HACKATHON CLUB
         </Link>
         <p>
           A student community at St. John for building, experimenting, and
           learning together.
         </p>
-        <a className="footer-email" href="mailto:beholdmusab@gmail.com">
-          beholdmusab@gmail.com ↗
+        <a className="footer-email" href="mailto:hackathon@stjohn.edu.et">
+          hackathon@stjohn.edu.et ↗
         </a>
       </div>
       <div className="footer-bottom">

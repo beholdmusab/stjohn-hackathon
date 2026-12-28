@@ -32,7 +32,7 @@ export default function BuildBeyondRegistrationPage() {
             <p className="event-section-kicker">01 / PARTICIPANT DETAILS</p>
             <h2>Have an idea?<br /><em>Bring it.</em></h2>
             <p>Registration is currently closed. The form will become active when registration officially opens. No opening date or deadline is being assumed here.</p>
-            <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>beholdmusab@gmail.com</b><a href="mailto:beholdmusab@gmail.com">Send a question ↗</a></aside>
+            <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>hackathon@stjohn.edu.et</b><a href="mailto:hackathon@stjohn.edu.et">Send a question ↗</a></aside>
           </div>
           <BuildBeyondRegistrationForm />
         </section>
