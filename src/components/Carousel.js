@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 function Skeleton({ kind, variant = 0 }) {
   return (
@@ -142,6 +143,9 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
 
   const onPointerDown = (event) => {
     const viewport = viewportRef.current;
+    // Never capture pointer input that began on a link or control: doing so
+    // retargets the click to the carousel and makes nested links feel dead.
+    if (event.target.closest("a, button, input, select, textarea, [role=\"button\"]")) return;
     if (!viewport || viewport.scrollWidth <= viewport.clientWidth || event.button !== 0) return;
     pointer.current = { x: event.clientX, scrollLeft: viewport.scrollLeft };
     suppressClick.current = false;
@@ -244,11 +248,28 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
 }
 
 export function HackathonCard({ item }) {
+  const router = useRouter();
   const isBuildBeyond = item.id === "build-beyond";
   const isAiClubEvent = item.id === "make-anything-useful-with-ai";
   const prizes = isBuildBeyond ? (item.prizes || []) : [];
   return (
-    <article className={`hackathon-feature-card${item.featured ? " is-featured" : ""}`}>
+    <article
+      className={`hackathon-feature-card${item.featured ? " is-featured" : ""}`}
+      role="link"
+      tabIndex={0}
+      aria-label={`Open ${item.title} event details`}
+      onClick={(event) => {
+        if (event.target.closest("a, button")) return;
+        router.push(item.href);
+      }}
+      onKeyDown={(event) => {
+        if (event.target !== event.currentTarget) return;
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          router.push(item.href);
+        }
+      }}
+    >
       <div className="hackathon-feature-main">
         <p className="hackathon-feature-kicker"><span /> {item.category || "STJHC HACKATHON"}</p>
         {item.featured && <span className="hackathon-feature-badge">FEATURED</span>}

@@ -83,7 +83,7 @@ export default function Header() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <Link className="brand" href="/" aria-label="St. John's Hackathon Club home">
         <BrandMark className="brand-mark-svg" size={36} />
-        <span className="brand-name">HACK<br />CLUB</span>
+        <span className="brand-name">HACKATHON<br />CLUB</span>
       </Link>
 
       <div className="header-location" aria-label="Current section">

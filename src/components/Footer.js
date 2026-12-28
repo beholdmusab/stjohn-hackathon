@@ -26,7 +26,7 @@ export default function Footer() {
           <Link href="/#announcements">Announcements</Link>
           <Link href="/#contact">Contact</Link>
         </nav>
-        <span>© <span id="copyright-year">2026</span> ST. JOHN&apos;S HACK CLUB</span>
+        <span>© <span id="copyright-year">2026</span> ST. JOHN&apos;S HACKATHON CLUB</span>
         <a href="https://stjohn.edu.et" target="_blank" rel="noreferrer">
           ST. JOHN SCHOOL ↗
         </a>

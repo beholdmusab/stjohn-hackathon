@@ -6120,3 +6120,9 @@ body { background-attachment: fixed, fixed, fixed !important; }
   .news-empty, .past-events-empty { min-height: 145px; }
   .past-event-card { min-height: 195px; }
 }
+
+
+/* Whole hackathon cards are keyboard- and pointer-accessible links. */
+.hackathon-feature-card[role="link"] { cursor: pointer; }
+.hackathon-feature-card[role="link"]:focus-visible { outline: 3px solid #ff8057; outline-offset: 4px; }
+.hackathon-feature-card a { position: relative; z-index: 1; }
