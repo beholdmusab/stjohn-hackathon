@@ -35,6 +35,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
   const lastFrame = useRef(0);
   const [controls, setControls] = useState({ hidden: true, prev: false, next: false });
   const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndexRef = useRef(0);
   const isHackathonCarousel = name === "hackathons";
   const showProjectPlaceholders = name === "projects" && !loading && items.length === 0;
 
@@ -73,9 +74,6 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
       const groups = track.querySelectorAll(":scope > .carousel-loop-group");
       return groups.length > 1 ? groups[1].offsetLeft : 0;
     };
-    const resumeAfterTabSwitch = () => {
-      previous = 0;
-    };
     const observer = new IntersectionObserver(([entry]) => {
       inView.current = entry.isIntersecting && entry.intersectionRatio > 0.08;
       previous = 0;
@@ -95,16 +93,18 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
       previous = now;
       frame = window.requestAnimationFrame(tick);
     };
-    document.addEventListener("visibilitychange", resumeAfterTabSwitch);
-    window.addEventListener("focus", resumeAfterTabSwitch);
     frame = window.requestAnimationFrame(tick);
     return () => {
       window.cancelAnimationFrame(frame);
-      document.removeEventListener("visibilitychange", resumeAfterTabSwitch);
-      window.removeEventListener("focus", resumeAfterTabSwitch);
       observer.disconnect();
     };
   }, [items, loading, showProjectPlaceholders, isHackathonCarousel, name]);
+
+  const setDesktopHoverPause = (pausedValue) => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      paused.current = pausedValue;
+    }
+  };
 
   const goToSlide = (index) => {
     const viewport = viewportRef.current;
@@ -112,6 +112,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     if (!viewport || !slides?.length) return;
     const nextIndex = Math.max(0, Math.min(slides.length - 1, index));
     viewport.scrollTo({ left: slides[nextIndex].offsetLeft, behavior: "smooth" });
+    activeIndexRef.current = nextIndex;
     setActiveIndex(nextIndex);
   };
 
@@ -131,14 +132,29 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     const slides = [...viewport.querySelectorAll(".hackathon-slide")];
     const nextIndex = slides.reduce((best, slide, index) =>
       Math.abs(slide.offsetLeft - viewport.scrollLeft) < Math.abs(slides[best].offsetLeft - viewport.scrollLeft) ? index : best, 0);
+    activeIndexRef.current = nextIndex;
     setActiveIndex((current) => current === nextIndex ? current : nextIndex);
     updateControls();
   };
 
   useEffect(() => {
     if (!isHackathonCarousel) return;
+    activeIndexRef.current = 0;
     setActiveIndex(0);
     if (viewportRef.current) viewportRef.current.scrollLeft = 0;
+  }, [isHackathonCarousel, items.length]);
+
+  useEffect(() => {
+    if (!isHackathonCarousel || items.length < 2) return;
+    const timer = window.setInterval(() => {
+      const shell = shellRef.current;
+      if (!shell || document.hidden || paused.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const bounds = shell.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+      const nextIndex = (activeIndexRef.current + 1) % items.length;
+      goToSlide(nextIndex);
+    }, 5200);
+    return () => window.clearInterval(timer);
   }, [isHackathonCarousel, items.length]);
 
   const onPointerDown = (event) => {
@@ -146,7 +162,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     // Never capture pointer input that began on a link or control: doing so
     // retargets the click to the carousel and makes nested links feel dead.
     if (event.target.closest("a, button, input, select, textarea, [role=button]")) return;
-    if (!viewport || viewport.scrollWidth <= viewport.clientWidth || event.button !== 0) return;
+    if (!viewport || event.pointerType !== "mouse" || viewport.scrollWidth <= viewport.clientWidth || event.button !== 0) return;
     pointer.current = { x: event.clientX, scrollLeft: viewport.scrollLeft };
     suppressClick.current = false;
     viewport.setPointerCapture(event.pointerId);
@@ -196,12 +212,13 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
         tabIndex={0}
         aria-label={name === "hackathons" ? "Hackathon showcase" : "Member project showcase"}
         aria-busy={loading}
-        onFocus={() => { paused.current = true; }}
-        onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) paused.current = false; }}
+        onMouseEnter={() => setDesktopHoverPause(true)}
+        onMouseLeave={() => setDesktopHoverPause(false)}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={stopDragging}
         onPointerCancel={stopDragging}
+        onLostPointerCapture={stopDragging}
         onClickCapture={onClickCapture}
         onScroll={isHackathonCarousel ? handleHackathonScroll : updateControls}
       >
@@ -215,13 +232,13 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
           </div>
         ) : (
         <div className="carousel-track" data-track={name} aria-live="off">
-          <div className="carousel-loop-group" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }}>
+          <div className="carousel-loop-group" onMouseEnter={() => setDesktopHoverPause(true)} onMouseLeave={() => setDesktopHoverPause(false)}>
             {(loading || showProjectPlaceholders) && Array.from({ length: 5 }, (_, index) => <Skeleton key={`first-${index}`} kind={kind} variant={index} />)}
             {!loading && items.map((item) => renderCard(item))}
             {!loading && items.length === 0 && !showProjectPlaceholders && emptyState}
           </div>
           {(items.length > 1 || (name !== "projects" && showProjectPlaceholders)) && !loading && (
-            <div className="carousel-loop-group" aria-hidden="true" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }}>
+            <div className="carousel-loop-group" aria-hidden="true" onMouseEnter={() => setDesktopHoverPause(true)} onMouseLeave={() => setDesktopHoverPause(false)}>
               {showProjectPlaceholders && Array.from({ length: 5 }, (_, index) => <Skeleton key={`loop-${index}`} kind={kind} variant={index} />)}
               {items.map((item, index) => <div key={`loop-${item.id || item.href || index}`} className="carousel-loop-copy">{renderCard(item)}</div>)}
             </div>

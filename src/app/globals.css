@@ -6288,3 +6288,67 @@ body { background-attachment: fixed, fixed, fixed !important; }
   .site-footer .footer-main { padding: 18px 0; }
   .site-footer .footer-bottom { padding: 14px 0 4px; }
 }
+
+
+/* Mobile navigation contrast: retain the dark maker palette on translucent pages. */
+@media (max-width: 760px) {
+  .site-header, .site-header.is-scrolled {
+    color: #f4f5ef !important;
+    background: rgba(12, 16, 14, .98) !important;
+    border-bottom: 1px solid rgba(220, 235, 224, .24) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .34) !important;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  .site-header .brand-name, .site-header .header-location,
+  .site-header .header-location-total, .site-header .header-location-name {
+    color: #f4f5ef !important;
+  }
+  .site-header .header-location-total { color: #aeb9af !important; }
+  .menu-toggle {
+    border: 1px solid #87968a !important;
+    border-radius: 4px;
+    color: #f4f5ef !important;
+    background: #1b241e !important;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.035) inset;
+  }
+  .menu-toggle span { background: #f4f5ef !important; height: 2px !important; }
+  .menu-toggle:active { background: #2a382e !important; border-color: #ff8057 !important; }
+  .menu-toggle:focus-visible { outline: 3px solid #ff8057 !important; outline-offset: 3px; }
+  .main-nav {
+    color: #f4f5ef !important;
+    background: #151d18 !important;
+    border: 1px solid #46564a !important;
+    border-top: 0 !important;
+    box-shadow: 0 16px 28px rgba(0,0,0,.42) !important;
+  }
+  .main-nav > a:not(.nav-join), .main-nav > a:not(.nav-join):visited {
+    color: #e8eee8 !important;
+    border-bottom-color: #354239 !important;
+  }
+  .main-nav > a:not(.nav-join):active, .main-nav > a:not(.nav-join):focus-visible {
+    color: #ffffff !important;
+    background: #26342b !important;
+  }
+  .main-nav > a.nav-share {
+    color: #ff9a78 !important;
+    border-color: #ff8057 !important;
+    background: rgba(255,128,87,.08) !important;
+  }
+  .main-nav .public-register {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 44px; margin-top: 12px; padding: 0 14px;
+    border: 1px solid #ff8057 !important;
+    color: #101312 !important; background: #ff8057 !important;
+    font-weight: 700;
+  }
+  .main-nav .public-register:active, .main-nav .public-register:focus-visible {
+    color: #101312 !important; background: #ff9a78 !important;
+  }
+  .main-nav a:focus-visible { outline: 3px solid #ff9a78 !important; outline-offset: 2px; }
+}
+
+/* Touch input must never inherit desktop hover states on card rails. */
+@media (hover: none), (pointer: coarse) {
+  .carousel-shell .carousel-loop-group { -webkit-tap-highlight-color: transparent; }
+}
