@@ -106,7 +106,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     }
   };
 
-  const goToSlide = (index) => {
+  const goToSlide = useCallback((index) => {
     const viewport = viewportRef.current;
     const slides = viewport?.querySelectorAll(".hackathon-slide");
     if (!viewport || !slides?.length) return;
@@ -114,7 +114,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
     viewport.scrollTo({ left: slides[nextIndex].offsetLeft, behavior: "smooth" });
     activeIndexRef.current = nextIndex;
     setActiveIndex(nextIndex);
-  };
+  }, []);
 
   const scroll = (direction) => {
     const viewport = viewportRef.current;
@@ -155,7 +155,7 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
       goToSlide(nextIndex);
     }, 5200);
     return () => window.clearInterval(timer);
-  }, [isHackathonCarousel, items.length]);
+  }, [isHackathonCarousel, items.length, goToSlide]);
 
   const onPointerDown = (event) => {
     const viewport = viewportRef.current;
@@ -232,13 +232,13 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
           </div>
         ) : (
         <div className="carousel-track" data-track={name} aria-live="off">
-          <div className="carousel-loop-group" onMouseEnter={() => setDesktopHoverPause(true)} onMouseLeave={() => setDesktopHoverPause(false)}>
+          <div className="carousel-loop-group">
             {(loading || showProjectPlaceholders) && Array.from({ length: 5 }, (_, index) => <Skeleton key={`first-${index}`} kind={kind} variant={index} />)}
             {!loading && items.map((item) => renderCard(item))}
             {!loading && items.length === 0 && !showProjectPlaceholders && emptyState}
           </div>
           {(items.length > 1 || (name !== "projects" && showProjectPlaceholders)) && !loading && (
-            <div className="carousel-loop-group" aria-hidden="true" onMouseEnter={() => setDesktopHoverPause(true)} onMouseLeave={() => setDesktopHoverPause(false)}>
+            <div className="carousel-loop-group" aria-hidden="true">
               {showProjectPlaceholders && Array.from({ length: 5 }, (_, index) => <Skeleton key={`loop-${index}`} kind={kind} variant={index} />)}
               {items.map((item, index) => <div key={`loop-${item.id || item.href || index}`} className="carousel-loop-copy">{renderCard(item)}</div>)}
             </div>
