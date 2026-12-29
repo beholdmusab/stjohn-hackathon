@@ -34,7 +34,7 @@ export default function BuildBeyondPage() {
               <p className="event-kicker">THE NEXT BUILD STARTS HERE</p>
               <h1>BUILD <em>BEYOND</em></h1>
               <p className="build-beyond-tagline">Turn ideas into reality.</p>
-              <p className="build-beyond-description">An open-ended student hackathon for turning ideas into real projects. Build software, hardware, electronics, robotics, or something that combines them. AI tools are welcome, but not required.</p>
+              <p className="build-beyond-description">An open-ended online student hackathon for turning ideas into real projects. Build software, hardware, electronics, robotics, or something that combines them from wherever you are. AI tools are welcome, but not required.</p>
               <div className="event-hero-actions">
                 <a className="event-primary-button" href="#register">Register your interest <span>↓</span></a>
                 <a className="event-text-link" href="#guidelines">Quick guidelines <span>↓</span></a>
@@ -51,6 +51,7 @@ export default function BuildBeyondPage() {
           </div>
           <div className="event-facts">
             <div><span>BUILD</span><b>Hardware + software</b></div>
+            <div><span>FORMAT</span><b>Fully online</b></div>
             <div><span>PARTICIPATION</span><b>Individual or team</b></div>
             <div><span>AI TOOLS</span><b>Allowed, not required</b></div>
             <div><span>DATES</span><b>To be announced</b></div>
@@ -76,7 +77,7 @@ export default function BuildBeyondPage() {
           <div className="event-section-content">
             <p className="event-section-kicker">WHO CAN TAKE PART?</p>
             <h2>Start with<br /><em>curiosity.</em></h2>
-            <p className="event-body-copy">Individual and team entries are supported. Final eligibility details and any participation requirements will be confirmed before registration opens.</p>
+            <p className="event-body-copy">The hackathon will be conducted fully online. You can participate remotely, individually or as a team; no in-person attendance is required. Final eligibility details and any participation requirements will be confirmed before registration opens.</p>
           </div>
         </section>
 
@@ -118,7 +119,7 @@ export default function BuildBeyondPage() {
           <div className="event-section-content">
             <p className="event-section-kicker">CONFIRMED EVENT START</p>
             <h2>We start on<br /><em>February 1.</em></h2>
-            <p className="event-body-copy">BUILD BEYOND begins February 1, 2027. Registration opening, deadlines, building period, and judging details will be announced separately.</p>
+            <p className="event-body-copy">BUILD BEYOND begins February 1, 2027 and will run fully online. Registration opening, deadlines, building period, and judging details will be announced separately.</p>
             <div className="build-beyond-scoring">
               {[["Event start", "February 1, 2027"], ["Registration opening", "To be announced"], ["Registration deadline", "To be announced"], ["Building period", "To be announced"], ["Submission deadline", "To be announced"], ["Judging", "To be announced"], ["Results announcement", "To be announced"]].map(([label, value]) => <div className="build-beyond-score-row" key={label}><span>{label}</span><b>{value}</b></div>)}
             </div>
@@ -135,7 +136,9 @@ export default function BuildBeyondPage() {
               <details><summary>Can I use AI tools?</summary><p>Yes. AI tools are allowed but not required. Be transparent about the tools you used and what you made yourself.</p></details>
               <details><summary>What kinds of projects are accepted?</summary><p>Software, hardware, electronics, embedded systems, AI, robotics, and creative or hybrid projects are welcome.</p></details>
               <details><summary>Are the prizes cash?</summary><p>No. The $15, $10, and $5 awards are subscription-value prizes. Each winner chooses an available subscription within their allocated value.</p></details>
-              <details><summary>When does the hackathon happen?</summary><p>Exact dates have not been announced. Confirmed dates will be published here.</p></details>
+              <details><summary>Is BUILD BEYOND online?</summary><p>Yes. BUILD BEYOND will be fully online. Participants will take part remotely and submit their project materials digitally. No in-person attendance is required.</p></details>
+              <details><summary>How will I demonstrate a hardware project online?</summary><p>Include clear photos and a recorded video showing your prototype, how it works, and the parts you built. You can also provide design files or technical documentation.</p></details>
+              <details><summary>When does the hackathon happen?</summary><p>BUILD BEYOND begins February 1, 2027. Registration opening, deadlines, building period, and judging details will be announced separately.</p></details>
             </div>
           </div>
         </section>
@@ -145,7 +148,7 @@ export default function BuildBeyondPage() {
             <p className="event-section-kicker">08 / JOIN THE BUILD</p>
             <h2>Have an idea?<br /><em>Bring it.</em></h2>
             <p>Register individually or with a team. Tell us what you want to build. No student account or password is required.</p>
-            <p className="build-beyond-registration-note">BUILD BEYOND starts February 1, 2027. Registration dates and the submission schedule will be announced separately.</p>
+            <p className="build-beyond-registration-note">BUILD BEYOND starts February 1, 2027 and will be fully online. You can participate remotely. Registration dates and the submission schedule will be announced separately.</p>
             <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>hackathon@stjohn.edu.et</b><a href="mailto:hackathon@stjohn.edu.et">Send a question ↗</a></aside>
           </div>
           <BuildBeyondRegistrationForm />
