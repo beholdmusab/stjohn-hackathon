@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const OPENS_AT = new Date("2026-12-31T21:00:00.000Z ").getTime();
+const OPENS_AT = new Date("2026-12-31T21:00:00.000Z").getTime();
 
 function parts(ms) {
   const total = Math.max(0, Math.floor(ms / 1000));
