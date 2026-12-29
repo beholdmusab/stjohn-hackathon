@@ -6352,3 +6352,19 @@ body { background-attachment: fixed, fixed, fixed !important; }
 @media (hover: none), (pointer: coarse) {
   .carousel-shell .carousel-loop-group { -webkit-tap-highlight-color: transparent; }
 }
+
+
+/* Keep the two featured hackathon cards at an identical height. */
+.hackathons-carousel .hackathon-feature-card {
+  height: 390px !important;
+  min-height: 390px !important;
+  max-height: 390px !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 760px) {
+  .hackathons-carousel .hackathon-feature-card {
+    height: 390px !important;
+    min-height: 390px !important;
+    max-height: 390px !important;
+  }
+}

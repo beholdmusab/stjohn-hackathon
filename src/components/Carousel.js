@@ -139,9 +139,15 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
 
   useEffect(() => {
     if (!isHackathonCarousel) return;
-    activeIndexRef.current = 0;
-    setActiveIndex(0);
-    if (viewportRef.current) viewportRef.current.scrollLeft = 0;
+    // Keep the canonical event order intact, but lead with the AI collaboration
+    // whenever the homepage carousel initializes or its items are refreshed.
+    const initialIndex = items.findIndex((item) => item.id === "make-anything-useful-with-ai");
+    const startIndex = initialIndex >= 0 ? initialIndex : 0;
+    activeIndexRef.current = startIndex;
+    setActiveIndex(startIndex);
+    const viewport = viewportRef.current;
+    const slides = viewport?.querySelectorAll(".hackathon-slide");
+    if (viewport && slides?.[startIndex]) viewport.scrollLeft = slides[startIndex].offsetLeft;
   }, [isHackathonCarousel, items.length]);
 
   useEffect(() => {
