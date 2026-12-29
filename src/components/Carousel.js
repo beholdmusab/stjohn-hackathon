@@ -338,6 +338,14 @@ export function HackathonCard({ item }) {
 }
 
 export function ProjectCard({ item }) {
+  const router = useRouter();
+  const openProject = () => {
+    if (item.external) {
+      window.open(item.href, "_blank", "noopener,noreferrer");
+    } else {
+      router.push(item.href);
+    }
+  };
   const repositoryUrl = (() => {
     const value = item.githubUrl || item.github_url;
     if (!value) return null;
@@ -350,7 +358,23 @@ export function ProjectCard({ item }) {
   })();
 
   return (
-    <article className="carousel-card project-card">
+    <article
+      className="carousel-card project-card"
+      role="link"
+      tabIndex={0}
+      aria-label={item.external ? "Open " + item.title + " in a new tab" : "Open project details for " + item.title}
+      onClick={(event) => {
+        if (event.target.closest("a, button")) return;
+        openProject();
+      }}
+      onKeyDown={(event) => {
+        if (event.target !== event.currentTarget) return;
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openProject();
+        }
+      }}
+    >
       <Link
         className="project-card-main"
         href={item.href}
