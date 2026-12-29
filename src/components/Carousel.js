@@ -271,28 +271,12 @@ export default function Carousel({ name, items, loading, emptyState, renderCard 
 }
 
 export function HackathonCard({ item }) {
-  const router = useRouter();
   const isBuildBeyond = item.id === "build-beyond";
   const isAiClubEvent = item.id === "make-anything-useful-with-ai";
   const prizes = isBuildBeyond ? (item.prizes || []) : [];
   return (
-    <article
-      className={`hackathon-feature-card${item.featured ? " is-featured" : ""}`}
-      role="link"
-      tabIndex={0}
-      aria-label={`Open ${item.title} event details`}
-      onClick={(event) => {
-        if (event.target.closest("a, button")) return;
-        router.push(item.href);
-      }}
-      onKeyDown={(event) => {
-        if (event.target !== event.currentTarget) return;
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          router.push(item.href);
-        }
-      }}
-    >
+    <article className={`hackathon-feature-card${item.featured ? " is-featured" : ""}`}>
+
       <div className="hackathon-feature-main">
         <p className="hackathon-feature-kicker"><span /> {item.category || "STJHC HACKATHON"}</p>
         {item.featured && <span className="hackathon-feature-badge">FEATURED</span>}
