@@ -97,7 +97,7 @@ export default function BuildBeyondPage() {
             <h2>Show the build.<br /><em>Tell the story.</em></h2>
             <ul className="event-checklist">
               <li><b>Project name and short description</b><span>What does it do, and who is it for?</span></li>
-              <li><b>Working demonstration</b><span>Share a live demo or video; for hardware, include clear photos or video of the prototype.</span></li>
+              <li><b>Online project demonstration</b><span>Share a live demo or recorded video. For hardware, include clear photos or video of the prototype.</span></li>
               <li><b>Code or technical documentation</b><span>Repository, design files, circuit details, or equivalent materials where applicable.</span></li>
               <li><b>Tools and contribution note</b><span>List important tools, including AI tools, and explain each team member&apos;s contribution.</span></li>
             </ul>

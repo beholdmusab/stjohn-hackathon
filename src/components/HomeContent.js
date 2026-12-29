@@ -6,6 +6,15 @@ import Carousel, { HackathonCard, ProjectCard } from "./Carousel";
 import Reveal from "./Reveal";
 import { getSupabase } from "@/lib/supabase";
 
+const onlineHackathonAnnouncement = {
+  id: "build-beyond-online-announcement",
+  title: "BUILD BEYOND will be fully online",
+  body: "BUILD BEYOND is going fully online. Take part remotely and build from wherever you are—no in-person attendance is required. The hackathon begins February 1, 2027. Registration opening, submission deadlines, and judging details will be announced separately.",
+  published_at: "2026-12-29T20:00:00.000Z",
+  image_url: null,
+  external_url: "/hackathons/build-beyond",
+};
+
 function managedEventStatus(event, now = Date.now()) {
   const opens = event.registration_opens_at ? new Date(event.registration_opens_at).getTime() : null;
   const closes = event.registration_closes_at ? new Date(event.registration_closes_at).getTime() : null;
@@ -294,7 +303,7 @@ export default function HomeContent() {
   const [hackathons, setHackathons] = useState([]);
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [announcements, setAnnouncements] = useState([]);
+  const [announcements, setAnnouncements] = useState([onlineHackathonAnnouncement]);
   const [pastEvents, setPastEvents] = useState([]);
   const [year, setYear] = useState(2026);
 
@@ -337,7 +346,7 @@ export default function HomeContent() {
       .order("published_at", { ascending: false })
       .limit(4)
       .then(({ data, error }) => {
-        if (!error) setAnnouncements(data || []);
+        if (!error) setAnnouncements([onlineHackathonAnnouncement, ...(data || []).filter((item) => item.id !== onlineHackathonAnnouncement.id)]);
       });
   }, []);
 
