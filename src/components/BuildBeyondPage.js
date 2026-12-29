@@ -116,10 +116,11 @@ export default function BuildBeyondPage() {
         <section className="event-content-section" id="timeline">
           <div className="event-section-label"><span>06</span><b>TIMELINE</b></div>
           <div className="event-section-content">
-            <p className="event-section-kicker">NO UNCONFIRMED DATES</p>
-            <h2>Dates will be<br /><em>announced.</em></h2>
+            <p className="event-section-kicker">CONFIRMED EVENT START</p>
+            <h2>We start on<br /><em>February 1.</em></h2>
+            <p className="event-body-copy">BUILD BEYOND begins February 1, 2027. Registration opening, deadlines, building period, and judging details will be announced separately.</p>
             <div className="build-beyond-scoring">
-              {["Registration opening", "Registration deadline", "Building period", "Submission deadline", "Judging", "Results announcement"].map((label) => <div className="build-beyond-score-row" key={label}><span>{label}</span><b>To be announced</b></div>)}
+              {[["Event start", "February 1, 2027"], ["Registration opening", "To be announced"], ["Registration deadline", "To be announced"], ["Building period", "To be announced"], ["Submission deadline", "To be announced"], ["Judging", "To be announced"], ["Results announcement", "To be announced"]].map(([label, value]) => <div className="build-beyond-score-row" key={label}><span>{label}</span><b>{value}</b></div>)}
             </div>
           </div>
         </section>
@@ -144,7 +145,7 @@ export default function BuildBeyondPage() {
             <p className="event-section-kicker">08 / JOIN THE BUILD</p>
             <h2>Have an idea?<br /><em>Bring it.</em></h2>
             <p>Register individually or with a team. Tell us what you want to build. No student account or password is required.</p>
-            <p className="build-beyond-registration-note">Registration is not open yet. The form is shown here so everything stays on this one page; submissions will activate when registration officially opens.</p>
+            <p className="build-beyond-registration-note">BUILD BEYOND starts February 1, 2027. Registration dates and the submission schedule will be announced separately.</p>
             <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>hackathon@stjohn.edu.et</b><a href="mailto:hackathon@stjohn.edu.et">Send a question ↗</a></aside>
           </div>
           <BuildBeyondRegistrationForm />

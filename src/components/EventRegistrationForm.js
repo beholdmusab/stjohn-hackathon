@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 
-const REGISTRATION_OPEN = false;
+const REGISTRATION_OPENS_AT = new Date("2026-12-31T21:00:00.000Z").getTime();
+const REGISTRATION_OPEN = Date.now() >= REGISTRATION_OPENS_AT;
 
 export default function EventRegistrationForm() {
   const [participation, setParticipation] = useState("solo");
@@ -67,7 +68,7 @@ export default function EventRegistrationForm() {
   return (
     <div className="event-form-wrap">
       <form className="event-registration-form" onSubmit={submit}>
-        {!REGISTRATION_OPEN && <p className="event-form-closed" role="status">This form is disabled while submissions are closed.</p>}
+        {!REGISTRATION_OPEN && <p className="event-form-closed" role="status">Registration opens January 1, 2027 at 12:00 AM (Ethiopia time).</p>}
         <fieldset className="event-form-fieldset" disabled={!REGISTRATION_OPEN}>
         <div className="event-form-heading"><span>APPLICATION / 001</span><b>YOUR DETAILS</b></div>
         <div className="event-form-grid">
@@ -93,7 +94,7 @@ export default function EventRegistrationForm() {
         <div className="event-form-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         </fieldset>
         {message && <p className="event-form-message" data-kind={message.type} role="status" aria-live="polite">{message.type === "success" ? "✓ " : "! "}{message.text}</p>}
-        <button className="event-primary-button event-form-submit event-form-locked" type="submit" disabled={!REGISTRATION_OPEN || sending} aria-disabled={!REGISTRATION_OPEN || sending}>{REGISTRATION_OPEN ? (sending ? "Submitting…" : "Submit application") : "Submissions closed till Jan 1st"}</button>
+        <button className="event-primary-button event-form-submit event-form-locked" type="submit" disabled={!REGISTRATION_OPEN || sending} aria-disabled={!REGISTRATION_OPEN || sending}>{REGISTRATION_OPEN ? (sending ? "Submitting…" : "Submit application") : "Opens January 1"}</button>
         <p className="event-form-privacy">Your team preference is visible only to authorized organizers. Contact details are never listed publicly. No account or password is required.</p>
       </form>
     </div>

@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ALLOWED_ORIGINS = new Set(["https://hackathon.stjohn.edu.et", "http://localhost:3000"]);
-const REGISTRATION_OPEN = false;
+const REGISTRATION_OPENS_AT = new Date("2026-12-31T21:00:00.000Z").getTime();
 const GRADES = new Set(["Grade 9", "Grade 10", "Grade 11", "Grade 12"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
   }
   if (requestOrigin && !ALLOWED_ORIGINS.has(requestOrigin)) return response({ error: "Origin not allowed." }, 403, origin);
   if (req.method !== "POST") return response({ error: "Method not allowed." }, 405, origin);
-  if (!REGISTRATION_OPEN) return response({ error: "Submissions for Make Anything Useful with AI are currently closed." }, 403, origin);
+  if (Date.now() < REGISTRATION_OPENS_AT) return response({ error: "Registration for Make Anything Useful with AI opens January 1, 2027 at 12:00 AM Ethiopia time." }, 403, origin);
   const length = Number(req.headers.get("content-length") || 0);
   if (length > 16000) return response({ error: "The application is too large." }, 413, origin);
   if (!(req.headers.get("content-type") || "").includes("application/json")) return response({ error: "Send the application as JSON." }, 415, origin);

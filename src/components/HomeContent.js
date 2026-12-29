@@ -42,8 +42,8 @@ export async function loadItems(source, kind) {
         prizeTotal: "$30",
         prizeDetail: "ANY AVAILABLE SUBSCRIPTIONS · NOT CASH",
         prizes: [["$15", "1st place"], ["$10", "2nd place"], ["$5", "3rd place"]],
-        actionLabel: "REGISTRATION CLOSED",
-        statusLabel: "REGISTRATION CLOSED",
+        actionLabel: "STARTS FEB 1, 2027",
+        statusLabel: "STARTS FEB 1, 2027",
         statusKind: "closed",
         registrationOpen: false,
       },
@@ -59,9 +59,9 @@ export async function loadItems(source, kind) {
         featured: false,
         eventType: "ai-club",
         prizes: [],
-        actionLabel: "SUBMISSIONS CLOSED UNTIL JAN 1",
-        statusLabel: "SUBMISSIONS CLOSED · UNTIL JAN 1",
-        statusKind: "closed",
+        actionLabel: "REGISTRATION OPENS JAN 1",
+        statusLabel: "OPENS JANUARY 1, 2027",
+        statusKind: "neutral",
       },
     ];
     const db = getSupabase();
