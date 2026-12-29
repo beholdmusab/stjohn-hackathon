@@ -1,19 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 
 const REGISTRATION_OPENS_AT = new Date("2026-12-31T21:00:00.000Z").getTime();
-const REGISTRATION_OPEN = Date.now() >= REGISTRATION_OPENS_AT;
 
 export default function EventRegistrationForm() {
   const [participation, setParticipation] = useState("solo");
+  const [registrationOpen, setRegistrationOpen] = useState(() => Date.now() >= REGISTRATION_OPENS_AT);
+  useEffect(() => {
+    if (Date.now() >= REGISTRATION_OPENS_AT) { setRegistrationOpen(true); return; }
+    const timer = window.setTimeout(() => setRegistrationOpen(true), REGISTRATION_OPENS_AT - Date.now());
+    return () => window.clearTimeout(timer);
+  }, []);
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState(null);
 
   async function submit(event) {
     event.preventDefault();
-    if (!REGISTRATION_OPEN) return;
+    if (!registrationOpen) return;
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
     const values = Object.fromEntries(new FormData(form));
@@ -68,8 +73,8 @@ export default function EventRegistrationForm() {
   return (
     <div className="event-form-wrap">
       <form className="event-registration-form" onSubmit={submit}>
-        {!REGISTRATION_OPEN && <p className="event-form-closed" role="status">Registration opens January 1, 2027 at 12:00 AM (Ethiopia time).</p>}
-        <fieldset className="event-form-fieldset" disabled={!REGISTRATION_OPEN}>
+        {!registrationOpen && <p className="event-form-closed" role="status">Registration opens January 1, 2027 at 12:00 AM (Ethiopia time).</p>}
+        <fieldset className="event-form-fieldset" disabled={!registrationOpen}>
         <div className="event-form-heading"><span>APPLICATION / 001</span><b>YOUR DETAILS</b></div>
         <div className="event-form-grid">
           <label>Full name <input name="full_name" autoComplete="name" minLength={2} maxLength={120} required placeholder="Your full name" /></label>
@@ -94,7 +99,7 @@ export default function EventRegistrationForm() {
         <div className="event-form-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         </fieldset>
         {message && <p className="event-form-message" data-kind={message.type} role="status" aria-live="polite">{message.type === "success" ? "✓ " : "! "}{message.text}</p>}
-        <button className="event-primary-button event-form-submit event-form-locked" type="submit" disabled={!REGISTRATION_OPEN || sending} aria-disabled={!REGISTRATION_OPEN || sending}>{REGISTRATION_OPEN ? (sending ? "Submitting…" : "Submit application") : "Opens January 1"}</button>
+        <button className="event-primary-button event-form-submit event-form-locked" type="submit" disabled={!registrationOpen || sending} aria-disabled={!registrationOpen || sending}>{registrationOpen ? (sending ? "Submitting…" : "Submit application") : "Opens January 1"}</button>
         <p className="event-form-privacy">Your team preference is visible only to authorized organizers. Contact details are never listed publicly. No account or password is required.</p>
       </form>
     </div>
