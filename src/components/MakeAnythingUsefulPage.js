@@ -117,7 +117,7 @@ export default function MakeAnythingUsefulPage() {
             <div className="event-schedule-grid">
               <article><span>01 / DURATION</span><b>2–3 days</b><p>A compact build-and-showcase event.</p></article>
               <article><span>02 / FORMAT</span><b>Fully online</b><p>Build, participate, and present remotely. No in-person attendance is required.</p></article>
-              <article><span>03 / FINALS</span><b>School hall</b><p>The final showcase takes place at St. John&apos;s.</p></article>
+              <article><span>03 / FINALS</span><b>Online showcase</b><p>Final project demonstrations and judging will take place remotely.</p></article>
               <article><span>04 / DATES</span><b>To be announced</b><p>Exact dates, submission deadline, and session times will be published here.</p></article>
             </div>
           </div>
