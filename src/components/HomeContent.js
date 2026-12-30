@@ -7,12 +7,12 @@ import Reveal from "./Reveal";
 import { getSupabase } from "@/lib/supabase";
 
 const onlineHackathonAnnouncement = {
-  id: "build-beyond-online-announcement",
-  title: "BUILD BEYOND will be fully online",
-  body: "BUILD BEYOND is going fully online. Take part remotely and build from wherever you are—no in-person attendance is required. The hackathon begins February 1, 2027. Registration opening, submission deadlines, and judging details will be announced separately.",
-  published_at: "2026-12-29T20:00:00.000Z",
+  id: "make-anything-useful-online-announcement",
+  title: "Make Anything Useful with AI will be fully online",
+  body: "The St. John's Hackathon Club and AI Club's Make Anything Useful with AI hackathon will be fully online. Build and participate remotely, then submit a live link or recorded demo for the online showcase. No in-person attendance is required. Registration opens January 1, 2027 at midnight Ethiopia time. The event will run for 2–3 days; exact dates and submission deadlines will be announced separately.",
+  published_at: "2026-12-30T04:00:00.000Z",
   image_url: null,
-  external_url: "/hackathons/build-beyond",
+  external_url: "/hackathons/make-anything-useful",
 };
 
 function managedEventStatus(event, now = Date.now()) {
@@ -41,11 +41,11 @@ export async function loadItems(source, kind) {
         id: "build-beyond",
         title: "BUILD BEYOND",
         tagline: "Turn ideas into reality.",
-        description: "A fully online, anything-goes hackathon. Build hardware, software, or a combination of both from wherever you are. AI tools are permitted.",
+        description: "An anything-goes hackathon. Build hardware, software, or a combination of both. AI tools are permitted.",
         category: "STJHC / OPEN-ENDED HACKATHON",
         href: "/hackathons/build-beyond",
         registerHref: "/hackathons/build-beyond#register",
-        meta: "ONLINE · HARDWARE + SOFTWARE · AI TOOLS PERMITTED",
+        meta: "HARDWARE + SOFTWARE · AI TOOLS PERMITTED",
         featured: true,
         eventType: "build-beyond",
         prizeTotal: "$30",

@@ -34,7 +34,7 @@ export default function BuildBeyondPage() {
               <p className="event-kicker">THE NEXT BUILD STARTS HERE</p>
               <h1>BUILD <em>BEYOND</em></h1>
               <p className="build-beyond-tagline">Turn ideas into reality.</p>
-              <p className="build-beyond-description">An open-ended online student hackathon for turning ideas into real projects. Build software, hardware, electronics, robotics, or something that combines them from wherever you are. AI tools are welcome, but not required.</p>
+              <p className="build-beyond-description">An open-ended student hackathon for turning ideas into real projects. Build software, hardware, electronics, robotics, or something that combines them. AI tools are welcome, but not required.</p>
               <div className="event-hero-actions">
                 <a className="event-primary-button" href="#register">Register your interest <span>↓</span></a>
                 <a className="event-text-link" href="#guidelines">Quick guidelines <span>↓</span></a>
@@ -51,7 +51,6 @@ export default function BuildBeyondPage() {
           </div>
           <div className="event-facts">
             <div><span>BUILD</span><b>Hardware + software</b></div>
-            <div><span>FORMAT</span><b>Fully online</b></div>
             <div><span>PARTICIPATION</span><b>Individual or team</b></div>
             <div><span>AI TOOLS</span><b>Allowed, not required</b></div>
             <div><span>DATES</span><b>To be announced</b></div>

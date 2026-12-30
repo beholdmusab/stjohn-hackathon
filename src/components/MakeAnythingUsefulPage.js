@@ -12,7 +12,7 @@ const judging = [
 
 export const metadata = {
   title: "Make Anything Useful with AI | St. John's Hackathon Club",
-  description: "The St. John's Hackathon Club challenge: make anything useful with AI. Read the event brief, guidelines, prizes, and registration details.",
+  description: "The St. John's Hackathon Club and AI Club online challenge: make anything useful with AI. Read the event brief, guidelines, and registration details.",
 };
 
 export default function MakeAnythingUsefulPage() {
@@ -38,7 +38,7 @@ export default function MakeAnythingUsefulPage() {
             </aside>
           </div>
           <div className="event-facts">
-            <div><span>FORMAT</span><b>Hybrid</b></div>
+            <div><span>FORMAT</span><b>Fully online</b></div>
             <div><span>DURATION</span><b>2–3 days</b></div>
             <div><span>WHO</span><b>St. John&apos;s students</b></div>
             <div><span>CO-HOSTS</span><b>STJHC × AI Club</b></div>
@@ -82,7 +82,7 @@ export default function MakeAnythingUsefulPage() {
             <ul className="event-checklist">
               <li><b>Project name</b><span>A short name people can remember.</span></li>
               <li><b>Problem and solution</b><span>What need are you addressing, and how does your project help?</span></li>
-              <li><b>Working demo</b><span>A live link, video walkthrough, or in-person demonstration.</span></li>
+              <li><b>Online working demo</b><span>A live link or recorded video walkthrough that judges can review remotely.</span></li>
               <li><b>Source code</b><span>A repository link where applicable, with setup notes if needed.</span></li>
               <li><b>AI usage note</b><span>Which AI tools you used and what they contributed.</span></li>
             </ul>
@@ -116,7 +116,7 @@ export default function MakeAnythingUsefulPage() {
             <h2>Short sprint.<br /><em>Big ideas.</em></h2>
             <div className="event-schedule-grid">
               <article><span>01 / DURATION</span><b>2–3 days</b><p>A compact build-and-showcase event.</p></article>
-              <article><span>02 / FORMAT</span><b>Hybrid</b><p>Work can happen remotely or in person.</p></article>
+              <article><span>02 / FORMAT</span><b>Fully online</b><p>Build, participate, and present remotely. No in-person attendance is required.</p></article>
               <article><span>03 / FINALS</span><b>School hall</b><p>The final showcase takes place at St. John&apos;s.</p></article>
               <article><span>04 / DATES</span><b>To be announced</b><p>Exact dates, submission deadline, and session times will be published here.</p></article>
             </div>
@@ -133,7 +133,8 @@ export default function MakeAnythingUsefulPage() {
               <details><summary>Who can participate?</summary><p>This event is for St. John&apos;s students.</p></details>
               <details><summary>Can I enter with a team?</summary><p>Yes. If you already have a team, provide its name and member details in the form. You can also indicate that you are looking for teammates; organizers handle that privately.</p></details>
               <details><summary>Does this event share BUILD BEYOND&apos;s prizes?</summary><p>No. The two hackathons are separate. BUILD BEYOND&apos;s subscription-value prizes do not apply to this event.</p></details>
-              <details><summary>When are the exact dates?</summary><p>The confirmed dates and submission deadline will be announced here. The current format is hybrid, with a 2–3 day duration and finals in the school hall.</p></details>
+              <details><summary>Is the hackathon online?</summary><p>Yes. The entire hackathon, including the final showcase, will be online. You can participate and present remotely; no in-person attendance is required.</p></details>
+              <details><summary>When are the exact dates?</summary><p>The confirmed dates and submission deadline will be announced here. The event will run for 2–3 days.</p></details>
             </div>
           </div>
         </section>
