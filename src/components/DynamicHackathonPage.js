@@ -160,7 +160,7 @@ export default function DynamicHackathonPage({ event, milestones = [] }) {
             <p className="event-form-privacy">Team preferences and contact details are visible only to authorized organizers. No public teammate directory is created.</p>
           </form>
         ) : (
-          <p>Registration is not currently open. Check the published event dates above or contact the club at <a href="mailto:hackathon@stjohn.edu.et">hackathon@stjohn.edu.et</a>.</p>
+          <p>Registration is not currently open. Check the published event dates above or contact the club at <a href="mailto:beholdmusab@gmail.com">beholdmusab@gmail.com</a>.</p>
         )}
       </section>
       <div className="records-back-links"><Link href="/calendar">Hackathon calendar ↗</Link><Link href="/winners">Winners archive ↗</Link><Link href="/">Back to homepage</Link></div>

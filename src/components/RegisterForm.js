@@ -91,7 +91,7 @@ export default function RegisterForm() {
           </div>
           <button className="account-submit" type="submit" disabled={sending}>{sending ? "Sending…" : <>Send registration <span>↗</span></>}</button>
         </form>
-        <div className="auth-links"><a href="mailto:hackathon@stjohn.edu.et">Questions? Contact the club</a></div>
+        <div className="auth-links"><a href="mailto:beholdmusab@gmail.com">Questions? Contact the club</a></div>
       </section>
     </main>
   );

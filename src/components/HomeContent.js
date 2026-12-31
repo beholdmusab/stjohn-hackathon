@@ -282,7 +282,7 @@ function CopyEmail() {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText("hackathon@stjohn.edu.et");
+      await navigator.clipboard.writeText("beholdmusab@gmail.com");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -512,7 +512,7 @@ export default function HomeContent() {
         <div className="contact-panel">
           <div className="section-marker contact-marker"><span>06</span><i /><b>CONTACT</b></div>
           <div className="contact-copy"><h2 id="contact-title">Have an <em>idea?</em></h2><p>Write to the club and tell us what you’re curious about.</p></div>
-          <a className="contact-email" href="mailto:hackathon@stjohn.edu.et">hackathon@stjohn.edu.et <span>↗</span></a>
+          <a className="contact-email" href="mailto:beholdmusab@gmail.com">beholdmusab@gmail.com <span>↗</span></a>
           <CopyEmail />
         </div>
       </section>

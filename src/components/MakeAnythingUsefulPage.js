@@ -146,7 +146,7 @@ export default function MakeAnythingUsefulPage() {
             <p>Registration opens January 1, 2027 at midnight Ethiopia time. The countdown below shows the time remaining; the form will unlock automatically when registration opens. You do not need an account.</p>
             <RegistrationCountdown />
             <small>Open to St. John&apos;s students only. Team registration requires a team name.</small>
-            <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>hackathon@stjohn.edu.et</b><a href="mailto:hackathon@stjohn.edu.et">Send a question ↗</a></aside>
+            <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>beholdmusab@gmail.com</b><a href="mailto:beholdmusab@gmail.com">Send a question ↗</a></aside>
           </div>
           <EventRegistrationForm />
         </section>

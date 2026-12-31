@@ -148,7 +148,7 @@ export default function BuildBeyondPage() {
             <h2>Have an idea?<br /><em>Bring it.</em></h2>
             <p>Register individually or with a team. Tell us what you want to build. No student account or password is required.</p>
             <p className="build-beyond-registration-note">BUILD BEYOND starts February 1, 2027 and will be fully online. You can participate remotely. Registration dates and the submission schedule will be announced separately.</p>
-            <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>hackathon@stjohn.edu.et</b><a href="mailto:hackathon@stjohn.edu.et">Send a question ↗</a></aside>
+            <aside className="event-register-aside"><span>STJHC / QUESTIONS?</span><b>beholdmusab@gmail.com</b><a href="mailto:beholdmusab@gmail.com">Send a question ↗</a></aside>
           </div>
           <BuildBeyondRegistrationForm />
         </section>
