@@ -9,7 +9,6 @@ const sections = [
   { id: "take-part", title: "Take Part", path: "/#take-part" },
   { id: "projects", title: "Projects", path: "/projects" },
   { id: "news", title: "News", path: "/#news" },
-  { id: "winners", title: "Winners", path: "/winners" },
   { id: "past-events", title: "Past Events", path: "/#past-events" },
   { id: "contact", title: "Contact", path: "/contact" },
   { id: "share-work", title: "Share Your Work", path: "/share" },
